@@ -5,7 +5,6 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 **Kural:** `[Büro adı, isteğe bağlı] [belge no] [v.1.A] - [Müvekkil] - [Belge adı] [AAGGYY]` (ay gün yıl: 120926 = 9 Aralık 2026). Örnek: `78954 v.1.A - Örnek Holding - Hisse Devir Sözleşmesi 110526.docx`
 
 **Klasör:** `Müvekkil\Matter\`. Matter dosya adına yazılmaz; uygulamada her belge Müvekkil › Matter › Belge adı sırasıyla gösterilir. Belge adı belge tipinden önerilir, istenirse değiştirilir.
-**Klasör:** `Kayıt klasörü\Müvekkil\Matter adı`
 
 ## Kullanım
 1. Sayfayı Chrome veya Edge'de açın: https://boraberkaygenc.github.io/Secretary/
