@@ -26,6 +26,7 @@ Her belgeye büro genelinde tek, sıralı bir numara verilir (ör. `78954`). Num
 
 ## Düzenleme ve eski kayıtlar
 - Belge satırındaki **Düzenle** ile müvekkil, matter, belge türü, versiyon ve tarih değiştirilir; dosya yeni adına ve klasörüne taşınır.
+- Belge satırındaki **Sil** (ya da düzenleme penceresindeki **Belgeyi sil**) onay sorduktan sonra kaydı ve kayıt klasöründeki dosyayı siler; boşalan klasörler de kaldırılır. Silinen belgenin numarası yeniden kullanılmaz.
 - Müvekkil sayfasındaki **Müvekkili düzenle** adı değiştirir (eski ad diğer adlara eklenir); başka bir müvekkilin adı yazılırsa ikisi birleşir. **Matter'ı düzenle** matter'ın adını, müvekkilini ve proje durumunu değiştirir. İki durumda da bütün belgeler yeniden adlandırılır.
 - Eski biçimdeki kayıtlar (noktalı numara, eski klasör adları, eski büro öneki) dosyalama klasörü açılınca kendiliğinden yeni biçime çevrilir. Eski numara "eski no" olarak saklanır ve aramada bulunur. Büro adı ya da "tür adda" ayarı değişince de adlar güncellenir.
 
