@@ -2,7 +2,9 @@
 
 Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen tek sayfalık araç.
 
-**Kural:** `[Büro adı, isteğe bağlı] [belge no] [v.1.A] - [Müvekkil] - [Belge adı] [AAGGYY]` (ay gün yıl: 120926 = 9 Aralık 2026). Örnek: `78954 v.1.A - Örnek Holding - Hisse Devir Sözleşmesi 110526.docx`
+**Kural:** `[Büro adı, isteğe bağlı] - [belge no] - [v.1.0] [Müvekkil] - [Belge adı] - [AAGGYY]`. Tarih, belgenin yüklendiği gündür (ay gün yıl: 120926 = 9 Aralık 2026); Ayarlar'dan değiştirilebilir. Örnek: `78954 - v.1.0 Örnek Holding - Hisse Devir Sözleşmesi - 120926.docx`
+
+**Sürüm:** bizim taslaklar v.1.0, v.2.0…; karşı tarafın markup'ı v.1.1.
 
 **Klasör:** `Müvekkil\Matter\`. Matter dosya adına yazılmaz; uygulamada her belge Müvekkil › Matter › Belge adı sırasıyla gösterilir. Belge adı belge tipinden önerilir, istenirse değiştirilir.
 
@@ -28,6 +30,7 @@ Her belgeye büro genelinde tek, sıralı bir numara verilir (ör. `78954`). Num
 ## Düzenleme ve eski kayıtlar
 - Belge satırındaki **Düzenle** ile müvekkil, matter, belge türü, versiyon ve tarih değiştirilir; dosya yeni adına ve klasörüne taşınır.
 - Belge satırındaki **Sil** (ya da düzenleme penceresindeki **Belgeyi sil**) onay sorduktan sonra kaydı ve kayıt klasöründeki dosyayı siler; boşalan klasörler de kaldırılır. Silinen belgenin numarası yeniden kullanılmaz.
+- Matter seçiliyken **Matter'ı sil**, onay sorduktan sonra matter'ı ve içindeki bütün belgeleri (dosyalarıyla birlikte) siler.
 - Müvekkil sayfasındaki **Müvekkili düzenle** adı değiştirir (eski ad diğer adlara eklenir); başka bir müvekkilin adı yazılırsa ikisi birleşir. **Matter'ı düzenle** matter'ın adını, müvekkilini ve proje durumunu değiştirir. İki durumda da bütün belgeler yeniden adlandırılır.
 - Eski biçimdeki kayıtlar (noktalı numara, eski klasör adları, eski büro öneki) dosyalama klasörü açılınca kendiliğinden yeni biçime çevrilir. Eski numara "eski no" olarak saklanır ve aramada bulunur. Büro adı ya da "tür adda" ayarı değişince de adlar güncellenir.
 
@@ -35,7 +38,7 @@ Her belgeye büro genelinde tek, sıralı bir numara verilir (ör. `78954`). Num
 - **OCR:** Metni olmayan (taranmış) PDF'lerin ilk iki sayfası ve JPG/PNG görüntüler Tesseract ile Türkçe+İngilizce okunur. İlk kullanımda dil verisi yüklenir, sonra tarayıcı önbelleğinden gelir.
 - **E-posta:** .eml ve Outlook .msg dosyalarının konusu, göndereni ve tarihi okunur; ekleri listeye ayrı belge olarak eklenir. E-posta onaylanınca ekleri aynı müvekkil ve matter'a önerilir. İmza logoları atlanır.
 - **Mükerrer uyarısı:** Her belgenin parmak izi (SHA-256) deftere yazılır. Aynı dosya tekrar gelirse eski numarası gösterilir ve tek tuşla atlanır.
-- **Otomatik sürüm:** Aynı matter'da aynı türde belge varsa sürüm kendiliğinden ilerler: bizim taslak v.2.A, karşı taraf markup'ı v.1.B. Dosya adında sürüm yazıyorsa o kullanılır; elle de değişir.
+- **Otomatik sürüm:** Aynı matter'da aynı türde belge varsa sürüm kendiliğinden ilerler: bizim taslak v.2.0, karşı taraf markup'ı v.1.1. Dosya adında sürüm yazıyorsa o kullanılır; elle de değişir.
 
 ## Özet, temalar, yazı tipleri
 - **Özet** sekmesi açılış ekranıdır: bugün/hafta/ay sayıları, son 12 hafta, müvekkile ve türe göre dağılım, en hareketli matter'lar.
