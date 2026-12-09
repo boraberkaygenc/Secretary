@@ -19,10 +19,15 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 Her belgeye büro genelinde tek, sıralı bir numara verilir (ör. `78954`). Numarada müvekkil ya da matter parçası yoktur. Başlangıç numarası Ayarlar'dan verilir.
 
 ## Müvekkil kartı ve arama
-- **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler, matter listesi ve belgeler. Matter'a basınca o matter'ın belgeleri listelenir; kayıtlı belge "Aç" ile açılır. Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
+- **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler, matter listesi ve belgeler. Matter'a basınca o matter'ın belgeleri listelenir; kayıtlı belge "İndir" ile, kaydedildiği adla indirilir (Chrome/Edge kaydetme penceresini o adla açar). Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
 - **Tanıma:** Daha önce kaydedilmiş bir müvekkil, dosya adında ya da içerikte ek, büyük-küçük harf, Türkçe karakter ve şirket türü (A.Ş., Ltd. Şti.) farkıyla geçse de tanınır; önüne eklenmiş kelimeler ("AKA ..." gibi) yeni müvekkil üretmez. Onay ekranında düzeltilen ad müvekkilin diğer adı olarak öğrenilir. Matter, dosya adı ve içerikteki kelimelerle müvekkilin mevcut matter'larına eşlenir.
 - **Arşiv araması** kural tabanlıdır: kayıtlı müvekkil, belge türü (`spa`, `nda`), belge no, sürüm (`v2`), uzantı, ay-yıl (`kasım 2026`) ve göreli tarih (`bu ay`, `son 30 gün`) kendiliğinden anlaşılır. `müvekkil:`, `matter:`, `tür:`, `taraf:`, `tarih:`, `önce:`, `sonra:` alanları, `"tam ifade"` ve `-hariç` desteklenir. İçerik, taraflar ve eski dosya adı da aranır; ek ve küçük yazım hataları tolere edilir. Üst çubuktaki arama kutusu her yerden çalışır (`/` tuşu).
 - **Dil:** Üst çubuktaki EN/TR düğmesi ya da Ayarlar → Dil ile arayüz İngilizceye geçer.
+
+## Düzenleme ve eski kayıtlar
+- Belge satırındaki **Düzenle** ile müvekkil, matter, belge türü, versiyon ve tarih değiştirilir; dosya yeni adına ve klasörüne taşınır.
+- Müvekkil sayfasındaki **Müvekkili düzenle** adı değiştirir (eski ad diğer adlara eklenir); başka bir müvekkilin adı yazılırsa ikisi birleşir. **Matter'ı düzenle** matter'ın adını, müvekkilini ve proje durumunu değiştirir. İki durumda da bütün belgeler yeniden adlandırılır.
+- Eski biçimdeki kayıtlar (noktalı numara, eski klasör adları, eski büro öneki) dosyalama klasörü açılınca kendiliğinden yeni biçime çevrilir. Eski numara "eski no" olarak saklanır ve aramada bulunur. Büro adı ya da "tür adda" ayarı değişince de adlar güncellenir.
 
 ## Okuma ve kontroller
 - **OCR:** Metni olmayan (taranmış) PDF'lerin ilk iki sayfası ve JPG/PNG görüntüler Tesseract ile Türkçe+İngilizce okunur. İlk kullanımda dil verisi yüklenir, sonra tarayıcı önbelleğinden gelir.
