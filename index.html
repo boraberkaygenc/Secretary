@@ -70,7 +70,7 @@ th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);background:
 td{padding:5px 6px;border-bottom:1px solid var(--rule2);vertical-align:top}
 tr:hover td{background:rgba(47,111,214,.05)}
 td input{min-height:28px;padding:2px 6px}
-.new{overflow-wrap:anywhere}.path{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.new{overflow-wrap:anywhere}.fn{color:var(--ink,inherit);opacity:.85;margin-top:2px}.path{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .no{font-family:var(--mono);white-space:nowrap}
 .st{font-size:12px;white-space:nowrap}.st.ok{color:var(--up)}.st.w{color:var(--warn)}
 .msg{font-size:12.5px;color:var(--warn);min-height:20px;margin:6px 0}
@@ -790,7 +790,7 @@ function renderOzet(){
     .map(([b,v,i])=>`<div class="kpi"><b>${esc(tt(b))}</b><span>${v}</span><i>${esc(tt(i))}</i></div>`).join('');
   const W=[];for(let k=11;k>=0;k--){const s0=wk-k*7*864e5;W.push({s0,n:L.filter(l=>l.ts>=s0&&l.ts<s0+7*864e5).length})}const mx=Math.max(1,...W.map(w=>w.n));
   $('#weeks').innerHTML=L.length?`<div class="cols">${W.map((w,k)=>`<div class="${k===11?'now':''}" title="${esc(fdate(w.s0))}: ${w.n}"><em>${w.n||''}</em><u style="height:${(100*w.n/mx).toFixed(1)}%"></u></div>`).join('')}</div><div class="colx">${W.map((w,k)=>`<span>${k%2&&innerWidth<700?'':new Date(w.s0).toLocaleDateString(LOC,{day:'2-digit',month:'2-digit'})}</span>`).join('')}</div>`:`<div class="empty">${esc(tt('İlk belgeyi kaydettiğinde haftalık akış burada görünür.'))} <a href="#belgeler">${esc(tt('Belge ekle'))}</a></div>`;
-  $('#recent').innerHTML=L.slice(-8).reverse().map(l=>`<tr><td class="no">${esc(l.no)}</td><td class="new"><a class="lnk" href="${esc(cHref(l.c))}">${esc(l.c)}</a> · ${esc(l.t)}<div class="path"><a class="lnk" href="${esc(cHref(l.c,l.m))}">${esc(l.m)}</a></div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(l.ts))}</td></tr>`).join('')||`<tr><td class="empty">${esc(tt('Henüz kayıt yok.'))}</td></tr>`;
+  $('#recent').innerHTML=L.slice(-8).reverse().map(l=>`<tr><td class="no">${esc(l.no)}</td><td class="new"><a class="lnk" href="${esc(cHref(l.c))}">${esc(l.c)}</a> · ${esc(l.t)}<div class="path"><a class="lnk" href="${esc(cHref(l.c,l.m))}">${esc(l.m)}</a></div><div class="path fn" title="${esc(l.dir?l.dir+'\\'+l.name:l.name)}">${esc(l.name||'')}</div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(l.ts))}</td></tr>`).join('')||`<tr><td class="empty">${esc(tt('Henüz kayıt yok.'))}</td></tr>`;
   const by=k=>{const m=new Map;L.forEach(l=>m.set(l[k],(m.get(l[k])||0)+1));return m};
   barRows(by('c'),'#byClient',k=>cHref(k));barRows(by('t'),'#byType',k=>qHref(`tür:"${k}"`));
   const hm=new Map;L.filter(l=>l.ts>=day-90*864e5).forEach(l=>{const k=fold(l.c)+'|'+fold(l.m);const o=hm.get(k)||{c:l.c,m:l.m,n:0,last:0};o.n++;o.last=Math.max(o.last,l.ts);hm.set(k,o)});
