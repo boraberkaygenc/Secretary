@@ -1,0 +1,38 @@
+# Secretary · Belge Dosyalama Asistanı
+
+Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen tek sayfalık araç.
+
+**Kural:** `[Büro adı, isteğe bağlı] [belge no] [v.1.A] [varsa proje adı] - [Müvekkil] [AAGGYY]` (ay gün yıl: 120926 = 9 Aralık 2026)
+**Klasör:** `Kayıt klasörü\Müvekkil\Matter adı`
+
+## Kullanım
+1. Sayfayı Chrome veya Edge'de açın: https://boraberkaygenc.github.io/Secretary/
+2. İlk açılışta büro adı sorulur; boş bırakılabilir, Ayarlar'dan değişir.
+3. **Kayıt klasörünü seçin.** Müvekkil ve matter klasörleri bunun içinde açılır; arşiv kaydı
+   `_secretary-kayit.json` olarak bu klasöre yazılır. Tarayıcı klasörü hatırlar.
+4. Belgeleri bırakın. Uygulama PDF, DOCX, TXT, e-posta (.eml/.msg) ve görüntü belgelerinin içini okur: başlıktan belge türünü,
+   taraflardan müvekkili, metinden tarihi bulur. Bulamazsa türü sizin yazmanızı ister.
+   Her belge için onay ekranı açılır: müvekkil, belge tipi, matter adı.
+5. "Onayla ve kaydet" belgeyi yeni adıyla doğru klasöre kopyalar.
+
+## Numara mantığı
+Her belgeye büro genelinde tek, sıralı bir numara verilir (ör. `78954`). Numarada müvekkil ya da matter parçası yoktur. Başlangıç numarası Ayarlar'dan verilir.
+
+## Müvekkil kartı ve arama
+- **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler, matter listesi ve belgeler. Matter'a basınca o matter'ın belgeleri listelenir; kayıtlı belge "Aç" ile açılır. Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
+- **Tanıma:** Daha önce kaydedilmiş bir müvekkil, dosya adında ya da içerikte ek, büyük-küçük harf, Türkçe karakter ve şirket türü (A.Ş., Ltd. Şti.) farkıyla geçse de tanınır; önüne eklenmiş kelimeler ("AKA ..." gibi) yeni müvekkil üretmez. Onay ekranında düzeltilen ad müvekkilin diğer adı olarak öğrenilir. Matter, dosya adı ve içerikteki kelimelerle müvekkilin mevcut matter'larına eşlenir.
+- **Arşiv araması** kural tabanlıdır: kayıtlı müvekkil, belge türü (`spa`, `nda`), belge no, sürüm (`v2`), uzantı, ay-yıl (`kasım 2026`) ve göreli tarih (`bu ay`, `son 30 gün`) kendiliğinden anlaşılır. `müvekkil:`, `matter:`, `tür:`, `taraf:`, `tarih:`, `önce:`, `sonra:` alanları, `"tam ifade"` ve `-hariç` desteklenir. İçerik, taraflar ve eski dosya adı da aranır; ek ve küçük yazım hataları tolere edilir. Üst çubuktaki arama kutusu her yerden çalışır (`/` tuşu).
+- **Dil:** Üst çubuktaki EN/TR düğmesi ya da Ayarlar → Dil ile arayüz İngilizceye geçer.
+
+## Okuma ve kontroller
+- **OCR:** Metni olmayan (taranmış) PDF'lerin ilk iki sayfası ve JPG/PNG görüntüler Tesseract ile Türkçe+İngilizce okunur. İlk kullanımda dil verisi yüklenir, sonra tarayıcı önbelleğinden gelir.
+- **E-posta:** .eml ve Outlook .msg dosyalarının konusu, göndereni ve tarihi okunur; ekleri listeye ayrı belge olarak eklenir. E-posta onaylanınca ekleri aynı müvekkil ve matter'a önerilir. İmza logoları atlanır.
+- **Mükerrer uyarısı:** Her belgenin parmak izi (SHA-256) deftere yazılır. Aynı dosya tekrar gelirse eski numarası gösterilir ve tek tuşla atlanır.
+- **Otomatik sürüm:** Aynı matter'da aynı türde belge varsa sürüm kendiliğinden ilerler: bizim taslak v.2.A, karşı taraf markup'ı v.1.B. Dosya adında sürüm yazıyorsa o kullanılır; elle de değişir.
+
+## Özet, temalar, yazı tipleri
+- **Özet** sekmesi açılış ekranıdır: bugün/hafta/ay sayıları, son 12 hafta, müvekkile ve türe göre dağılım, en hareketli matter'lar.
+- **Ayarlar → Görünüm**: Exec, Grafit, Zümrüt, Kâğıt, Bordo temaları; gövde, başlık ve rakam yazı tipleri; yazı boyutu; açılış ekranı aç/kapa.
+
+## Üçüncü taraf
+`lib/` içinde pdf.js (Apache-2.0), JSZip (MIT), Tesseract.js ve dil verileri (Apache-2.0), msgreader (Apache-2.0, iconv-lite MIT) yerel kopyaları vardır; belgeler hiçbir sunucuya gönderilmez.
