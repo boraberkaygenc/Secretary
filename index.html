@@ -1131,9 +1131,12 @@ $('#sForm').onsubmit=e=>{e.preventDefault();renderSearch()};$('#sortQ').onchange
 $('#gsForm').onsubmit=e=>{e.preventDefault();const q=$('#gq').value.trim();$('#logQ').value=q;location.hash=qHref(q).slice(1);if(RT.v==='defter')renderSearch();$('#gq').blur()};
 $('#cliQ').oninput=renderClients;
 /* ---------- uygulama olarak yükleme ---------- */
+if(/[?&]app=secretary/.test(location.search)){sessionStorage.setItem('sec2.app','1');history.replaceState(null,'',location.pathname+location.hash)}
+const ownWin=()=>sessionStorage.getItem('sec2.app')==='1';
 let instEv=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone;
-function instUI(){$('#installBtn').hidden=!instEv||standalone();$('#installBtn2').disabled=standalone();
-  $('#instState').textContent=tt(standalone()?'Şu an uygulama penceresindesin. Görev çubuğundaki simgeye sağ tıklayıp sabitleyebilirsin.':instEv?'Yüklemeye hazır.':'Yükle düğmesi çıkmazsa: adres çubuğundaki yükle simgesini ya da tarayıcı menüsünü kullan. Uygulama zaten yüklüyse Başlat menüsünden açılır.')}
+function instUI(){const alien=standalone()&&!ownWin();$('#installBtn').hidden=!instEv||(standalone()&&!alien);$('#installBtn2').disabled=standalone()&&!alien;
+  $('#instState').textContent=tt(alien?'Secretary şu an başka bir uygulamanın (ör. orangegoat) penceresinde açık. Bu adresi normal bir Chrome/Edge sekmesinde açıp oradan yükle.':standalone()?'Şu an uygulama penceresindesin. Görev çubuğundaki simgeye sağ tıklayıp sabitleyebilirsin.':instEv?'Yüklemeye hazır.':'Yükle düğmesi çıkmazsa: adres çubuğundaki yükle simgesini ya da tarayıcı menüsünü kullan. Uygulama zaten yüklüyse Başlat menüsünden açılır.')}
+setTimeout(()=>{if(standalone()&&!ownWin())say(tt('Secretary başka bir uygulamanın penceresinde açıldı. Kendi uygulaması için Ayarlar › Uygulama olarak kullan bölümüne bak.'))},1500);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
 addEventListener('appinstalled',()=>{instEv=null;instUI();say(tt('Secretary yüklendi. Görev çubuğundaki simgesine sağ tıklayıp “Görev çubuğuna sabitle”yi seç.'))});
 const doInstall=async()=>{if(!instEv){instUI();return say(tt('Tarayıcı yüklemeyi şu an önermiyor. Adres çubuğundaki yükle simgesini ya da menüdeki “Uygulamayı yükle”yi kullan.'))}instEv.prompt();await instEv.userChoice;instEv=null;instUI()};
@@ -1204,6 +1207,8 @@ const EN={
 "Belgeyi sil": "Delete document",
 "Yükle ve dosyala": "Upload and file",
 "Uygulamayı yükle": "Install app",
+"Secretary şu an başka bir uygulamanın (ör. orangegoat) penceresinde açık. Bu adresi normal bir Chrome/Edge sekmesinde açıp oradan yükle.": "Secretary is open inside another app's window (e.g. orangegoat). Open this address in a normal Chrome/Edge tab and install it from there.",
+"Secretary başka bir uygulamanın penceresinde açıldı. Kendi uygulaması için Ayarlar › Uygulama olarak kullan bölümüne bak.": "Secretary opened inside another app's window. See Settings › Use as an app to get its own app.",
 "Aşağıdaki “Uygulamayı yükle” düğmesine bas (ya da adres çubuğunun sağındaki yükle simgesine; Edge'de ⋯ › Uygulamalar › Bu siteyi uygulama olarak yükle).": "Press “Install app” below (or the install icon at the right of the address bar; in Edge: ⋯ › Apps › Install this site as an app).",
 "Açılan uygulama penceresinin görev çubuğundaki simgesine sağ tıkla › Görev çubuğuna sabitle. Mac'te Dock'taki simgeye sağ tıkla › Seçenekler › Dock'ta Tut.": "Right-click the app window's taskbar icon › Pin to taskbar. On a Mac: right-click the Dock icon › Options › Keep in Dock.",
 "Bilgisayara uygulama olarak yükle; sonra görev çubuğuna sabitlenebilir": "Install on this computer as an app; then pin it to the taskbar",
