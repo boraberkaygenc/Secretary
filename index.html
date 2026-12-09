@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secretary · Belge dosyalama</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Secretary">
 <meta name="claude:search" content="Koyu lacivert, terminal görünümlü bir belge kaydetme aracı. Kullanıcı bir kayıt klasörü seçer, belgeleri bırakır; her belge için açılan onay ekranında müvekkil, belge tipi ve matter adı sorulur, ardından belge müvekkil ve matter numaralı klasörlere yeni adıyla kaydedilir. Sekmeler: Özet, Belgeler, Müvekkiller, Arşiv, Ayarlar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -231,6 +237,7 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
     <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</a>
   </nav>
   <div class="tools"><form class="gs" id="gsForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input id="gq" placeholder="Ara…  /" aria-label="Arşivde ara"></form>
+    <button type="button" class="quiet" id="installBtn" hidden title="Bilgisayara uygulama olarak yükle; sonra görev çubuğuna sabitlenebilir">Uygulamayı yükle</button>
     <button type="button" class="quiet" id="langBtn" title="Dil / Language">EN</button><span class="row" id="folder"></span></div>
 </header>
 
@@ -304,6 +311,13 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
     <div class="set"><span class="fg2">Yazı boyutu</span><div class="seg" id="fsSeg"></div></div>
     <div class="set"><span class="fg2">Açılış ekranı</span><div class="seg" id="spSeg"></div></div>
   </div></div>
+  <div class="panel"><h2>Uygulama olarak kullan</h2><div class="pb">
+    <p class="fg2" style="margin:0 0 10px" id="instTxt">Secretary, Chrome ya da Edge'de ayrı bir uygulama olarak yüklenebilir: kendi penceresinde açılır, Başlat menüsünde ve görev çubuğunda (Mac'te Dock'ta) simgesiyle durur.</p>
+    <ol class="fg2" style="margin:0 0 10px;padding-left:20px;line-height:1.7">
+      <li>Aşağıdaki “Uygulamayı yükle” düğmesine bas (ya da adres çubuğunun sağındaki yükle simgesine; Edge'de ⋯ › Uygulamalar › Bu siteyi uygulama olarak yükle).</li>
+      <li>Açılan uygulama penceresinin görev çubuğundaki simgesine sağ tıkla › Görev çubuğuna sabitle. Mac'te Dock'taki simgeye sağ tıkla › Seçenekler › Dock'ta Tut.</li>
+    </ol>
+    <div class="row"><button type="button" class="primary" id="installBtn2">Uygulamayı yükle</button><span class="sm mut" id="instState"></span></div></div></div>
   <div class="panel"><h2>Genel</h2><div class="pb">
     <div class="set"><span class="fg2">Büro adı</span><input id="firm"></div>
     <div id="dec"></div></div></div>
@@ -1116,6 +1130,15 @@ let sT;$('#logQ').oninput=()=>{clearTimeout(sT);sT=setTimeout(()=>{history.repla
 $('#sForm').onsubmit=e=>{e.preventDefault();renderSearch()};$('#sortQ').onchange=renderSearch;
 $('#gsForm').onsubmit=e=>{e.preventDefault();const q=$('#gq').value.trim();$('#logQ').value=q;location.hash=qHref(q).slice(1);if(RT.v==='defter')renderSearch();$('#gq').blur()};
 $('#cliQ').oninput=renderClients;
+/* ---------- uygulama olarak yükleme ---------- */
+let instEv=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone;
+function instUI(){$('#installBtn').hidden=!instEv||standalone();$('#installBtn2').disabled=standalone();
+  $('#instState').textContent=tt(standalone()?'Şu an uygulama penceresindesin. Görev çubuğundaki simgeye sağ tıklayıp sabitleyebilirsin.':instEv?'Yüklemeye hazır.':'Yükle düğmesi çıkmazsa: adres çubuğundaki yükle simgesini ya da tarayıcı menüsünü kullan. Uygulama zaten yüklüyse Başlat menüsünden açılır.')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
+addEventListener('appinstalled',()=>{instEv=null;instUI();say(tt('Secretary yüklendi. Görev çubuğundaki simgesine sağ tıklayıp “Görev çubuğuna sabitle”yi seç.'))});
+const doInstall=async()=>{if(!instEv){instUI();return say(tt('Tarayıcı yüklemeyi şu an önermiyor. Adres çubuğundaki yükle simgesini ya da menüdeki “Uygulamayı yükle”yi kullan.'))}instEv.prompt();await instEv.userChoice;instEv=null;instUI()};
+$("#installBtn").onclick=doInstall;$("#installBtn2").onclick=doInstall;setTimeout(instUI);
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('#langBtn').textContent=LANG==='en'?'TR':'EN';$('#langBtn').onclick=()=>{S.lang=LANG==='en'?'tr':'en';save('s',S);location.reload()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!rev.open){e.preventDefault();(RT.v==='defter'?$('#logQ'):$('#gq')).focus()}});
 $('#copyLog').onclick=async()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const t=['No;Müvekkil;Matter;Tür;Sürüm;Yeni ad;Klasör;Eski ad;Belge tarihi;Kayıt',...D.log.map(l=>[l.no,l.c,l.m,l.t,vD(verOf(l)),l.name,l.dir,l.old,fdate(dOf(l)),l.at].map(c).join(';'))].join('\n');try{await navigator.clipboard.writeText(t);say(tt('Arşiv kopyalandı.'))}catch(e){}};
@@ -1180,6 +1203,17 @@ const EN={
 "Son kaydedilenler": "Recently filed",
 "Belgeyi sil": "Delete document",
 "Yükle ve dosyala": "Upload and file",
+"Uygulamayı yükle": "Install app",
+"Aşağıdaki “Uygulamayı yükle” düğmesine bas (ya da adres çubuğunun sağındaki yükle simgesine; Edge'de ⋯ › Uygulamalar › Bu siteyi uygulama olarak yükle).": "Press “Install app” below (or the install icon at the right of the address bar; in Edge: ⋯ › Apps › Install this site as an app).",
+"Açılan uygulama penceresinin görev çubuğundaki simgesine sağ tıkla › Görev çubuğuna sabitle. Mac'te Dock'taki simgeye sağ tıkla › Seçenekler › Dock'ta Tut.": "Right-click the app window's taskbar icon › Pin to taskbar. On a Mac: right-click the Dock icon › Options › Keep in Dock.",
+"Bilgisayara uygulama olarak yükle; sonra görev çubuğuna sabitlenebilir": "Install on this computer as an app; then pin it to the taskbar",
+"Uygulama olarak kullan": "Use as an app",
+"Secretary, Chrome ya da Edge'de ayrı bir uygulama olarak yüklenebilir: kendi penceresinde açılır, Başlat menüsünde ve görev çubuğunda (Mac'te Dock'ta) simgesiyle durur.": "Secretary can be installed as a separate app in Chrome or Edge: it opens in its own window and sits in the Start menu and on the taskbar (the Dock on a Mac) with its own icon.",
+"Şu an uygulama penceresindesin. Görev çubuğundaki simgeye sağ tıklayıp sabitleyebilirsin.": "You are in the app window now. Right-click its taskbar icon to pin it.",
+"Yüklemeye hazır.": "Ready to install.",
+"Yükle düğmesi çıkmazsa: adres çubuğundaki yükle simgesini ya da tarayıcı menüsünü kullan. Uygulama zaten yüklüyse Başlat menüsünden açılır.": "If the button does nothing, use the install icon in the address bar or the browser menu. If the app is already installed, open it from the Start menu.",
+"Secretary yüklendi. Görev çubuğundaki simgesine sağ tıklayıp “Görev çubuğuna sabitle”yi seç.": "Secretary is installed. Right-click its taskbar icon and choose “Pin to taskbar”.",
+"Tarayıcı yüklemeyi şu an önermiyor. Adres çubuğundaki yükle simgesini ya da menüdeki “Uygulamayı yükle”yi kullan.": "The browser is not offering installation right now. Use the install icon in the address bar or “Install app” in the menu.",
 "Matter'ı sil": "Delete matter",
 "“{}” matter'ı ve içindeki {} belge silinsin mi?": "Delete the matter “{}” and its {} documents?",
 "Dosyalar kayıt klasöründen de silinir. Bu geri alınamaz.": "The files are also deleted from the filing folder. This cannot be undone.",

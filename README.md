@@ -8,6 +8,9 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 
 **Klasör:** `Müvekkil\Matter\`. Matter dosya adına yazılmaz; uygulamada her belge Müvekkil › Matter › Belge adı sırasıyla gösterilir. Belge adı belge tipinden önerilir, istenirse değiştirilir.
 
+## Uygulama olarak yükleme
+Chrome ya da Edge'de sağ üstteki **Uygulamayı yükle** düğmesi (veya Ayarlar › Uygulama olarak kullan) Secretary'yi ayrı bir uygulama olarak yükler. Açılan pencerenin görev çubuğundaki simgesine sağ tıklayıp **Görev çubuğuna sabitle** seçilir (Mac'te Dock › Seçenekler › Dock'ta Tut). Sayfa çevrimdışıyken de açılır.
+
 ## Kullanım
 1. Sayfayı Chrome veya Edge'de açın: https://boraberkaygenc.github.io/Secretary/
 2. İlk açılışta büro adı sorulur; boş bırakılabilir, Ayarlar'dan değişir.
