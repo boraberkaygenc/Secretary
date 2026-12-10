@@ -2,11 +2,39 @@
 
 Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen tek sayfalık araç.
 
-**Kural:** `[Büro adı, isteğe bağlı] - [belge no] - [v.1.0] [Müvekkil] - [Belge adı] - [AAGGYY]`. Tarih, belgenin yüklendiği gündür (ay gün yıl: 120926 = 9 Aralık 2026); Ayarlar'dan değiştirilebilir. Örnek: `78954 - v.1.0 Örnek Holding - Hisse Devir Sözleşmesi - 120926.docx`
+**Kural:** `[Büro-]#UDN-[v.x.y.]-Müvekkil-Belge adı-AAGGYY` (tireler arasında boşluk yok). UDN (unique document number) büro genelinde tek, sıralı numaradır ve `#` ile yazılır. Tarih, belgenin yüklendiği gündür (ay gün yıl: 121026 = 10 Aralık 2026); Ayarlar'dan değiştirilebilir. Örnek: `#78954-[v.1.0.]-Örnek Holding-Hisse Devir Sözleşmesi-121026.docx`. Eski biçimdeki dosyalar klasör açılınca kendiliğinden yeni biçime çevrilir.
+
+**Belge adı:** varsayılan olarak tür (alt tür) - karşı taraf - durum (Taslak / Markup / Son hali / İmzalı) birleşimidir: `Hisse Devir Sözleşmesi-Yeni Yatırım-Taslak`. Ayarlar'dan yalnızca türe çevrilebilir. E-postalarda tür ve konu yazılır.
 
 **Sürüm:** bizim taslaklar v.1.0, v.2.0…; karşı tarafın markup'ı v.1.1.
 
 **Klasör:** `Müvekkil\Matter\`. Matter dosya adına yazılmaz; uygulamada her belge Müvekkil › Matter › Belge adı sırasıyla gösterilir. Belge adı belge tipinden önerilir, istenirse değiştirilir.
+
+## Belge tipleri
+Üç düzey: **Kategori › Tip › Alt tür** (yalnızca kategori zorunlu). Kategoriler: Sözleşme, Şirket Belgeleri, Dava ve İhtilaf, Görüş ve Rapor, Yazışma, Uyum, Diğer. Her tipin Türkçe ve İngilizce adı vardır; dosya adına arayüz dilindeki ad yazılır. Ayrıca bir **rol** (Alıcı tarafı, Satıcı tarafı, Kredi veren…) seçilebilir. Onay ekranında tipler tıklanabilir çiplerdir. Ayarlar › Belge tipleri'nde tip eklenir, yeniden adlandırılır, birleştirilir, kategorisi, anahtar kelimeleri, alt türleri ve rolleri değiştirilir.
+
+## Kayıtlar
+**Kayıtlar** sekmesi müvekkil ve matter kayıt kartıdır. Müvekkil: kısa ad (klasör ve dosya adında), ticari unvan, rozet kodu, diğer adlar, MERSİS no, vergi no, ticaret sicil no, e-posta alan adı, grup şirketleri. Belgede MERSİS ya da vergi no geçerse müvekkil kesin eşleşir; grup şirketlerinden biri geçerse ana müvekkil seçilir; e-postanın gönderen ya da alıcı alan adı müvekkilin alan adıysa o müvekkil seçilir. Matter: kod, durum (Açık / Beklemede / Kapandı), açılış tarihi, karşı taraflar. Kapanan matter öneri listelerine girmez; istenirse **Arşive taşı** ile belgeleri `Müvekkil\_Kapananlar\Matter` altına taşınır.
+
+## Yükleme
+- Dosya, klasör ya da e-postayı sayfanın **her yerine** bırakabilirsin; müvekkil ya da matter sayfasındayken bırakılanlar oraya dosyalanır. **Ctrl+V** ile panodaki dosya ya da ekran görüntüsü eklenir.
+- Belgeler üçer üçer paralel okunur; okunan metin tarayıcıda parmak izine göre saklanır, aynı dosya ikinci kez okunmaz. Oturum tablosunda her belge **Sırada → Okunuyor → Hazır / Kontrol et** aşamalarını gösterir; okuma durdurulabilir.
+- **Hazırları onayla** emin olunan belgeleri tek seferde kaydeder. **Tablo** görünümü bütün belgeleri tek ekranda düzenlenebilir satırlar olarak gösterir: hücreyi değiştir, seçili satırlara **aşağı kopyala**, **Seçilileri onayla**.
+- Kayıttan sonra **Geri al** bildirimi 30 saniye açık kalır.
+- **Klasörden al** ile gelen klasör yapısından müvekkil ve matter çıkarılır (`Örnek Holding\Proje Atlas\...`). **Klasör tasnifi** tablosunda her klasöre bir kez müvekkil/matter verilir, altındaki bütün belgeler onu alır; tanınmayan klasör adı tek tuşla müvekkil olarak kaydedilir. Böylece mevcut arşiv toplu içe alınır.
+- **E-postalar:** .eml ve .msg dosyaları toplu bırakılabilir. E-posta içindeki e-postalar ve ekleri de açılır, aynı ek birden çok e-postada varsa bir kez alınır, imza görselleri atlanır. E-postanın ekleri e-postanın müvekkil ve matter'ına önerilir; aynı konudaki yanıtlar sürüm olarak ilerler.
+- **UDN'i belgeye yaz:** isteğe bağlı olarak (varsayılan kapalı) Word belgesinin sol alt alt bilgisine `#78954` yazılır. Ayarlar'dan ya da onay ekranında belge bazında açılır; kayıtlı .docx için önizlemeden de yazılabilir.
+
+## Outlook ve izlenen gelen klasörü
+Ayarlar › **Gelen klasörü ve Outlook** ile bilgisayarındaki bir klasör izlenir: Secretary açıkken iki dakikada bir bakılır, yeni belge varsa Yükle ve dosyala sayfasında **Getir ve dosyala** çıkar; dosyalanan özgün dosya `_islendi` alt klasörüne taşınır.
+
+Outlook'tan otomatik akış (Power Automate):
+1. OneDrive'da **Secretary Gelen** klasörü aç ve OneDrive uygulamasıyla bilgisayarına eşitle.
+2. Power Automate › Oluştur › **Otomatik bulut akışı**. Tetikleyici: **Yeni bir e-posta geldiğinde (V3)** (Office 365 Outlook), klasör Gelen Kutusu. İsteğe bağlı Kimden / Konu filtresi.
+3. **E-postayı dışa aktar (V2)**: İleti Kimliği tetikleyiciden.
+4. **Dosya oluştur** (OneDrive for Business): klasör `/Secretary Gelen`, ad `formatDateTime(utcNow(),'yyMMdd-HHmmss')` + `.eml`, içerik dışa aktarma adımının Body çıktısı. Ekler .eml'in içindedir.
+5. Giden e-postalar için akışı kopyala, tetikleyici klasörünü **Gönderilmiş Öğeler** yap, dosya adının başına `giden-` ekle.
+6. Secretary'de **Klasör seç** ile bilgisayardaki Secretary Gelen klasörünü seç.
 
 ## Uygulama olarak yükleme
 Chrome ya da Edge'de sağ üstteki **Uygulamayı yükle** düğmesi (veya Ayarlar › Uygulama olarak kullan) Secretary'yi ayrı bir uygulama olarak yükler. Açılan pencerenin görev çubuğundaki simgesine sağ tıklayıp **Görev çubuğuna sabitle** seçilir (Mac'te Dock › Seçenekler › Dock'ta Tut). Sayfa çevrimdışıyken de açılır.
@@ -33,12 +61,15 @@ Müvekkil, matter, belge tipi ve belge adı alanlarında yazmaya başlayınca ka
 5. "Onayla ve kaydet" belgeyi yeni adıyla doğru klasöre kopyalar.
 
 ## Numara mantığı
-Her belgeye büro genelinde tek, sıralı bir numara verilir (ör. `78954`). Numarada müvekkil ya da matter parçası yoktur. Başlangıç numarası Ayarlar'dan verilir.
+Her belgeye büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#78954`). Numarada müvekkil ya da matter parçası yoktur. Başlangıç numarası Ayarlar'dan verilir.
 
 ## Müvekkil kartı ve arama
 - **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler, matter listesi ve belgeler. Matter'a basınca o matter'ın belgeleri listelenir; kayıtlı belge "İndir" ile, kaydedildiği adla indirilir (Chrome/Edge kaydetme penceresini o adla açar). Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
 - **Tanıma:** Daha önce kaydedilmiş bir müvekkil, dosya adında ya da içerikte ek, büyük-küçük harf, Türkçe karakter ve şirket türü (A.Ş., Ltd. Şti.) farkıyla geçse de tanınır; önüne eklenmiş kelimeler ("AKA ..." gibi) yeni müvekkil üretmez. Onay ekranında düzeltilen ad müvekkilin diğer adı olarak öğrenilir. Matter, dosya adı ve içerikteki kelimelerle müvekkilin mevcut matter'larına eşlenir.
-- **Arşiv araması** kural tabanlıdır: kayıtlı müvekkil, belge türü (`spa`, `nda`), belge no, sürüm (`v2`), uzantı, ay-yıl (`kasım 2026`) ve göreli tarih (`bu ay`, `son 30 gün`) kendiliğinden anlaşılır. `müvekkil:`, `matter:`, `tür:`, `taraf:`, `tarih:`, `önce:`, `sonra:` alanları, `"tam ifade"` ve `-hariç` desteklenir. İçerik, taraflar ve eski dosya adı da aranır; ek ve küçük yazım hataları tolere edilir. Üst çubuktaki arama kutusu her yerden çalışır (`/` tuşu).
+- **Arşiv araması** kural tabanlıdır: kayıtlı müvekkil, belge türü (`spa`, `nda`), belge no (`#78954`), sürüm (`v2`), uzantı, ay-yıl (`kasım 2026`) ve göreli tarih (`bu ay`, `son 30 gün`) kendiliğinden anlaşılır. `müvekkil:`, `matter:`, `tür:`, `taraf:`, `tarih:`, `önce:`, `sonra:` alanları, `"tam ifade"` ve `-hariç` desteklenir. Belgelerin **tam metni** `_secretary-metin.json` dosyasında tutulur ve aranır; küçük yazım hataları tolere edilir, sonuç azsa "Bunu mu demek istedin" önerilir.
+- Soldaki **filtre paneli** müvekkil, matter, kategori, tip, durum, rol, dosya türü ve tarih aralığına göre sayılı kutucuklar sunar. **Sürümleri grupla** aynı belgenin sürümlerini tek satırda toplar. **Madde görünümü** eşleşen maddeleri başlıklarıyla listeler.
+- **Ctrl+K** her yerden hızlı arama penceresini açar (müvekkil, matter, belge; son aramalar). Arşivde ↑/↓ satır seçer, Enter önizler, D indirir, E düzenler, X seçer, Esc kapatır.
+- **Önizleme paneli:** belge bilgileri, otomatik çıkarılan **özet** (taraflar, bedel, süre, uygulanacak hukuk, yetki/tahkim, fesih), eşleşen yerler, metin, sürümler, **Buna benzeyenler** ve İndir / Düzenle / Taşı / Klasörde göster / Yolu kopyala.
 - **Dil:** Üst çubuktaki EN/TR düğmesi ya da Ayarlar → Dil ile arayüz İngilizceye geçer.
 
 ## Düzenleme ve eski kayıtlar
@@ -48,9 +79,17 @@ Her belgeye büro genelinde tek, sıralı bir numara verilir (ör. `78954`). Num
 - Müvekkil sayfasındaki **Müvekkili düzenle** adı değiştirir (eski ad diğer adlara eklenir); başka bir müvekkilin adı yazılırsa ikisi birleşir. **Matter'ı düzenle** matter'ın adını, müvekkilini ve proje durumunu değiştirir. İki durumda da bütün belgeler yeniden adlandırılır.
 - Eski biçimdeki kayıtlar (noktalı numara, eski klasör adları, eski büro öneki) dosyalama klasörü açılınca kendiliğinden yeni biçime çevrilir. Eski numara "eski no" olarak saklanır ve aramada bulunur. Büro adı ya da "tür adda" ayarı değişince de adlar güncellenir.
 
+## Ad anlama ve öğrenme
+Onay ekranında her alanın altında alternatif öneriler ve **Neden:** açıklaması gösterilir (MERSİS eşleşti, dosya adında geçiyor, bu matter'da daha önce kullanıldı…). Bir öneriyi düzelttiğinde Secretary dosya adındaki kalıbı, başlığı ya da kısaltmayı senin seçiminle eşler; aynı kalıp gelince doğrudan o önerilir. Öğrenilenler Ayarlar'da listelenir ve silinebilir. Her belgenin bir **güven** rozeti vardır.
+
+## Onay ekranı ve klasör
+- Dosya rozeti (PDF / Word / Excel / E-posta / Görüntü), boyut ve sayfa sayısı; önceki sürüm varsa **karşılaştır** ile paragraf ve kelime düzeyinde fark.
+- **Klasör** sekmesi kayıt klasörünü ağaç olarak gezer: kayıtlı dosyalar, Secretary dışından eklenmiş dosyalar (**Dosyala** ile kaydedilir), diskte olmayan kayıtlar; **Yolu kopyala** ve **Klasörde göster**.
+- **Sağlık kontrolü** diskte olmayan kayıtları, kayıtsız dosyaları, kurala uymayan adları, aynı numaralı kayıtları, boş matter'ları ve aynı içerikli dosyaları bulur, düzeltme önerir.
+- Matter sayfasında belgelerin **zaman tüneli** vardır.
+
 ## Okuma ve kontroller
 - **OCR:** Metni olmayan (taranmış) PDF'lerin ilk iki sayfası ve JPG/PNG görüntüler Tesseract ile Türkçe+İngilizce okunur. İlk kullanımda dil verisi yüklenir, sonra tarayıcı önbelleğinden gelir.
-- **E-posta:** .eml ve Outlook .msg dosyalarının konusu, göndereni ve tarihi okunur; ekleri listeye ayrı belge olarak eklenir. E-posta onaylanınca ekleri aynı müvekkil ve matter'a önerilir. İmza logoları atlanır.
 - **Mükerrer uyarısı:** Her belgenin parmak izi (SHA-256) deftere yazılır. Aynı dosya tekrar gelirse eski numarası gösterilir ve tek tuşla atlanır.
 - **Otomatik sürüm:** Aynı matter'da aynı türde belge varsa sürüm kendiliğinden ilerler: bizim taslak v.2.0, karşı taraf markup'ı v.1.1. Dosya adında sürüm yazıyorsa o kullanılır; elle de değişir.
 
