@@ -215,6 +215,48 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;pad
 a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-decoration:underline}
 .bar a{color:var(--fg2);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar a:hover{color:var(--accent)}
 .hint button{min-height:20px;padding:0 6px;font-size:11.5px;margin-left:4px}
+
+/* palet, önizleme, filtreler, öneriler */
+kbd{font:500 10.5px var(--mono);border:1px solid var(--rule);border-bottom-width:2px;padding:0 4px;border-radius:3px;color:var(--muted);background:var(--panel2)}
+#pal{padding:0;width:min(680px,94vw);margin-top:9vh;border:1px solid var(--accent);background:var(--panel);color:var(--fg);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#pal::backdrop{background:rgba(0,0,0,.45)}
+#pal .sbox{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none}
+.palr{max-height:58vh;overflow:auto;padding:4px 0}
+.palr h6{margin:0;padding:8px 14px 3px;font:600 10px var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.palr .pi{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;min-height:34px}
+.palr .pi.on{background:var(--sel);box-shadow:inset 3px 0 0 var(--accent)}
+.palr .pi .pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palr .pi small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.palr .pi .no{font:500 11.5px var(--mono);color:var(--gold)}
+.palf{display:flex;gap:12px;flex-wrap:wrap;padding:7px 14px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted)}
+.pv{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);z-index:40;background:var(--panel);border-left:1px solid var(--accent);box-shadow:-18px 0 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.pvh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule)}.pvh b{flex:1;font:600 15px var(--serif)}
+#pvB{overflow:auto;padding:12px 14px 20px;flex:1}
+#pvB h3{margin:4px 0 2px;font:600 17px/1.3 var(--serif)}
+#pvB dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 10px;margin:10px 0;font-size:12.5px}#pvB dt{color:var(--muted)}#pvB dd{margin:0;overflow-wrap:anywhere}
+#pvB .pvact{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#pvB h5{margin:14px 0 6px;font:600 10px var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+#pvB .txt{white-space:pre-wrap;font-size:12.5px;line-height:1.55;background:var(--panel2);border:1px solid var(--rule2);padding:10px;max-height:340px;overflow:auto;color:var(--fg2)}
+#pvB .hit{font-size:12.5px;border-left:2px solid var(--gold);padding:3px 8px;margin:4px 0;color:var(--fg2)}
+.vlist button{display:flex;width:100%;gap:10px;align-items:center;border:0;border-bottom:1px solid var(--rule2);background:none;text-align:left;padding:5px 4px;min-height:30px;color:var(--fg2)}
+.vlist button.on{background:var(--sel);color:var(--fg)}.vlist button span{flex:1}.vlist .no{font:500 11.5px var(--mono);color:var(--gold)}
+.res tbody tr[data-row]{cursor:pointer}.res tr.kf td{background:var(--sel)}.res tr.kf td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.res tr.vsub td{background:color-mix(in srgb,var(--panel2) 70%,transparent)}.res tr.vsub td.new{padding-left:28px}
+.vg{min-height:20px;padding:0 6px;font-size:11px;margin-left:6px}
+#facets .fx{display:flex;align-items:center;gap:6px;padding:2px 12px;min-height:26px;font-size:12.5px;color:var(--fg2);cursor:pointer}
+#facets .fx:hover{background:var(--sel)}#facets .fx input{width:auto;min-height:0;margin:0}#facets .fx span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#facets .fx b{font:500 11.5px var(--mono);color:var(--muted)}
+#facets .fdr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 12px}#facets .fdr input{min-height:30px;font-size:12px;padding:2px 6px}
+#facets .fq{display:flex;gap:4px;flex-wrap:wrap;padding:2px 12px 6px}#facets .fq button,#facets .more{min-height:22px;font-size:11.5px;padding:0 7px;width:auto;display:inline-block}
+#facets .fhd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 2px}#facets .fhd b{font:600 11px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--fg2)}
+.dym{padding:8px 12px;border-bottom:1px solid var(--rule);font-size:13px;background:color-mix(in srgb,var(--gold) 10%,transparent)}.dym a{color:var(--accent);font-weight:600;cursor:pointer}
+.kh{font-size:11.5px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--rule2);display:flex;gap:12px;flex-wrap:wrap}
+.alts{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px;font-size:11.5px}.alts:empty{display:none}
+.alts .why{color:var(--muted);margin-right:4px}.alts .why b{color:var(--fg2);font-weight:500}
+.alts button{min-height:22px;padding:0 8px;font-size:11.5px;border-radius:11px;border-style:dashed}.alts button small{color:var(--muted);margin-left:4px;font-size:10.5px}
+.conf{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:2px 8px;border-radius:10px;border:1px solid var(--rule)}
+.conf.hi{border-color:#2fa37a;color:#5cc79c}.conf.lo{border-color:var(--gold);color:var(--gold)}
+.st.rdy{border-color:#2fa37a;color:#5cc79c}
+.rulel .it{display:inline-flex;gap:6px;align-items:center}
 @media(max-width:900px){.cgrid,.srch,.chead{grid-template-columns:minmax(0,1fr)}.gs{width:160px}}
 @media(max-width:700px){.two,.set,.setup{grid-template-columns:minmax(0,1fr)}.tools{margin-left:0}.bar{grid-template-columns:minmax(0,110px) minmax(0,1fr) 34px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:6px 0;border-bottom:1px solid var(--rule2)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:11.5px}}
@@ -248,7 +290,7 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
     <a href="#defter" data-v="defter"><svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg>Arşiv <span class="badge" id="bLog">0</span></a>
     <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</a>
   </nav>
-  <div class="tools"><form class="gs" id="gsForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input id="gq" placeholder="Ara…  /" aria-label="Arşivde ara"></form>
+  <div class="tools"><form class="gs" id="gsForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input id="gq" placeholder="Ara…  Ctrl+K" aria-label="Arşivde ara" autocomplete="off" readonly></form>
     <button type="button" class="quiet" id="installBtn" hidden title="Bilgisayara uygulama olarak yükle; sonra görev çubuğuna sabitlenebilir">Uygulamayı yükle</button>
     <button type="button" class="quiet" id="langBtn" title="Dil / Language">EN</button><span class="row" id="folder"></span></div>
 </header>
@@ -285,7 +327,7 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
       <div class="row" style="margin-top:6px"><button type="button" id="useNames">Adları işle</button><span class="sm mut">Bu adlar kurgusaldır; adla denemede dosya yazılmaz.</span></div></details>
   </div></div>
   <div class="panel"><h2><span>Bu oturum</span><small id="count"></small></h2><div class="pb" style="padding:0 0 8px">
-    <div class="row" style="padding:8px 12px 0;justify-content:flex-end"><button class="primary" type="button" id="startRev" hidden>İncelemeye başla</button></div>
+    <div class="row" style="padding:8px 12px 0;justify-content:flex-end"><button type="button" id="okAll" hidden>Hazırları onayla</button> <button class="primary" type="button" id="startRev" hidden>İncelemeye başla</button></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Belge</th><th>Durum</th><th>No</th><th>Kaydedildiği yer</th></tr></thead><tbody id="tb"></tbody></table></div>
     <p class="msg" id="msg" style="padding:0 12px"></p>
     <details id="psBox" hidden style="padding:0 12px"><summary>Bu tarayıcı klasöre yazamadı: PowerShell betiği</summary><div class="row" style="margin-top:6px"><button type="button" id="copy">Kopyala</button></div><pre id="ps"></pre></details>
@@ -314,7 +356,7 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
     </div></details>
   </div></div>
   <div class="srch"><aside class="panel" id="facets"></aside>
-    <div class="panel"><h2><span id="resT">Sonuçlar</span><small><button type="button" class="quiet" id="copyLog">CSV kopyala</button></small></h2><div class="scroll"><div id="bulkS"></div><table class="stack res"><thead><tr><th class="ck"><input type="checkbox" data-selall="srch" aria-label="Tümünü seç"></th><th>No</th><th>Belge</th><th>Tür · sürüm</th><th>Tarih</th><th></th></tr></thead><tbody id="logB"></tbody></table></div></div></div>
+    <div class="panel"><h2><span id="resT">Sonuçlar</span><small><label class="cb" style="display:inline-flex;margin-right:10px"><input type="checkbox" id="grpV">Sürümleri grupla</label><button type="button" class="quiet" id="copyLog">CSV kopyala</button></small></h2><div id="dym"></div><div class="scroll"><div id="bulkS"></div><table class="stack res"><thead><tr><th class="ck"><input type="checkbox" data-selall="srch" aria-label="Tümünü seç"></th><th>No</th><th>Belge</th><th>Tür · sürüm</th><th>Tarih</th><th></th></tr></thead><tbody id="logB"></tbody></table></div><div class="kh"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> önizle</span><span><kbd>D</kbd> indir</span><span><kbd>E</kbd> düzenle</span><span><kbd>X</kbd> seç</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> hızlı arama</span><span id="ftStat"></span></div></div></div>
 </section>
 
 <section class="view" id="v-ayarlar">
@@ -341,6 +383,7 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
     <p class="fg2" style="margin:0 0 10px">Her belgeye büro genelinde tek ve sıralı bir numara verilir, ör. <span class="mono">78954</span>. Numarada müvekkil ya da matter parçası yoktur; klasörler müvekkil ve matter adıyla açılır: <span class="mono">Müvekkil \ Matter adı</span>. Mevcut kayıtlarına uymak için başlangıç numarasını ver.</p>
     <div class="set"><span class="fg2">Sıradaki belge no</span><input id="nextDoc" type="number" min="1" style="max-width:160px"></div></div></div>
   <div class="panel"><h2>Öğrenilen belge tipleri</h2><div class="pb"><p class="sm mut" style="margin:0 0 8px">Onay ekranında yazdığın tipler. Anahtar kelime dosya adında geçerse tip kendiliğinden gelir.</p><div class="list" id="learned"></div></div></div>
+  <div class="panel"><h2>Düzeltmelerden öğrenilenler</h2><div class="pb"><p class="sm mut" style="margin:0 0 8px">Onay ekranında bir öneriyi düzelttiğinde Secretary dosya adındaki kalıbı, içerikteki başlığı ya da kısaltmayı senin seçiminle eşleştirir. Aynı kalıp gelince doğrudan bu seçim önerilir.</p><div class="list rulel" id="rules"></div></div></div>
 </section>
 
 <footer>Secretary · Belgeler bilgisayarından çıkmaz. Kayıt klasöründeki <span class="mono">_secretary-kayit.json</span> müvekkilleri, matter'ları, öğrenilen tipleri ve arşivi tutar; silme.</footer>
@@ -356,23 +399,26 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
   <p class="msg" id="edMsg" style="margin:8px 0 0"></p></form></dialog>
 <dialog id="rev">
   <div class="prog"><i id="bar"></i></div>
-  <div class="dh"><h3><span class="mark" style="width:28px;height:28px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c9a35c" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/></svg></span>Belgeyi kaydet</h3><span class="sm mut" id="revPos"></span></div>
+  <div class="dh"><h3><span class="mark" style="width:28px;height:28px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c9a35c" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/></svg></span>Belgeyi kaydet</h3><span class="row" style="gap:8px"><span id="rConf"></span><span class="sm mut" id="revPos"></span></span></div>
   <form class="db" id="revForm" autocomplete="off">
     <div class="sm mut">Yüklenen dosya</div>
     <div class="title" id="revTitle"></div>
     <div class="info" id="rInfo" hidden></div>
-    <div class="f"><label for="rClient"><span><span class="n">1</span>Müvekkil</span><span class="hint" id="hClient"></span></label><div class="acw"><span id="rcBadge" class="inb"></span><input id="rClient" required autocomplete="off" placeholder="Kayıtlı müvekkil adı"></div></div>
+    <div class="f"><label for="rClient"><span><span class="n">1</span>Müvekkil</span><span class="hint" id="hClient"></span></label><div class="acw"><span id="rcBadge" class="inb"></span><input id="rClient" required autocomplete="off" placeholder="Kayıtlı müvekkil adı"></div><div class="alts" id="aClient"></div></div>
     <div class="f"><label for="rType"><span><span class="n">2</span>Belge tipi</span><span class="hint" id="hType"></span></label>
-      <div class="two"><div class="acw"><input id="rType" required placeholder="ör. Kredi Sözleşmesi"></div><input id="rKw" placeholder="Dosya adında bu tipi gösteren kelime" aria-label="Anahtar kelime"></div></div>
+      <div class="two"><div class="acw"><input id="rType" required placeholder="ör. Kredi Sözleşmesi"></div><input id="rKw" placeholder="Dosya adında bu tipi gösteren kelime" aria-label="Anahtar kelime"></div><div class="alts" id="aType"></div></div>
     <div class="f"><label for="rMatter"><span><span class="n">3</span>Matter adı</span><span class="hint" id="hMatter"></span></label><div class="acw"><input id="rMatter" required></div>
-      <label class="cb"><input type="checkbox" id="rProj">Proje</label></div>
-    <div class="f"><label for="rTitle"><span><span class="n">4</span>Belge adı</span><span class="hint" id="hTitle"></span></label><input id="rTitle" required placeholder="ör. Hisse Devir Sözleşmesi Taslağı"></div>
+      <label class="cb"><input type="checkbox" id="rProj">Proje</label><div class="alts" id="aMatter"></div></div>
+    <div class="f"><label for="rTitle"><span><span class="n">4</span>Belge adı</span><span class="hint" id="hTitle"></span></label><input id="rTitle" required placeholder="ör. Hisse Devir Sözleşmesi Taslağı"><div class="alts" id="aTitle"></div></div>
     <div class="two f"><div><label for="rVer"><span>Sürüm</span><span class="hint" id="hVer"></span></label><input id="rVer"></div><div><label for="rDate" id="lDate"><span>Tarih</span></label><input id="rDate" inputmode="numeric"></div></div>
     <div class="prev"><div class="num" id="pNo"></div><div class="new" id="pName"></div><div class="path" id="pPath"></div></div>
-    <div class="row" style="justify-content:space-between"><div class="row"><button type="button" class="quiet" id="revBack">Geri</button><button type="button" class="quiet" id="revSkip">Atla</button><button type="button" class="quiet" id="revClose">Kapat</button></div><button class="primary" type="submit" id="revOk">Onayla ve kaydet</button></div>
+    <div class="row" style="justify-content:space-between"><div class="row"><button type="button" class="quiet" id="revBack">Geri</button><button type="button" class="quiet" id="revSkip">Atla</button><button type="button" class="quiet" id="revClose">Kapat</button></div><span class="row" style="gap:6px"><button type="button" id="revAll" hidden>Hazırları onayla</button><button class="primary" type="submit" id="revOk">Onayla ve kaydet</button></span></div>
     <p class="msg" id="revMsg" style="margin:8px 0 0"></p>
   </form>
 </dialog>
+<dialog id="pal" aria-label="Hızlı arama"><div class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input id="palQ" placeholder="Müvekkil, matter, belge no ya da içerik…" aria-label="Hızlı arama" autocomplete="off"><kbd style="margin-right:12px">Esc</kbd></div>
+  <div class="palr" id="palR"></div><div class="palf"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> aç</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> arşivde tüm sonuçlar</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> her ekranda</span></div></dialog>
+<aside id="pv" class="pv" hidden aria-label="Önizleme"><div class="pvh"><b>Önizleme</b><button type="button" class="quiet" id="pvX" aria-label="Kapat">×</button></div><div id="pvB"></div></aside>
 <datalist id="dlClients"></datalist><datalist id="dlTypes"></datalist><datalist id="dlMatters"></datalist>
 
 <script>
@@ -386,7 +432,7 @@ const cap=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
 const pad=(n,l)=>String(n).padStart(l,'0');
 const clean=s=>String(s).replace(/[<>:"/\\|?*]+/g,'-').replace(/\s+/g,' ').replace(/[ .]+$/,'').trim();
 const FS=!!window.showDirectoryPicker;
-const DATAFILE='_secretary-kayit.json';
+const DATAFILE='_secretary-kayit.json',FTFILE='_secretary-metin.json',FTMAX=400000;
 
 const BASE=[
  ['Hisse Devir Sözleşmesi',['hisse devir','pay devir','share purchase','share transfer','spa','hisse alim','pay alim','hisse satis'],'Hisse Devri'],
@@ -434,10 +480,11 @@ const DEC=[
  ['date','Tarih',[['MDY','AAGGYY (120926)'],['DMY','GGAAYY'],['YMD','YYAAGG']]],
  ['dsrc','Tarih kaynağı',[['today','Bugün'],['name','Addaki, yoksa bugün'],['mod','Dosya tarihi']]],
  ['ver','Sürüm harfi',[['party','B = karşı taraf'],['fixed','Hep A']]],
- ['mode','Orijinal dosya',[['copy','Yerinde kalsın'],['move','Silinsin (taşı)']]]];
+ ['mode','Orijinal dosya',[['copy','Yerinde kalsın'],['move','Silinsin (taşı)']]],
+ ['dnr','Belge adı',[['rich','Tür + karşı taraf + durum'],['type','Yalnızca tür']]]];
 
 const HAD=load('s',null);
-let S=Object.assign({lang:'en',firm:'',date:'MDY',dsrc:'today',type:'no',ver:'party',mode:'copy',look:'exec',fBody:'IBM Plex Sans',fHead:'Source Serif 4',fMono:'IBM Plex Mono',fs:'m',splash:'on'},load('s',{}));
+let S=Object.assign({dnr:'rich',lang:'en',firm:'',date:'MDY',dsrc:'today',type:'no',ver:'party',mode:'copy',look:'exec',fBody:'IBM Plex Sans',fHead:'Source Serif 4',fMono:'IBM Plex Mono',fs:'m',splash:'on'},load('s',{}));
 if(!S.v3){S.date='MDY';S.v3=1}
 if(!S.v5){S.dsrc='today';S.v5=1}
 if(!S.v6){S.lang='en';S.v6=1}
@@ -445,9 +492,9 @@ if(!S.v4){if(HAD){S.firm='';S.firmAsked=1}S.v4=1}
 const LANG=S.lang==='en'?'en':'tr',LOC=LANG==='en'?'en-GB':'tr-TR';document.documentElement.lang=LANG;
 const dateLabel=()=>(LANG==='en'?{MDY:'MMDDYY',DMY:'DDMMYY',YMD:'YYMMDD'}:{MDY:'AAGGYY',DMY:'GGAAYY',YMD:'YYAAGG'})[S.date];
 // Kayıt klasörü seçilmeden önce gösterilen kurgusal örnek veriler. Klasör seçilince klasördeki kayıt kullanılır.
-const DEMO=()=>({v:2,nextDoc:78954,clients:[{n:'Örnek Holding',a:[]},{n:'Deneme Akademi',a:[]},{n:'Mavi Enerji',a:[]}],matters:{},typeMatter:{},learned:[],log:[]});
-const EMPTY=()=>({v:2,nextDoc:78954,clients:[],matters:{},typeMatter:{},learned:[],log:[]});
-function norm(x){x.learned=x.learned||[];x.log=x.log||[];x.clients=(x.clients||[]).map(c=>({n:c.n,a:c.a||[]}));x.typeMatter=x.typeMatter||{};
+const DEMO=()=>({v:2,nextDoc:78954,clients:[{n:'Örnek Holding',a:[]},{n:'Deneme Akademi',a:[]},{n:'Mavi Enerji',a:[]}],matters:{},typeMatter:{},learned:[],rules:{},log:[]});
+const EMPTY=()=>({v:2,nextDoc:78954,clients:[],matters:{},typeMatter:{},learned:[],rules:{},log:[]});
+function norm(x){x.learned=x.learned||[];x.log=x.log||[];x.clients=(x.clients||[]).map(c=>({n:c.n,a:c.a||[]}));x.typeMatter=x.typeMatter||{};x.rules=x.rules||{};
   const M={};for(const m of Object.values(x.matters||{})){const k=fold(m.c)+'|'+fold(m.n);M[k]={c:m.c,n:m.n,proj:!!m.proj,seq:(M[k]?.seq||0)+(m.seq||0)}}x.matters=M;
   const mx=Math.max(0,...x.log.map(l=>/^\d+$/.test(l.no)?+l.no:0));x.nextDoc=Math.max(x.nextDoc||78954,mx+1);x.v=2;return x}
 let D=norm(load('d',null)||DEMO());
@@ -474,9 +521,9 @@ async function chooseRoot(){
   try{const h=await showDirectoryPicker({mode:'readwrite',id:'secretary-root'});if(!await perm(h,true))return;
     root=h;rootOk=true;await idb('put',h);
     const fd=await readData(h);D=norm(fd||(D.log.length?D:EMPTY()));
-    await persist();render();say(fd?tt`“${h.name}” klasöründeki kayıtlar yüklendi (${D.log.length} belge).`:tt`“${h.name}” kayıt klasörü olarak ayarlandı.`);await migrate();
+    await ftLoad();await persist();render();say(fd?tt`“${h.name}” klasöründeki kayıtlar yüklendi (${D.log.length} belge).`:tt`“${h.name}” kayıt klasörü olarak ayarlandı.`);await migrate();ftIndex();
     if(pending().length){prefetch();openRev(pending()[0])}}catch(e){if(e.name!=='AbortError')say(tt('Klasör seçilemedi: ')+e.message)}}
-async function regrant(){if(root&&await perm(root,true)){rootOk=true;const fd=await readData(root);if(fd)D=norm(fd);render();await migrate()}}
+async function regrant(){if(root&&await perm(root,true)){rootOk=true;const fd=await readData(root);if(fd)D=norm(fd);await ftLoad();render();await migrate();ftIndex()}}
 
 /* ---------- parsing ---------- */
 const allTypes=()=>[...D.learned,...BASE];
@@ -544,6 +591,7 @@ function draftFor(i){
   const r=parse(files[i]),d={client:r.client?.n||'',sugg:'',cFound:!!r.client,type:r.type?.l||'',src:r.src,hint:r.hint,kw:r.src==='dict'?'':r.kw,subject:r.subject,ver:r.ver,vName:r.vName,isB:r.isB,date:r.date,dFound:r.dFound,ext:r.ext,mEdited:false,cSrc:r.client?'name':''};
   const pre=files[i].pre;if(pre){if(pre.c){d.client=pre.c;d.cEdited=true;d.cSrc='pre'}if(pre.m){d.matter=pre.m;d.mEdited=true;d.proj=!!D.matters[fold(pre.c)+'|'+fold(pre.m)]?.proj}}
   if(!d.mEdited){if(d.client&&d.type){const s=suggestMatter(d,mtext(files[i]));d.matter=s.m;d.proj=s.p;d.mSrc=s.src}else{d.matter='';d.proj=!!r.type?.p}}
+  d.st=stOf(' '+fold(files[i].name.replace(/\.[^.]*$/,''))+' ')||(r.isB&&S.ver==='party'?'Markup':'');d.cps=[];d.keys=keysOf(files[i]);applyLearn(d,files[i]);snapOrig(d);
   return drafts[i]=d;
 }
 
@@ -591,16 +639,16 @@ async function parseMail(f){if(f.mail)return f.mail;const b=await blobOf(f);let 
 async function readText(f){
   const blob=await blobOf(f);if(!blob)return '';
   const ext=(f.name.split('.').pop()||'').toLowerCase();
-  if(ext==='eml'||ext==='msg'){const M=await parseMail(f);return `${M.subject}\nKimden: ${M.from}\nKime: ${M.to}\n\n${M.body}`.slice(0,20000)}
-  if(['jpg','jpeg','png','webp','bmp'].includes(ext))return ocr(f,[blob]);
+  if(ext==='eml'||ext==='msg'){const M=await parseMail(f);return `${M.subject}\nKimden: ${M.from}\nKime: ${M.to}\n\n${M.body}`.slice(0,FTMAX)}
+  if(['jpg','jpeg','png','webp','bmp'].includes(ext))return f.noOcr?'':ocr(f,[blob]);
   if(ext==='pdf'){pdfReady=pdfReady||loadScript(PDFJS).then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFW});await pdfReady;
     const doc=await pdfjsLib.getDocument({data:await blob.arrayBuffer()}).promise;let out='';
-    for(let n=1;n<=Math.min(3,doc.numPages);n++){const c=await (await doc.getPage(n)).getTextContent();let y=null;for(const it of c.items){if(y!==null&&Math.abs(it.transform[5]-y)>2)out+='\n';else if(y!==null)out+=' ';out+=it.str;y=it.transform[5]}out+='\n'}
-    if(out.replace(/\s/g,'').length>=40)return out;
+    for(let n=1;n<=Math.min(f.noOcr?400:200,doc.numPages);n++){const c=await (await doc.getPage(n)).getTextContent();let y=null;for(const it of c.items){if(y!==null&&Math.abs(it.transform[5]-y)>2)out+='\n';else if(y!==null)out+=' ';out+=it.str;y=it.transform[5]}out+='\n'}
+    if(out.replace(/\s/g,'').length>=40||f.noOcr)return out;
     return ocr(f,[...Array(Math.min(2,doc.numPages)).keys()].map(k=>async()=>{const pg=await doc.getPage(k+1),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;return cv}))}
   if(ext==='docx'){zipReady=zipReady||loadScript(JSZIPU);await zipReady;const z=await JSZip.loadAsync(await blob.arrayBuffer());const x=await z.file('word/document.xml')?.async('string');if(!x)return '';
     return x.replace(/<w:tab\/>/g,' ').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&')}
-  if(['txt','md','rtf','csv'].includes(ext))return (await blob.text()).slice(0,20000);
+  if(['txt','md','rtf','csv'].includes(ext))return (await blob.text()).slice(0,FTMAX);
   return null}
 const bare=v=>v.replace(/[ \t]+(A\.[ \t]?Ş\.|Anonim Şirketi|Limited Şirketi|Ltd\.[ \t]?Şti\.|Holding A\.Ş\.|Inc\.|LLC|GmbH|S\.A\.|B\.V\.|Ltd\.?)$/i,m=>/holding/i.test(m)?' Holding':'').trim();
 const titleCase=l=>l===l.toLocaleUpperCase('tr')?l.toLocaleLowerCase('tr').split(' ').map(cap).join(' '):l;
@@ -625,16 +673,17 @@ function analyzeText(text){
 async function enrich(i){
   const f=files[i];if(f.demo)return;
   f.infoP=f.infoP||(async()=>{f.hash=await hashOf(f);if(files[cur]===f&&rev.open)info();
-    try{const t=await readText(f);if(t===null)return {unsup:true};f.ftext=(t||'').slice(0,6000);if(!t.trim())return {empty:true};const I=analyzeText(t);
+    try{const t=await readText(f);if(t===null)return {unsup:true};f.ftext=(t||'').slice(0,6000);f.full=(t||'').slice(0,FTMAX);if(!t.trim())return {empty:true};const I=analyzeText(t);
       if(f.mail){I.mail=true;I.subType=I.type;I.type='E-posta Yazışması';I.tSrc='mail';I.title=f.mail.subject;if(f.mail.d)I.date=f.mail.d}
       return I}catch(e){return {err:e.message||String(e)}}})();
   const I=f.info=await f.infoP,d=draftFor(i);if(d.analyzed)return;d.analyzed=true;
-  if(!I.title&&!I.type&&!I.client&&!(I.parties||[]).length)return;
-  if(!d.cEdited&&d.cSrc!=='mail'&&d.cSrc!=='name'){const kp=(I.parties||[]).map(x=>snap(bare(x))).find(Boolean);
+  if(!I.title&&!I.type&&!I.client&&!(I.parties||[]).length){d.keys=keysOf(f);applyLearn(d,f);snapOrig(d);return}
+  if(!d.cEdited&&d.cSrc!=='mail'&&d.cSrc!=='name'&&d.cSrc!=='pre'){const kp=(I.parties||[]).map(x=>snap(bare(x))).find(Boolean);
     if(I.client){d.client=I.client.n;d.cSrc='content'}else if(kp){d.client=kp.n;d.cSrc='content'}}
   if(!d.tEdited&&d.src!=='dict'&&I.type){if(d.src!=='guess')d.subject='';d.type=I.type;d.src='content';d.kw=''}
   if(!d.dFound&&I.date&&S.dsrc==='name')d.date=fmtDate(I.date);
   if(!d.mEdited&&!d.mailM&&d.client&&d.type){const x=suggestMatter(I.subType?{...d,type:I.subType}:d,mtext(f),I.proj);d.matter=x.m;d.proj=x.p;d.mSrc=x.src}
+  d.cps=I.parties||[];if(!d.st)d.st=stOfText(f.ftext||'');d.keys=keysOf(f);applyLearn(d,f);snapOrig(d)
 }
 function prefetch(){(async()=>{for(const j of pending()){if(!files[j])return;await enrich(j)}render()})()}
 
@@ -646,7 +695,7 @@ function regClient(raw,quiet){const[n,...a]=String(raw).split(',').map(x=>clean(
   if(ex&&!confirm(tt`Kayıtlı “${ex.n}” ile aynı olabilir. Yine de yeni müvekkil olarak kaydedilsin mi?`))return false;
   if(!quiet&&!ex&&!confirm(tt`“${n}” yeni müvekkil olarak kaydedilsin mi?`))return false;
   D.clients.push({n,a});persist();return true}
-const dnOf=d=>clean(cap(d.nEdited&&d.title?d.title:d.type||''));
+const dnOf=d=>clean(cap(d.nEdited&&d.title?d.title:S.dnr==='type'?d.type||'':dnAuto(d)));
 const docN=l=>l.dn||l.t||'';
 const fileName=(no,v,c,m,dn,d6,ext)=>clean(`${S.firm?S.firm+' - ':''}${no} - ${vD(v)} ${clean(c)} - ${clean(dn)} - ${d6||''}`)+ext;
 function numFor(d){const c=D.clients.find(x=>fold(x.n)===fold(d.client)),key=fold(c?c.n:d.client)+'|'+fold(d.matter);
@@ -698,25 +747,26 @@ function autoVer(d){const n=numFor(d),k=n.key,t=fold(d.type),B=d.isB&&S.ver==='p
   if(B)return {v:`v.${vs.some(v=>v.n===mx&&v.l==='B')?mx+1:mx}.B`,prev};
   return {v:`v.${mx+1}.A`,prev}}
 function updRev(){const d=drafts[cur];if(!d)return;info();
-  if(!d.nEdited&&document.activeElement?.id!=='rTitle')$('#rTitle').value=dnOf(d);$('#hTitle').textContent=tt(d.nEdited?'Elle':'Belge tipinden');
+  if(!d.nEdited&&document.activeElement?.id!=='rTitle')$('#rTitle').value=dnOf(d);$('#hTitle').textContent=tt(d.nSrc==='learn'&&d.nEdited?'Düzeltmenden öğrenildi':d.nEdited?'Elle':S.dnr==='type'?'Belge tipinden':'Tür + karşı taraf + durum');
   if(!d.vEdited&&!d.vName&&regOf(d.client)&&d.type&&d.matter){const a=autoVer(d);d.ver=a.v;d.vPrev=a.prev;if(document.activeElement?.id!=='rVer')$('#rVer').value=vD(d.ver)}
   $('#hVer').textContent=d.vEdited?tt('Elle'):d.vName?tt('Addan'):d.vPrev?tt`Son ${vD(d.vPrev)} → otomatik`:tt('İlk sürüm');
   const c=D.clients.find(x=>fold(x.n)===fold(d.client));
   $('#hClient').className='hint'+(c?'':' w');const sn=!c&&d.client?snap(d.client):null,cd=c?D.log.filter(l=>l.c===c.n).length:0;
   $('#rcBadge').innerHTML=c?cBadge(c.n):'';
   $('#hClient').innerHTML=!d.client?esc(tt('Kayıtlı müvekkillerden seç')):sn?esc(tt`Kayıtlı “${sn.n}” mi?`)+`<button type="button" data-useclient="${esc(sn.n)}">${esc(tt('Evet, kullan'))}</button>`:
-    !c?esc(tt('Kayıtlı değil'))+`<button type="button" data-regclient="1">${esc(tt('Müvekkil olarak kaydet'))}</button>`:esc(d.cSrc==='mail'?tt`E-postadan · kayıtlı, ${cd} belge`:d.cSrc==='content'?tt`İçerikten eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='name'?tt`Addan eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='pre'?tt`Seçili klasörden · ${cd} belge`:tt`Kayıtlı · ${cd} belge`);
+    !c?esc(tt('Kayıtlı değil'))+`<button type="button" data-regclient="1">${esc(tt('Müvekkil olarak kaydet'))}</button>`:esc(d.cSrc==='mail'?tt`E-postadan · kayıtlı, ${cd} belge`:d.cSrc==='content'?tt`İçerikten eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='name'?tt`Addan eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='pre'?tt`Seçili klasörden · ${cd} belge`:d.cSrc==='learn'?tt`Düzeltmenden öğrenildi · ${cd} belge`:tt`Kayıtlı · ${cd} belge`);
   const t=typeByLabel(d.type);
   $('#hType').className='hint'+((t&&d.src!=='guess')||d.src==='content'?'':' w');
-  $('#hType').textContent=!d.type?(d.hint?tt`Bulunamadı (“${d.hint}” geçiyor), yaz`:tt('Bulunamadı, yaz')):d.src==='content'?({title:'İçerikten bulundu (başlık)',mail:'E-posta'})[files[cur].info?.tSrc]||'İçerikten tahmin':t?(d.src==='dict'?'Addan bulundu':'Listeden'):d.src==='guess'?'Kalıptan tahmin, kontrol et':'Yeni tip, öğrenilecek';$('#hType').textContent=tt($('#hType').textContent);
+  $('#hType').textContent=d.src==='learn'?'Düzeltmenden öğrenildi':!d.type?(d.hint?tt`Bulunamadı (“${d.hint}” geçiyor), yaz`:tt('Bulunamadı, yaz')):d.src==='content'?({title:'İçerikten bulundu (başlık)',mail:'E-posta'})[files[cur].info?.tSrc]||'İçerikten tahmin':t?(d.src==='dict'?'Addan bulundu':'Listeden'):d.src==='guess'?'Kalıptan tahmin, kontrol et':'Yeni tip, öğrenilecek';$('#hType').textContent=tt($('#hType').textContent);
   $('#rKw').hidden=!!(t&&d.src==='dict')||d.src==='content';
   const ms=Object.values(D.matters).filter(m=>c&&fold(m.c)===fold(c.n));
   $('#dlMatters').innerHTML=ms.map(m=>`<option value="${esc(m.n)}">${m.seq} ${esc(tt('belge'))}</option>`).join('');
   const n=numFor(d);
-  $('#hMatter').className='hint'+(n.m?'':' w');$('#hMatter').textContent=!d.matter?tt('Yaz'):n.m?(d.mSrc==='match'&&!d.mEdited?tt`Addan/içerikten eşleşti · ${n.m.seq} belge`:tt`Mevcut matter · ${n.m.seq} belge`):tt('Yeni matter açılacak');
+  $('#hMatter').className='hint'+(n.m?'':' w');$('#hMatter').textContent=!d.matter?tt('Yaz'):n.m?(d.mSrc==='learn'&&!d.mEdited?tt`Düzeltmenden öğrenildi · ${n.m.seq} belge`:d.mSrc==='match'&&!d.mEdited?tt`Addan/içerikten eşleşti · ${n.m.seq} belge`:tt`Mevcut matter · ${n.m.seq} belge`):tt('Yeni matter açılacak');
   if(c&&d.type&&d.matter){const x=namesFor(d,n);
     $('#pNo').innerHTML=`${esc(n.no)}<small>${esc(tt('sıradaki belge numarası'))}</small>`;$('#pName').textContent=x.name;$('#pPath').textContent=`${root?root.name:'[kayıt klasörü]'}\\${x.cDir}\\${x.mDir}\\`}
   else{$('#pNo').innerHTML=`<small style="margin:0">${esc(tt('Üç alan dolunca numara ve yeni ad burada görünür.'))}</small>`;$('#pName').textContent='';$('#pPath').textContent=''}
+  altsUI();confUI()
 }
 setTimeout(()=>{acAttach($('#rClient'),AC.client);acAttach($('#rMatter'),()=>AC.matter(drafts[cur]?.client));acAttach($('#rType'),AC.type);acAttach($('#rTitle'),()=>AC.dn(drafts[cur]?.client,drafts[cur]?.type));});
 $('#rClient').addEventListener('change',()=>{const d=drafts[cur],k=regOf($('#rClient').value);if(d&&k&&k.n!==d.client){d.client=k.n;$('#rClient').value=k.n;updRev()}});
@@ -726,7 +776,7 @@ $('#revForm').addEventListener('input',e=>{const d=drafts[cur],id=e.target.id;
   if(id==='rKw')d.kw=e.target.value.trim();
   if(id==='rMatter'){d.matter=e.target.value.trim();d.mEdited=true}
   if(id==='rProj')d.proj=e.target.checked;
-  if(id==='rTitle'){d.title=e.target.value.trim();d.nEdited=!!d.title}
+  if(id==='rTitle'){d.title=e.target.value.trim();d.nEdited=!!d.title;d.nSrc=''}
   if(id==='rVer'){d.ver='v.'+vI(e.target.value);d.vEdited=true}
   if(id==='rDate')d.date=e.target.value.trim();
   if((id==='rClient'||id==='rType')&&!d.mEdited&&regOf(d.client)&&d.type){const s=suggestMatter(d,mtext(files[cur]),files[cur].info?.proj);d.matter=s.m;d.proj=s.p;d.mSrc=s.src;$('#rMatter').value=d.matter;$('#rProj').checked=d.proj}
@@ -737,12 +787,13 @@ function teach(d){
   if(known){if(kw&&kw.length>1&&!known.m.includes(kw)){if(D.learned.includes(known))known.m.push(kw);else D.learned.unshift({k:known.k,l:known.l,m:[...known.m,kw],p:known.p})}return}
   D.learned.unshift({k:fold(d.type),l:clean(cap(d.type)),m:[...new Set([fold(d.type),kw].filter(w=>w&&w.length>1))],p:d.proj?clean(d.matter):undefined});
 }
-async function confirmRev(){
-  const d=drafts[cur],f=files[cur];if(!d.client||!d.type||!d.matter||!dnOf(d))return;
-  if(!/^\d{6}$/.test(d.date))return $('#revMsg').textContent=tt('Tarih 6 hane olmalı.');
-  {const k=regOf(d.client);if(!k)return $('#revMsg').textContent=tt('Bu müvekkil kayıtlı değil. Önce “Müvekkil olarak kaydet”e bas ya da kayıtlı bir müvekkil seç.');d.client=k.n}
+async function confirmRev(batch){
+  const d=drafts[cur],f=files[cur];if(!d.client||!d.type||!d.matter||!dnOf(d))return false;
+  if(!/^\d{6}$/.test(d.date)){$('#revMsg').textContent=tt('Tarih 6 hane olmalı.');return false}
+  {const k=regOf(d.client);if(!k){$('#revMsg').textContent=tt('Bu müvekkil kayıtlı değil. Önce “Müvekkil olarak kaydet”e bas ya da kayıtlı bir müvekkil seç.');return false}d.client=k.n}
+  if(!d.vEdited&&!d.vName){const a=autoVer(d);d.ver=a.v}
   d.type=clean(cap(d.type));d.client=clean(d.client);d.matter=clean(d.matter);
-  if(FS&&!f.demo&&(!root||!rootOk)){rev.close();$('#setup').classList.add('pulse');return say('Önce kayıt klasörünü seç; ardından inceleme kaldığı yerden sürer.')}
+  if(FS&&!f.demo&&(!root||!rootOk)){rev.close();$('#setup').classList.add('pulse');say('Önce kayıt klasörünü seç; ardından inceleme kaldığı yerden sürer.');return false}
   const n=numFor(d),x=namesFor(d,n);let written=false,finalName=x.name;
   $('#revOk').disabled=true;
   try{
@@ -759,13 +810,13 @@ async function confirmRev(){
     let m=D.matters[n.key];if(!m)m=D.matters[n.key]={c:c.n,n:d.matter,proj:d.proj,seq:0};D.nextDoc=+n.no+1;
     m.seq++;m.proj=d.proj;D.typeMatter[c.n+'|'+fold(d.type)]=d.matter;teach(d);
     const rec={no:n.no,d6:d.date,v:d.ver.replace(/^v\.?/i,''),h:f.hash||'',name:finalName,dir:x.cDir+'\\'+x.mDir,old:f.name,rel:f.rel||f.name,at:new Date().toLocaleString('tr-TR'),ts:Date.now(),dt:dateMs(d.date),c:c.n,t:d.type,dn:dnOf(d),m:d.matter,p:(f.info?.parties||[]).slice(0,5),x:(f.ftext||'').replace(/\s+/g,' ').slice(0,1500),src:{c:d.cSrc||'',t:d.src||''},ok:written};
-    if(!f.demo)D.log.push(rec);f.done=rec;
+    if(!f.demo){D.log.push(rec);if(f.full)ftPut(rec.no,f.full)}f.done=rec;learnFrom(d,f);
     // aynı müvekkil+tipteki bekleyen taslakları güncelle
     for(const j of pending()){const o=drafts[j];if(o&&!o.mEdited&&fold(o.client)===fold(c.n)&&fold(o.type)===fold(d.type)){o.matter=d.matter;o.proj=d.proj}}
     for(const j of pending())if(files[j].from===f){const o=draftFor(j);if(!o.cEdited){o.client=c.n;o.cSrc='mail'}if(!o.mEdited){o.matter=d.matter;o.proj=d.proj;o.mailM=true}}
-    await persist();
-  }catch(e){$('#revOk').disabled=false;return $('#revMsg').textContent=tt('Kaydedilemedi: ')+e.message}
-  $('#revOk').disabled=false;render();next();
+    await persist();if(!batch)await ftSave();
+  }catch(e){$('#revOk').disabled=false;$('#revMsg').textContent=tt('Kaydedilemedi: ')+e.message;return false}
+  $('#revOk').disabled=false;if(batch)return true;render();next();return true
 }
 function next(){const p=pending(),after=p.find(i=>i>cur)??p[0];if(after!==undefined)openRev(after);else{rev.close();const k=files.filter(f=>f.done).length;say(tt`Bitti: ${k} belge kaydedildi.`)}}
 $('#revForm').onsubmit=e=>{e.preventDefault();confirmRev()};
@@ -908,7 +959,7 @@ async function moveFile(oldDir,oldName,newDir,newName){
 function target(l){const ext=((l.name||'').match(/\.[^.]+$/)||[''])[0];
   return {name:fileName(l.no,'v.'+(l.v||'1.A'),l.c,l.m,docN(l),l.d6,ext),dir:clean(l.c)+'\\'+clean(l.m)}}
 let missing=0;
-async function applyRec(l,u){const nl={...l,...u},t=target(nl);
+async function applyRec(l,u){const nl={...l,...u},t=target(nl);if(u.no&&u.no!==l.no&&FT[l.no]!=null){FT[u.no]=FT[l.no];delete FT[l.no];ftDirty=true}
   if(l.ok&&root&&rootOk){try{nl.name=await moveFile(l.dir,l.name,t.dir,t.name)}catch(e){if(e.name!=='NotFoundError')throw e;missing++;nl.name=t.name}}else nl.name=t.name;
   nl.dir=t.dir;if(nl.d6)nl.dt=dateMs(nl.d6);Object.assign(l,nl);IX.delete(l)}
 function setProj(c,m,proj){const k=fold(c)+'|'+fold(m);D.matters[k]=D.matters[k]||{c,n:m,proj:false,seq:0};D.matters[k].proj=!!proj}
@@ -967,7 +1018,7 @@ async function delMatter(M){if(busy)return false;
   if(!confirm(tt`“${M.n}” matter'ı ve içindeki ${L.length} belge silinsin mi?`+'\n\n'+(disk?tt('Dosyalar kayıt klasöründen de silinir. Bu geri alınamaz.'):tt('Yalnızca kayıtlar silinir; diskteki dosyalara dokunulmaz.'))))return false;
   busy=true;let miss=0;
   try{for(const l of L){if(disk&&l.ok){try{await (await dirAt(l.dir,false)).removeEntry(l.name)}catch(e){if(e.name!=='NotFoundError')throw e;miss++}}
-      D.log.splice(D.log.indexOf(l),1);IX.delete(l)}
+      D.log.splice(D.log.indexOf(l),1);IX.delete(l);ftDel(l.no)}
     if(disk)await pruneDir(clean(M.c)+'\\'+clean(M.n));
     for(const [k,v] of Object.entries(D.typeMatter))if(k.startsWith(M.c+'|')&&fold(v)===fold(M.n))delete D.typeMatter[k];
     delete D.matters[fold(M.c)+'|'+fold(M.n)];rebuildMatters();await persist();
@@ -976,7 +1027,7 @@ async function delMatter(M){if(busy)return false;
   catch(e){say(tt('Silinemedi: ')+e.message);await persist();render();return false}
   finally{busy=false}}
 async function rmDoc(l){let gone=true;if(l.ok&&root&&rootOk){try{const d=await dirAt(l.dir,false);await d.removeEntry(l.name);await pruneDir(l.dir)}catch(e){if(e.name!=='NotFoundError')throw e;gone=false}}
-  const i=D.log.indexOf(l);if(i>=0)D.log.splice(i,1);IX.delete(l);SEL.delete(l);return gone}
+  const i=D.log.indexOf(l);if(i>=0)D.log.splice(i,1);IX.delete(l);SEL.delete(l);ftDel(l.no);return gone}
 async function delDoc(l){if(busy)return false;
   const disk=l.ok&&root&&rootOk;
   if(!confirm(tt`“${l.name}” silinsin mi?`+'\n\n'+(disk?tt('Dosya kayıt klasöründen de silinir. Bu geri alınamaz.'):tt('Yalnızca kayıt silinir; diskteki dosyaya dokunulmaz.'))))return false;
@@ -1101,7 +1152,7 @@ function relRange(q){const now=new Date(),D0=new Date(now.getFullYear(),now.getM
   return null}
 const typeFromWord=w=>{const fw=fold(w);if(!fw)return null;return allTypes().find(t=>fold(t.l)===fw||t.m.includes(fw))||null};
 function parseQ(raw){
-  const Q={terms:[],neg:[],phr:[],c:[],mt:[],t:[],p:[],no:[],v:[],ext:[],from:0,to:0,chips:[]};
+  const Q={traw:[],terms:[],neg:[],phr:[],c:[],mt:[],t:[],p:[],no:[],v:[],ext:[],from:0,to:0,chips:[]};
   const chip=(k,label,val,rawPart)=>Q.chips.push({k,label,val,raw:rawPart});
   let q=' '+lf(raw)+' ';
   const fieldVal=(f,v,rp,neg)=>{const k=FLD[f];if(!k)return false;
@@ -1139,13 +1190,13 @@ function parseQ(raw){
       const t=fp.length>=2?typeFromWord(ph):null;
       if(t&&(n>1||fp.length>=3)){Q.t.push(t.l);chip('t',tt('Tür'),t.l,ph);i+=n;done=true;break}
       const m=n>1&&Object.values(D.matters).find(m=>fold(m.n)===fp);if(m){Q.mt.push(fold(m.n));chip('mt',tt('Matter'),m.n,ph);i+=n;done=true;break}}
-    if(!done){const w=fold(rest[i]);if(w){Q.terms.push(w);chip('term',tt('Metin'),rest[i],rest[i])}i++}}
+    if(!done){const w=fold(rest[i]);if(w){Q.terms.push(w);Q.traw.push(rest[i]);chip('term',tt('Metin'),rest[i],rest[i])}i++}}
   return Q}
 const IX=new WeakMap();
-function ixOf(l){let x=IX.get(l);if(!x){x={no:String(l.no)+(l.ono?' '+l.ono:''),c:fold(l.c||''),m:fold(l.m||''),t:fold((l.t||'')+' '+(l.dn||'')),name:fold(l.name||''),old:fold(l.old||''),p:fold((l.p||[]).join(' ')),x:fold(l.x||''),ext:lf((l.name||'').split('.').pop()||''),v:vD(verOf(l)).slice(2)};IX.set(l,x)}return x}
+function ixOf(l){let x=IX.get(l);if(!x){x={no:String(l.no)+(l.ono?' '+l.ono:''),c:fold(l.c||''),m:fold(l.m||''),t:fold((l.t||'')+' '+(l.dn||'')),name:fold(l.name||''),old:fold(l.old||''),p:fold((l.p||[]).join(' ')),x:fold(FT[l.no]||l.x||''),ext:lf((l.name||'').split('.').pop()||''),v:vD(verOf(l)).slice(2)};IX.set(l,x)}return x}
 const W={no:10,c:8,m:7,t:6,name:5,p:4,old:3,x:2};
 function hitField(txt,w){if(!txt)return 0;const T=' '+txt;if(T.includes(' '+w+' ')||T.endsWith(' '+w))return 1;if(T.includes(' '+w))return .85;if(w.length>=4&&T.includes(w))return .5;
-  if(w.length>=4){for(const x of txt.split(' '))if(Math.abs(x.length-w.length)<=1&&lev(x,w)<=1)return .4;for(const x of txt.split(' '))if(x.length>w.length&&lev(x.slice(0,w.length),w)<=1)return .3}return 0}
+  if(w.length>=4&&txt.length<20000){for(const x of txt.split(' '))if(Math.abs(x.length-w.length)<=1&&lev(x,w)<=1)return .4;for(const x of txt.split(' '))if(x.length>w.length&&lev(x.slice(0,w.length),w)<=1)return .3}return 0}
 function search(Q){const out=[];
   for(const l of D.log){const x=ixOf(l),d=dOf(l);
     if(Q.c.length&&!Q.c.some(c=>x.c===fold(c)||x.c.includes(fold(c))))continue;
@@ -1217,7 +1268,7 @@ async function addFiles(list,pre){if(!D.clients.length){if(location.hash!=='#bel
   if(FS&&!list[0].demo&&(!root||!rootOk)){$('#setup').classList.remove('pulse');void $('#setup').offsetWidth;$('#setup').classList.add('pulse');return say(tt`${list.length} belge alındı. Önce kayıt klasörünü seç; onay ekranı sonra açılır.`)}
   prefetch();openRev(pending()[0])}
 const fromFiles=fl=>[...fl].filter(f=>!/^(\.|~\$)/.test(f.name)).map(f=>({name:f.name,lm:f.lastModified,file:f,rel:(f.webkitRelativePath||'').split('/').slice(1).join('\\')||f.name}));
-async function walk(dir,pre=''){const out=[];for await(const [n,h] of dir.entries()){if(h.kind==='file'){if(/^(\.|~\$)/.test(n)||n===DATAFILE)continue;const f=await h.getFile();out.push({name:n,lm:f.lastModified,rel:pre+n,h,parent:dir})}else out.push(...await walk(h,pre+n+'\\'))}return out}
+async function walk(dir,pre=''){const out=[];for await(const [n,h] of dir.entries()){if(h.kind==='file'){if(/^(\.|~\$)/.test(n)||n===DATAFILE||n===FTFILE)continue;const f=await h.getFile();out.push({name:n,lm:f.lastModified,rel:pre+n,h,parent:dir})}else out.push(...await walk(h,pre+n+'\\'))}return out}
 
 $('#fFiles').onchange=e=>{addFiles(fromFiles(e.target.files));e.target.value=''};
 const dz=$('#drop');
@@ -1651,7 +1702,7 @@ applyLook();
 route();render();
 if(!S.firmAsked){$('#firmIn').value=S.firm;setTimeout(()=>{$('#firmDlg').showModal();$('#firmIn').focus()},S.splash==='off'?0:2100)}
 $('#firmForm').onsubmit=e=>{e.preventDefault();S.firm=$('#firmIn').value.trim();S.firmAsked=1;$('#firmDlg').close();drafts={};render()};
-(async()=>{if(!FS)return;const h=await idb('get');if(!h)return;root=h;rootOk=await perm(h,false);if(rootOk){const fd=await readData(h);if(fd)D=norm(fd)}render();if(rootOk)await migrate()})();
+(async()=>{if(!FS)return;const h=await idb('get');if(!h)return;root=h;rootOk=await perm(h,false);if(rootOk){const fd=await readData(h);if(fd)D=norm(fd);await ftLoad()}render();if(rootOk){await migrate();ftIndex()}})();
 }
 </script>
 </body>
