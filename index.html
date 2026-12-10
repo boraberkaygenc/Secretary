@@ -69,6 +69,16 @@ h3{font-size:12px;font-weight:700;letter-spacing:.72px;text-transform:uppercase;
 .drop{border:1px dashed var(--rule);border-radius:2px;padding:26px 16px;text-align:center;background:var(--panel2)}
 .drop.on{border-color:var(--accent);background:var(--sel)}
 .drop p{margin:0 0 12px;color:var(--fg2)}
+#dropAll{position:fixed;inset:10px;z-index:90;border:2px dashed var(--accent);border-radius:6px;background:color-mix(in srgb,var(--bg) 78%,transparent);display:flex;align-items:center;justify-content:center;pointer-events:none;backdrop-filter:blur(2px)}
+#dropAll[hidden]{display:none}#dropAll div{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:24px 32px;background:var(--panel);border:1px solid var(--rule);border-radius:4px}
+#dropAll b{font:600 20px/1.2 var(--serif);color:var(--accent)}#dropAll small{color:var(--fg3,var(--fg2));font-size:12px}
+.st.rd{color:var(--accent)}.st.rd::before{content:'';display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;border:1.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite;vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qbar{display:inline-block;width:120px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}.qbar u{display:block;height:100%;background:var(--accent);transition:width .3s}
+table.grid td{padding:3px 4px;vertical-align:middle}table.grid input:not([type=checkbox]){width:100%;min-width:110px;padding:4px 6px;font-size:12.5px}table.grid .gname{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.grid .ck,table.grid th.ck{width:26px}table.cls input{min-width:150px;padding:4px 6px}table.cls td{vertical-align:middle}
+.inbar{margin:0 0 12px;padding:10px 14px;border:1px solid var(--accent);background:var(--sel);border-radius:2px;display:flex;gap:10px;align-items:center}.inbar[hidden]{display:none}
+details.pa ol{padding-left:18px;line-height:1.6}details.pa summary{cursor:pointer;margin-top:8px}
 .setup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .setup.pulse{animation:p 1s 2}@keyframes p{50%{box-shadow:0 0 0 3px var(--accent)}}
 table{width:100%;border-collapse:collapse}
@@ -335,6 +345,7 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
 </section>
 
 <section class="view" id="v-belgeler">
+  <div class="inbar" id="inboxBar" hidden></div>
   <div class="panel" id="setupP"><h2>Kayıt klasörü</h2><div class="pb setup" id="setup">
     <div><div class="fg2" id="setupTxt">Belgelerin kaydedileceği klasörü seç. Müvekkil ve matter klasörleri bunun içinde açılır; arşiv kaydı da bu klasöre yazılır, böylece numaralar hiç sıfırlanmaz.</div></div>
     <button class="primary" type="button" id="chooseRoot">Kayıt klasörünü seç</button></div></div>
@@ -351,9 +362,13 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
       <textarea id="names" aria-label="Dosya adları, her satıra bir"></textarea>
       <div class="row" style="margin-top:6px"><button type="button" id="useNames">Adları işle</button><span class="sm mut">Bu adlar kurgusaldır; adla denemede dosya yazılmaz.</span></div></details>
   </div></div>
-  <div class="panel"><h2><span>Bu oturum</span><small id="count"></small></h2><div class="pb" style="padding:0 0 8px">
-    <div class="row" style="padding:8px 12px 0;justify-content:flex-end"><button type="button" id="okAll" hidden>Hazırları onayla</button> <button class="primary" type="button" id="startRev" hidden>İncelemeye başla</button></div>
+  <div class="panel" id="clsP" hidden><h2><span>Klasör tasnifi</span><small>Her klasöre bir kez müvekkil ve matter ver; altındaki tüm belgeler onu alır.</small></h2><div class="pb" style="padding:0 0 8px">
+    <div class="scroll"><table class="stack cls"><thead><tr><th>Klasör</th><th>Müvekkil</th><th>Matter</th><th>Durum</th></tr></thead><tbody id="clsB"></tbody></table></div></div></div>
+  <div class="panel" id="sessP"><h2><span>Bu oturum</span><small id="count"></small></h2><div class="pb" style="padding:0 0 8px">
+    <div class="row" style="padding:8px 12px 0;justify-content:flex-end"><span id="qStat" class="row" style="gap:6px;margin-right:auto"></span><span class="seg sm" id="qvSeg"><label><input type="radio" name="qv" value="card"> Kart</label><label><input type="radio" name="qv" value="grid"> Tablo</label></span><button type="button" id="okAll" hidden>Hazırları onayla</button> <button class="primary" type="button" id="startRev" hidden>İncelemeye başla</button></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Belge</th><th>Durum</th><th>No</th><th>Kaydedildiği yer</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div id="gridP" hidden><div class="row" style="padding:6px 12px;gap:6px;flex-wrap:wrap"><span class="sm mut">Aşağı kopyala (ilk seçilinin değeri):</span><button type="button" class="quiet" data-gfill="c">Müvekkil</button><button type="button" class="quiet" data-gfill="m">Matter</button><button type="button" class="quiet" data-gfill="t">Belge tipi</button><button type="button" class="quiet" data-gfill="d">Tarih</button><button type="button" class="primary" id="gOk" style="margin-left:auto">Seçilileri onayla</button></div>
+    <div class="scroll"><table class="stack grid"><thead><tr><th class="ck"><input type="checkbox" id="gAll" aria-label="Tümünü seç"></th><th>Dosya</th><th>Müvekkil</th><th>Matter</th><th>Belge tipi</th><th>Belge adı</th><th>Sürüm</th><th>Tarih</th><th>Durum</th><th></th></tr></thead><tbody id="gridB"></tbody></table></div></div>
     <p class="msg" id="msg" style="padding:0 12px"></p>
     <details id="psBox" hidden style="padding:0 12px"><summary>Bu tarayıcı klasöre yazamadı: PowerShell betiği</summary><div class="row" style="margin-top:6px"><button type="button" id="copy">Kopyala</button></div><pre id="ps"></pre></details>
   </div></div>
@@ -415,10 +430,26 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
   <div class="panel"><h2>Numara mantığı</h2><div class="pb">
     <p class="fg2" style="margin:0 0 10px">Her belgeye büro genelinde tek ve sıralı bir numara verilir, ör. <span class="mono">78954</span>. Numarada müvekkil ya da matter parçası yoktur; klasörler müvekkil ve matter adıyla açılır: <span class="mono">Müvekkil \ Matter adı</span>. Mevcut kayıtlarına uymak için başlangıç numarasını ver.</p>
     <div class="set"><span class="fg2">Sıradaki belge no</span><input id="nextDoc" type="number" min="1" style="max-width:160px"></div></div></div>
+  <div class="panel"><h2>Gelen klasörü ve Outlook</h2><div class="pb">
+    <div class="set"><span class="fg2">İzlenen gelen klasörü</span><span class="row" style="gap:6px"><span class="sm mut" id="inboxSt">Seçilmedi</span><button type="button" data-inbox="pick">Klasör seç</button><button type="button" class="quiet" data-inbox="off">Kapat</button></span></div>
+    <p class="sm mut" style="margin:6px 0">Bu klasöre düşen her belge (e-posta dahil) Secretary açıkken iki dakikada bir kontrol edilir; Belgeler sayfasında "Getir ve dosyala" çıkar. Dosyalanan özgün dosya klasördeki <span class="mono">_islendi</span> alt klasörüne taşınır.</p>
+    <div class="set"><span class="fg2">Klasör adından müvekkil</span><div class="seg" id="foldSeg"><label><input type="radio" name="fold" value="on"> Açık</label><label><input type="radio" name="fold" value="off"> Kapalı</label></div></div>
+    <details class="pa"><summary>Outlook'tan otomatik: Power Automate kurulumu (gelen ve giden)</summary>
+      <ol class="sm">
+        <li>OneDrive'da <b>Secretary Gelen</b> adlı bir klasör aç ve OneDrive uygulamasıyla bilgisayarına eşitle.</li>
+        <li><a href="https://make.powerautomate.com" target="_blank" rel="noopener">Power Automate</a> → <b>Oluştur</b> → <b>Otomatik bulut akışı</b>. Tetikleyici: <b>Yeni bir e-posta geldiğinde (V3)</b> (Office 365 Outlook). Klasör: Gelen Kutusu. İsteğe bağlı: <i>Kimden</i> ya da <i>Konu filtresi</i> ile yalnızca müvekkil e-postalarını al.</li>
+        <li>Adım ekle: <b>E-postayı dışa aktar (V2)</b> (Export email). İleti Kimliği: tetikleyiciden <i>İleti Kimliği</i>.</li>
+        <li>Adım ekle: <b>Dosya oluştur</b> (OneDrive for Business). Klasör yolu: <span class="mono">/Secretary Gelen</span>. Dosya adı: <span class="mono">formatDateTime(utcNow(),'yyMMdd-HHmmss')</span> ve sonuna <span class="mono">.eml</span>. Dosya içeriği: dışa aktarma adımının <i>Body</i> çıktısı. Ekler .eml dosyasının içinde gelir; Secretary onları kendisi ayırır.</li>
+        <li>Giden e-postalar için akışı kopyala; tetikleyici klasörünü <b>Gönderilmiş Öğeler</b> yap ve dosya adının başına <span class="mono">giden-</span> ekle.</li>
+        <li>Secretary'de yukarıdaki <b>Klasör seç</b> ile bilgisayarındaki <b>Secretary Gelen</b> klasörünü seç. Bitti.</li>
+      </ol>
+      <p class="sm mut">Elle de olur: Outlook'tan e-postaları seçip Secretary penceresine sürükle ya da masaüstüne .msg olarak kaydedip bırak. E-posta içindeki e-postalar ve ekleri de açılır; aynı ek birden çok e-postada varsa bir kez alınır, imza görselleri atlanır.</p>
+    </details></div></div>
   <div class="panel"><h2>Belge tipleri</h2><div class="pb"><p class="sm mut" style="margin:0 0 8px">Kategori › Tip › Alt tür. Her tipin Türkçe ve İngilizce adı var; arayüz dili hangisiyse dosya adına o yazılır. Anahtar kelime dosya adında ya da başlıkta geçerse tip kendiliğinden gelir. Ad değişince o tipteki belgeler yeniden adlandırılır.</p><div id="taxEd"></div></div></div>
   <div class="panel"><h2>Düzeltmelerden öğrenilenler</h2><div class="pb"><p class="sm mut" style="margin:0 0 8px">Onay ekranında bir öneriyi düzelttiğinde Secretary dosya adındaki kalıbı, içerikteki başlığı ya da kısaltmayı senin seçiminle eşleştirir. Aynı kalıp gelince doğrudan bu seçim önerilir.</p><div class="list rulel" id="rules"></div></div></div>
 </section>
 
+<div id="dropAll" hidden></div>
 <footer>Secretary · Belgeler bilgisayarından çıkmaz. Kayıt klasöründeki <span class="mono">_secretary-kayit.json</span> müvekkilleri, matter'ları, öğrenilen tipleri ve arşivi tutar; silme.</footer>
 
 <dialog id="firmDlg"><form class="db" id="firmForm" autocomplete="off">
@@ -569,8 +600,8 @@ Yeni Yatırım Holding SHA taslak.docx
 Deneme Akademi sözleşme son hali.docx`;
 
 /* ---------- storage: IndexedDB for the folder handle, JSON in the folder for data ---------- */
-const idb=(op,val)=>new Promise(res=>{try{const r=indexedDB.open('secretary',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');
-  r.onsuccess=()=>{try{const s=r.result.transaction('kv',op==='get'?'readonly':'readwrite').objectStore('kv');const q=op==='get'?s.get('root'):s.put(val,'root');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}};r.onerror=()=>res(null)}catch(e){res(null)}});
+const idb=(op,val,key='root')=>new Promise(res=>{try{const r=indexedDB.open('secretary',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');
+  r.onsuccess=()=>{try{const s=r.result.transaction('kv',op==='get'?'readonly':'readwrite').objectStore('kv');const q=op==='get'?s.get(key):s.put(val,key);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}};r.onerror=()=>res(null)}catch(e){res(null)}});
 async function perm(h,ask){if(!h.queryPermission)return true;if(await h.queryPermission({mode:'readwrite'})==='granted')return true;return ask?(await h.requestPermission({mode:'readwrite'}))==='granted':false}
 async function readData(h){try{const f=await (await h.getFileHandle(DATAFILE)).getFile();return JSON.parse(await f.text())}catch(e){return null}}
 async function persist(){save('d',D);save('s',S);if(root&&rootOk){try{const w=await (await root.getFileHandle(DATAFILE,{create:true})).createWritable();await w.write(JSON.stringify(D,null,1));await w.close()}catch(e){say(tt('Kayıt defteri klasöre yazılamadı: ')+e.message)}}}
@@ -653,7 +684,8 @@ function draftFor(i){
   if(drafts[i])return drafts[i];
   const r=parse(files[i]),d={client:r.client?.n||'',sugg:'',cFound:!!r.client,type:r.type?.l||'',src:r.src,hint:r.hint,kw:r.src==='dict'?'':r.kw,subject:r.subject,ver:r.ver,vName:r.vName,isB:r.isB,date:r.date,dFound:r.dFound,ext:r.ext,mEdited:false,cSrc:r.client?'name':''};
   const pre=files[i].pre;if(pre){if(pre.c){d.client=pre.c;d.cEdited=true;d.cSrc='pre'}if(pre.m){d.matter=pre.m;d.mEdited=true;d.proj=!!D.matters[fold(pre.c)+'|'+fold(pre.m)]?.proj}}
-  if(!d.mEdited){if(d.client&&d.type){const s=suggestMatter(d,mtext(files[i]));d.matter=s.m;d.proj=s.p;d.mSrc=s.src}else{d.matter='';d.proj=!!r.type?.p}}
+  else if(!r.client||S.fold!=='off'){const g=S.fold==='off'?null:folderGuess(files[i].rel);if(g&&(!r.client||fold(r.client.n)!==fold(g.c))){d.client=g.c;d.cSrc='folder';d.fGuess=g;const mk=D.matters[fold(g.c)+'|'+fold(g.m)];if(g.m&&mk&&mk.st!=='kapali'){d.matter=mk.n;d.mEdited=false;d.mSrc='folder';d.proj=!!mk.proj;d.fM=true}}}
+  if(!d.mEdited&&!d.fM){if(d.client&&d.type){const s=suggestMatter(d,mtext(files[i]));d.matter=s.m;d.proj=s.p;d.mSrc=s.src}else{d.matter='';d.proj=!!r.type?.p}}
   const FN0=' '+fold(files[i].name.replace(/\.[^.]*$/,''))+' ';d.cat=r.type?.cat||'';d.sub=subOf(r.type,FN0);d.role='';d.burn=S.udn==='on'&&/\.docx$/i.test(files[i].name);
   d.st=stOf(FN0)||(r.isB&&S.ver==='party'?stLbl(STS[1]):'');d.cps=[];d.keys=keysOf(files[i]);applyLearn(d,files[i]);snapOrig(d);
   return drafts[i]=d;
@@ -694,7 +726,7 @@ function mime(raw,out){const k=raw.search(/\r?\n\r?\n/),H=heads(k<0?raw:raw.slic
 async function parseMail(f){if(f.mail)return f.mail;const b=await blobOf(f);let M;
   if(/\.msg$/i.test(f.name)){msgReady=msgReady||loadScript('lib/msgreader.min.js');await msgReady;const r=new MsgReader(await b.arrayBuffer()),d=r.getFileData();
     M={subject:d.subject||'',from:[d.senderName,d.senderEmail&&`<${d.senderEmail}>`].filter(Boolean).join(' '),to:(d.recipients||[]).map(x=>x.name||x.email).filter(Boolean).join(', '),date:d.messageDeliveryTime||d.clientSubmitTime||d.creationTime||'',
-      body:d.body||(d.bodyHtml||'').replace(/<[^>]+>/g,' '),atts:(d.attachments||[]).filter(a=>!a.innerMsgContent).map(a=>{try{const x=r.getAttachment(a);return {name:x.fileName||a.fileName||'ek',data:x.content}}catch(e){return null}}).filter(Boolean)}}
+      body:d.body||(d.bodyHtml||'').replace(/<[^>]+>/g,' '),atts:(d.attachments||[]).map(a=>{try{const x=r.getAttachment(a);let nm=x.fileName||a.fileName||'ek';if(a.innerMsgContent&&/^(undefined)?\.msg$/i.test(nm))nm=(a.innerMsgContentFields?.subject||'ileti').replace(/[\\/:*?"<>|]/g,' ')+'.msg';return {name:nm,data:x.content}}catch(e){return null}}).filter(Boolean)}}
   else{const raw=decBytes(new Uint8Array(await b.arrayBuffer()),'latin1'),out={atts:[],text:'',html:''},H=mime(raw,out);
     M={subject:words(H.subject),from:words(H.from),to:words(H.to),date:H.date||'',body:out.text||out.html.replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<br\s*\/?>|<\/p>|<\/div>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&'),atts:out.atts}}
   M.d=M.date?new Date(M.date):null;if(M.d&&isNaN(M.d))M.d=null;
@@ -726,32 +758,32 @@ function analyzeText(text){
     if(dt||w.some(x=>HEADS.has(x))){title=titleCase(l);if(dt)type=dt.l;else{const h=w.findIndex(x=>HEADS.has(x)),ws=title.split(' ');type=ws.slice(Math.max(0,h-3),h+1).join(' ')}break}}
   let tSrc=title?'title':'';
   if(!type){const dt=allTypes().find(t=>t.m.some(q=>q.length>3&&FT.slice(0,4000).includes(' '+q+' ')));if(dt){type=dt.l;tSrc='body'}}
-  let client=idClients(T)[0]||findClients(FT.trim())[0]?.c||null;
+  const idc=idClients(T)[0];let client=idc||findClients(FT.trim())[0]?.c||null;
   const seen=new Set(),parties=[];for(const m of T.slice(0,6000).matchAll(PARTY)){const v=titleCase(m[1].replace(/\s+/g,' ').trim());const k=fold(v);if(v.length<90&&!seen.has(k)&&!(S.firm&&k.startsWith(fold(S.firm)))){seen.add(k);parties.push(v)}if(parties.length>=5)break}
   let date=null,m=T.match(/(?:^|\D)(\d{1,2})[./](\d{1,2})[./](\d{4})(?!\d)/);
   if(m&&+m[2]>=1&&+m[2]<=12)date=new Date(+m[3],+m[2]-1,+m[1]);
   else{m=fold(T).match(/ (\d{1,2}) (ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik) (\d{4}) /);if(m)date=new Date(+m[3],MONTHS.indexOf(m[2]),+m[1])}
   const pm=T.match(/(?:Proje|PROJE|Project|PROJECT)\s+[“"']?([A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü]{2,})/)||T.match(/[“"']([A-ZÇĞİÖŞÜ][A-Za-zçğıöşü]{2,})[”"']\s+(?:Projesi|PROJESİ)/);
-  return {proj:pm?titleCase(pm[1]):'',title,type,tSrc,client,parties,date,snippet:lines.slice(0,8).join('\n').slice(0,420),chars:text.length};
+  return {cWhy:idc?'id':'',proj:pm?titleCase(pm[1]):'',title,type,tSrc,client,parties,date,snippet:lines.slice(0,8).join('\n').slice(0,420),chars:text.length};
 }
 async function enrich(i){
   const f=files[i];if(f.demo)return;
   f.infoP=f.infoP||(async()=>{f.hash=await hashOf(f);if(files[cur]===f&&rev.open)info();
     await fileFacts(f);
-    try{const t=await readText(f);if(t===null)return {unsup:true};f.ftext=(t||'').slice(0,6000);f.full=(t||'').slice(0,FTMAX);if(!t.trim())return {empty:true};const I=analyzeText(t);
+    try{let t=isMail(f.name)?null:await txCache.get(f.hash);if(t==null){t=await readText(f);if(t&&!isMail(f.name))txCache.put(f.hash,t)}else f.cached=true;if(t===null)return {unsup:true};f.ftext=(t||'').slice(0,6000);f.full=(t||'').slice(0,FTMAX);if(!t.trim())return {empty:true};const I=analyzeText(t);
       if(f.mail){I.mail=true;I.subType=I.type;I.type='E-posta Yazışması';I.tSrc='mail';I.title=f.mail.subject;if(f.mail.d)I.date=f.mail.d}
       return I}catch(e){return {err:e.message||String(e)}}})();
   const I=f.info=await f.infoP,d=draftFor(i);if(d.analyzed)return;d.analyzed=true;
   if(!I.title&&!I.type&&!I.client&&!(I.parties||[]).length){d.keys=keysOf(f);applyLearn(d,f);snapOrig(d);return}
-  if(!d.cEdited&&d.cSrc!=='mail'&&d.cSrc!=='name'&&d.cSrc!=='pre'){const kp=(I.parties||[]).map(x=>snap(bare(x))).find(Boolean);
+  if(f.mail&&!d.cEdited&&!I.client){const dc=domClient(f.mail);if(dc){I.client=dc;I.cWhy='dom'}}
+  if(!d.cEdited&&d.cSrc!=='mail'&&d.cSrc!=='name'&&d.cSrc!=='pre'&&!(d.cSrc==='folder'&&!(I.client&&I.cWhy==='id'))){const kp=(I.parties||[]).map(x=>snap(bare(x))).find(Boolean);
     if(I.client){d.client=I.client.n;d.cSrc='content'}else if(kp){d.client=kp.n;d.cSrc='content'}}
   if(!d.tEdited&&d.src!=='dict'&&I.type){if(d.src!=='guess')d.subject='';d.type=I.type;d.src='content';d.kw=''}
   if(!d.dFound&&I.date&&S.dsrc==='name')d.date=fmtDate(I.date);
-  if(!d.mEdited&&!d.mailM&&d.client&&d.type){const x=suggestMatter(I.subType?{...d,type:I.subType}:d,mtext(f),I.proj);d.matter=x.m;d.proj=x.p;d.mSrc=x.src}
+  if(!d.mEdited&&!d.mailM&&!d.fM&&d.client&&d.type){const x=suggestMatter(I.subType?{...d,type:I.subType}:d,mtext(f),I.proj);d.matter=x.m;d.proj=x.p;d.mSrc=x.src}
   {const tk=typeByLabel(d.type);if(tk){d.cat=tk.cat;if(!d.sub)d.sub=subOf(tk,' '+fold((f.ftext||'').slice(0,3000))+' ')}}
-  d.cps=I.parties||[];if(!d.st)d.st=stOfText(f.ftext||'');d.keys=keysOf(f);applyLearn(d,f);snapOrig(d)
+  if(f.mail){d.mailSubj=f.mail.subject||'';if(regOf(d.client))files.forEach((g,j)=>{if(g.from!==f||g.done)return;const o=draftFor(j);if(!o.cEdited&&!regOf(o.client)){o.client=d.client;o.cSrc='mail';if(!o.mEdited&&o.type){const x=suggestMatter(o,mtext(g));o.matter=d.matter||x.m;o.proj=x.p;o.mailM=!!d.matter}}})}d.cps=I.parties||[];if(!d.st)d.st=stOfText(f.ftext||'');d.keys=keysOf(f);applyLearn(d,f);snapOrig(d)
 }
-function prefetch(){(async()=>{for(const j of pending()){if(!files[j])return;await enrich(j)}render()})()}
 
 /* ---------- numbering ---------- */
 const regOf=v=>{const f=fold(v||'');return f?D.clients.find(c=>[c.n,...c.a].some(a=>fold(a)===f)):null};
@@ -808,7 +840,7 @@ const vI=v=>{v=String(v||'').trim().replace(/^v\.?/i,'').replace(/\.$/,'');const
 const vD=v=>{v=String(v||'').replace(/^v\.?/i,'');if(!v)return '';const m=v.match(/^(\d+)\.([A-Z])$/i);return m?`v.${m[1]}.${m[2].toUpperCase().charCodeAt(0)-65}`:'v.'+v};
 const verOf=l=>{if(l.v)return l.v;const n=l.name||'';let m=n.match(/\[v\.(\d+\.\d+)\.\]/)||n.match(/ v\.(\d+\.\d+)\b/);if(m)return vI(m[1]);m=n.match(/ v\.(\d+\.[A-Z])\b/);return m?m[1]:''};
 function autoVer(d){const n=numFor(d),k=n.key,t=fold(d.type),B=d.isB&&S.ver==='party';
-  const vs=D.log.filter(l=>fold(l.c||'')+'|'+fold(l.m||'')===k&&fold(l.t||'')===t).map(verOf).filter(Boolean).map(v=>{const[a,b]=v.split('.');return {n:+a,l:b}});
+  const vs=D.log.filter(l=>fold(l.c||'')+'|'+fold(l.m||'')===k&&fold(l.t||'')===t&&(!d.mailSubj||fold(l.dn||'')===fold(dnOf(d)))).map(verOf).filter(Boolean).map(v=>{const[a,b]=v.split('.');return {n:+a,l:b}});
   if(!vs.length)return {v:`v.1.${B?'B':'A'}`,prev:''};
   const mx=Math.max(...vs.map(v=>v.n)),last=vs[vs.length-1],prev=`v.${last.n}.${last.l}`;
   if(B)return {v:`v.${vs.some(v=>v.n===mx&&v.l==='B')?mx+1:mx}.B`,prev};
@@ -822,7 +854,7 @@ function updRev(){const d=drafts[cur];if(!d)return;info();
   $('#hClient').className='hint'+(c?'':' w');const sn=!c&&d.client?snap(d.client):null,cd=c?D.log.filter(l=>l.c===c.n).length:0;
   $('#rcBadge').innerHTML=c?cBadge(c.n):'';
   $('#hClient').innerHTML=!d.client?esc(tt('Kayıtlı müvekkillerden seç')):sn?esc(tt`Kayıtlı “${sn.n}” mi?`)+`<button type="button" data-useclient="${esc(sn.n)}">${esc(tt('Evet, kullan'))}</button>`:
-    !c?esc(tt('Kayıtlı değil'))+`<button type="button" data-regclient="1">${esc(tt('Müvekkil olarak kaydet'))}</button>`:esc(d.cSrc==='mail'?tt`E-postadan · kayıtlı, ${cd} belge`:d.cSrc==='content'?tt`İçerikten eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='name'?tt`Addan eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='pre'?tt`Seçili klasörden · ${cd} belge`:d.cSrc==='learn'?tt`Düzeltmenden öğrenildi · ${cd} belge`:tt`Kayıtlı · ${cd} belge`);
+    !c?esc(tt('Kayıtlı değil'))+`<button type="button" data-regclient="1">${esc(tt('Müvekkil olarak kaydet'))}</button>`:esc(d.cSrc==='mail'?tt`E-postadan · kayıtlı, ${cd} belge`:d.cSrc==='content'?tt`İçerikten eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='name'?tt`Addan eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='pre'?tt`Seçili klasörden · ${cd} belge`:d.cSrc==='folder'?tt`Klasör adından · ${cd} belge`:d.cSrc==='learn'?tt`Düzeltmenden öğrenildi · ${cd} belge`:tt`Kayıtlı · ${cd} belge`);
   const t=typeByLabel(d.type);
   $('#hType').className='hint'+((t&&d.src!=='guess')||d.src==='content'?'':' w');
   $('#hType').textContent=d.src==='learn'?'Düzeltmenden öğrenildi':!d.type?(d.hint?tt`Bulunamadı (“${d.hint}” geçiyor), yaz`:tt('Bulunamadı, yaz')):d.src==='content'?({title:'İçerikten bulundu (başlık)',mail:'E-posta'})[files[cur].info?.tSrc]||'İçerikten tahmin':t?(d.src==='dict'?'Addan bulundu':'Listeden'):d.src==='guess'?'Kalıptan tahmin, kontrol et':'Yeni tip, öğrenilecek';$('#hType').textContent=tt($('#hType').textContent);
@@ -875,7 +907,7 @@ async function confirmRev(batch){
       let blob=await blobOf(f);if(!blob)throw new Error('Dosya içeriği okunamadı');
       if(d.burn&&/\.docx$/i.test(f.name)){try{blob=await burnUdn(blob,udn(n.no));d.burned=true}catch(e){say(tt('UDN belgeye yazılamadı; dosya olduğu gibi kaydedildi.'))}}
       const w=await (await md.getFileHandle(finalName,{create:true})).createWritable();await w.write(blob);await w.close();written=true;
-      if(S.mode==='move'&&f.h&&f.parent)try{await f.parent.removeEntry(f.name)}catch(e){}
+      if(f.inbox&&INBOX)await inboxDone(f);else if(S.mode==='move'&&f.h&&f.parent)try{await f.parent.removeEntry(f.name)}catch(e){}
       if(f.inPlace&&!(fold(f.inPlace.dir)===fold(x.cDir+'\\'+x.mDir)&&f.inPlace.name===finalName))try{await (await dirAt(f.inPlace.dir,false)).removeEntry(f.inPlace.name)}catch(e){}
       KTREE=null;
     }
@@ -939,11 +971,13 @@ function render(){
   $('#bCli').textContent=D.clients.length;$('#bLog').textContent=D.log.length;
   {const rd=p?readyList().length:0;$('#okAll').hidden=!rd;$('#okAll').textContent=tt`Hazırları onayla (${rd})`}
   $('#startRev').hidden=!p;$('#startRev').textContent=done?tt`Devam et (${p})`:tt`İncelemeye başla (${p})`;
-  $('#tb').innerHTML=files.length?files.map((f,i)=>`<tr><td class="new">${f.from?'<span class="mut">↳ </span>':''}${esc(f.name)}${dupOf(f)&&!f.done?` <span class="st w">${esc(tt('Mükerrer'))}</span>`:''}</td>
-    <td>${f.done?`<span class="st ok">${esc(tt(f.demo?'Önizlendi':f.done.ok?'Kaydedildi':'Betikte'))}</span>`:`${!f.skip&&(f.info||f.demo)?(()=>{const c=confOf(i);return `<span class="st ${c.ok?'rdy':'w'}" title="${esc(c.why.join(' · '))}">${esc(c.ok?tt('Hazır'):tt('Kontrol et'))}</span> `})():''}<button type="button" data-open="${i}">${esc(tt(f.skip?'Atlandı · aç':'İncele'))}</button>`}</td>
+  $('#tb').innerHTML=files.length?files.map((f,i)=>`<tr><td class="new">${f.from?'<span class="mut">↳ </span>':''}${esc(f.name)}${dupOf(f)&&!f.done?` <span class="st w">${esc(tt('Mükerrer'))}</span>`:''}${f.dupAtt?` <span class="sm mut">${esc(tt`${f.dupAtt} tekrar eden ek atlandı`)}</span>`:''}${f.mailErr?` <span class="st w" title="${esc(f.mailErr)}">${esc(tt('E-posta açılamadı'))}</span>`:''}${f.rel&&f.rel.includes('\\')&&!f.from?`<div class="path">${esc(dirOf(f))}</div>`:''}</td>
+    <td>${f.done?`<span class="st ok">${esc(tt(f.demo?'Önizlendi':f.done.ok?'Kaydedildi':'Betikte'))}</span>`:`${!f.skip&&!f.info&&!f.demo?`<span class="st ${f.infoP?'rd':''}">${esc(tt(f.infoP?'Okunuyor':'Sırada'))}</span> `:''}${!f.skip&&(f.info||f.demo)?(()=>{const c=confOf(i);return `<span class="st ${c.ok?'rdy':'w'}" title="${esc(c.why.join(' · '))}">${esc(c.ok?tt('Hazır'):tt('Kontrol et'))}</span> `})():''}<button type="button" data-open="${i}">${esc(tt(f.skip?'Atlandı · aç':'İncele'))}</button>`}</td>
     <td class="no">${f.done?esc(udn(f.done.no)):''}</td>
     <td>${f.done?`<div class="new">${esc(f.done.name)}</div><div class="path">${esc(f.done.dir)}</div>`:''}</td></tr>`).join(''):`<tr><td colspan="4" class="mut" style="padding:14px 12px">${esc(tt('Belge eklediğinde burada listelenir.'))}</td></tr>`;
   const un=D.log.filter(l=>!l.ok);$('#psBox').hidden=!un.length||FS;$('#ps').textContent=script(un);
+  document.querySelectorAll('[name=qv]').forEach(r=>r.checked=r.value===(S.qv||'card'));document.querySelectorAll('[name=fold]').forEach(r=>r.checked=r.value===(S.fold||'on'));
+  $('#qvSeg').hidden=pending().length<2;renderCls();renderGrid();inboxUI();
   tick();renderViews();
 }
 const FONTS={fBody:['IBM Plex Sans','Inter','Source Sans 3','Roboto','Lato','Work Sans','Nunito Sans','Montserrat'],fHead:['Source Serif 4','Playfair Display','EB Garamond','Libre Baskerville','Cormorant Garamond','Lora','IBM Plex Sans','Inter'],fMono:['IBM Plex Mono','JetBrains Mono','Roboto Mono','Source Code Pro']};
@@ -1324,20 +1358,18 @@ function script(R){const q=s=>"'"+String(s).replace(/'/g,"''")+"'";
    ...R.map(r=>`Put ${q(r.rel)} ${q(r.dir)} ${q(r.name)}`)].join('\n')}
 function say(t){$('#msg').textContent=tt(t);clearTimeout(say.t);say.t=setTimeout(()=>$('#msg').textContent='',8000)}
 
-async function expandMail(list){const out=[];for(const f of list){out.push(f);if(f.demo||!isMail(f.name))continue;
-  try{const M=await parseMail(f);M.atts.forEach(a=>out.push({name:a.name,lm:f.lm,file:new File([a.data],a.name),rel:f.rel||f.name,from:f}))}catch(e){f.mailErr=e.message}}return out}
 async function addFiles(list,pre){if(!D.clients.length){if(location.hash!=='#belgeler')location.hash='belgeler';render();$('#fcName').focus();return say(tt('Önce bir müvekkil kaydet. Secretary belgeleri yalnızca kayıtlı müvekkillerle eşleştirir.'))}
-  if(pre)list.forEach(f=>f.pre=pre);if(list.some(f=>isMail(f.name)))list=await expandMail(list);files=list;drafts={};if(location.hash&&location.hash!=='#belgeler')location.hash='belgeler';render();
+  if(pre)list.forEach(f=>f.pre=pre);FA={};GSEL.clear();if(list.some(f=>isMail(f.name)))list=await expandMail(list);files=list;drafts={};if(location.hash&&location.hash!=='#belgeler')location.hash='belgeler';render();
   if(!list.length)return;
   if(FS&&!list[0].demo&&(!root||!rootOk)){$('#setup').classList.remove('pulse');void $('#setup').offsetWidth;$('#setup').classList.add('pulse');return say(tt`${list.length} belge alındı. Önce kayıt klasörünü seç; onay ekranı sonra açılır.`)}
-  prefetch();openRev(pending()[0])}
+  prefetch();if(list.length<=3&&S.qv!=='grid')openRev(pending()[0]);else{say(tt`${pending().length} belge okunuyor. Hazır olanları tek seferde onaylayabilir, ya da tabloda düzeltebilirsin.`);$('#sessP')?.scrollIntoView({block:'start'})}}
 const fromFiles=fl=>[...fl].filter(f=>!/^(\.|~\$)/.test(f.name)).map(f=>({name:f.name,lm:f.lastModified,file:f,rel:(f.webkitRelativePath||'').split('/').slice(1).join('\\')||f.name}));
 async function walk(dir,pre=''){const out=[];for await(const [n,h] of dir.entries()){if(h.kind==='file'){if(/^(\.|~\$)/.test(n)||n===DATAFILE||n===FTFILE)continue;const f=await h.getFile();out.push({name:n,lm:f.lastModified,rel:pre+n,h,parent:dir})}else out.push(...await walk(h,pre+n+'\\'))}return out}
 
 $('#fFiles').onchange=e=>{addFiles(fromFiles(e.target.files));e.target.value=''};
 const dz=$('#drop');
 dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
-dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');addFiles(fromFiles(e.dataTransfer.files))};
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');filesFromDT(e.dataTransfer).then(L=>addFiles(L))};
 $('#pickSrc').onclick=async()=>{if(!FS)return $('#fFiles').click();try{const d=await showDirectoryPicker({id:'secretary-src',mode:S.mode==='move'?'readwrite':'read'});addFiles(await walk(d))}catch(e){if(e.name!=='AbortError')say('Klasör açılamadı: '+e.message)}};
 $('#useNames').onclick=()=>root&&rootOk?say('Kayıt klasörü seçiliyken adla deneme kapalı; gerçek dosya ekle.'):addFiles($('#names').value.split('\n').map(s=>s.trim()).filter(Boolean).map(n=>({name:n,lm:Date.now(),demo:true})));
 $('#chooseRoot').onclick=chooseRoot;
@@ -1405,7 +1437,8 @@ const isStatus=v=>STS.some(x=>fold(x[0])===fold(v)||fold(x[1])===fold(v));
 const shortParty=p=>{let w=bare(p).split(/\s+/).filter(Boolean);while(w.length>1&&GEN.has(fold(w[w.length-1])))w.pop();return w.slice(0,3).join(' ')};
 function cpOf(d){const c=regOf(d.client),cs=c?[c.n,...c.a,...(c.g||[])].map(x=>fold(x)):[];
   for(const p of d.cps||[]){const k=snap(bare(p));if(c&&k===c)continue;const fp=fold(bare(p));if(cs.some(x=>x&&(fp.includes(x)||x.includes(fp))))continue;const sp=shortParty(p);if(sp)return sp}return ''}
-function dnAuto(d){const t=clean(d.type||'');if(!t)return '';return [t+(d.sub?` (${d.sub})`:''),cpOf(d),d.st].filter(Boolean).join('-')}
+const subjOf=x=>clean(String(x||'').replace(/^\s*((re|fw|fwd|ynt|ilt|yan[ıi]t|iletilen)\s*:\s*)+/i,'')).slice(0,70);
+function dnAuto(d){const t=clean(d.type||'');if(!t)return '';if(d.mailSubj)return [t,subjOf(d.mailSubj)].filter(Boolean).join('-');return [t+(d.sub?` (${d.sub})`:''),cpOf(d),d.st].filter(Boolean).join('-')}
 function subOf(t,F){if(!t||!t.subs?.length)return '';const x=t.subs.find(s=>[s.tr,s.en].some(v=>{const f=fold(v);return f.length>2&&F.includes(' '+f+' ')}));return x?LBL(x):''}
 
 /* ---------- düzeltmelerden öğrenme ---------- */
@@ -1494,7 +1527,7 @@ function altsUI(){const d=drafts[cur],f=files[cur];if(!d||!f)return;let C;try{C=
 function confOf(i){const f=files[i],d=draftFor(i),why=[];
   if(!f.demo&&!f.info)why.push(tt('içerik okunuyor'));
   const c=regOf(d.client);if(!c)why.push(tt('müvekkil seçilmeli'));
-  else if(!d.cEdited&&!['content','name','mail','pre','learn'].includes(d.cSrc))why.push(tt('müvekkil kesin değil'));
+  else if(!d.cEdited&&!['content','name','mail','pre','learn','folder'].includes(d.cSrc))why.push(tt('müvekkil kesin değil'));
   else if(!d.cEdited&&d.cSrc==='content'&&f.info){try{const cc=cands(i).c;if(cc[1]&&cc[1].sc>=cc[0].sc*.8)why.push(tt('iki müvekkil arasında kararsız'))}catch(e){}}
   const tk=typeByLabel(d.type)||catOfLabel(d.type);
   if(!d.type)why.push(tt('tür bulunamadı'));else if(!d.tEdited&&!(tk&&(['dict','learn','list'].includes(d.src)||(d.src==='content'&&['title','mail'].includes(f.info?.tSrc)))))why.push(tt('tür tahmini zayıf'));
@@ -1888,6 +1921,107 @@ function timeline(L){if(L.length<2)return '';const ds=L.map(dOf).filter(Boolean)
   const fam=new Map;L.slice().sort((x,y)=>dOf(x)-dOf(y)).forEach(l=>{const k=typeByLabel(l.t)?.k||fold(l.t);if(!fam.has(k))fam.set(k,{t:l.t,L:[]});fam.get(k).L.push(l)});
   return `<div class="tl"><div class="tlh"><b>${esc(tt('Zaman tüneli'))}</b><span class="sm mut">${esc(fdate(a))} – ${esc(fdate(b))}</span><span class="tll">${[['Taslak','Draft'],['Markup','Markup'],['Son hali','Final'],['İmzalı','Signed']].map(x=>`<i style="background:${stColor(x[0])}"></i>${esc(LANG==='en'?x[1]:x[0])}`).join('')}</span></div>
     ${[...fam.values()].map(f=>`<div class="tlr"><span class="tlt" title="${esc(f.t)}">${esc(f.t)}</span><div class="tlx">${f.L.map((l,i)=>{const x=((dOf(l)-a)/span*100).toFixed(2);return `<button type="button" class="tld" data-pv="${D.log.indexOf(l)}" style="left:${x}%;background:${stColor(l.st)}" title="${esc(vD(verOf(l))+' · '+docN(l)+' · '+fdate(dOf(l)))}">${esc(vD(verOf(l)).slice(2))}</button>`}).join('')}</div></div>`).join('')}</div>`}
+
+/* ---------- yükleme: her yere bırak, yapıştır ---------- */
+const dropTarget=()=>{if(RT.v==='muvekkiller'&&RT.c){const c=regOf(RT.c);if(c)return {c:c.n,m:RT.m?Object.values(D.matters).find(m=>fold(m.c)===fold(c.n)&&fold(m.n)===fold(RT.m))?.n||'':''}}return null};
+function filesFromDT(dt){const fl=[...(dt.files||[])],items=[...(dt.items||[])].filter(i=>i.kind==='file');
+  const hp=items.length&&items[0].getAsFileSystemHandle?Promise.all(items.map(i=>i.getAsFileSystemHandle().catch(()=>null))):null;
+  return (async()=>{if(hp){const out=[];for(const h of await hp){if(!h)continue;if(h.kind==='directory')out.push(...await walk(h,h.name+'\\'));else{const f=await h.getFile();if(!/^(\.|~\$)/.test(f.name))out.push({name:f.name,lm:f.lastModified,file:f,rel:f.name})}}if(out.length)return out}return fromFiles(fl)})()}
+let dragN=0;const isFiles=e=>!DRAG&&[...(e.dataTransfer?.types||[])].includes('Files');
+document.addEventListener('dragenter',e=>{if(!isFiles(e))return;dragN++;const t=dropTarget();
+  $('#dropAll').innerHTML=`<div><b>⤓ ${esc(tt('Bırak, dosyalansın'))}</b><span>${esc(t?(t.m?tt`${t.c} › ${t.m} matter'ına dosyalanır`:tt`${t.c} müvekkiline dosyalanır`):tt('Dosya, klasör ya da Outlook e-postası bırakabilirsin'))}</span><small>${esc(tt('Bir müvekkil ya da matter satırının üstüne bırakırsan oraya dosyalanır.'))}</small></div>`;$('#dropAll').hidden=false});
+document.addEventListener('dragleave',e=>{if(!isFiles(e))return;if(--dragN<=0){dragN=0;$('#dropAll').hidden=true}});
+document.addEventListener('dragover',e=>{if(isFiles(e))e.preventDefault()});
+document.addEventListener('drop',e=>{dragN=0;$('#dropAll').hidden=true;if(!isFiles(e)||dropT(e)||e.target.closest?.('#drop'))return;e.preventDefault();
+  const t=dropTarget();filesFromDT(e.dataTransfer).then(L=>{if(L.length)addFiles(L,t||undefined)})});
+document.addEventListener('paste',e=>{const fl=[...(e.clipboardData?.files||[])];if(!fl.length||rev.open)return;const ae=document.activeElement;if(ae&&(ae.isContentEditable||ae.tagName==='TEXTAREA'||(ae.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|file)$/.test(ae.type)))&&e.clipboardData.types.includes('text/plain'))return;e.preventDefault();
+  const n=new Date(),st=`${n.getFullYear()}-${pad(n.getMonth()+1,2)}-${pad(n.getDate(),2)} ${pad(n.getHours(),2)}${pad(n.getMinutes(),2)}`;
+  addFiles(fl.map((f,i)=>{const nm=/^image\.(png|jpe?g)$/i.test(f.name)?`${tt('Ekran görüntüsü')} ${st}${i?' '+(i+1):''}.${f.name.split('.').pop()}`:f.name;return {name:nm,lm:f.lastModified||Date.now(),file:f,rel:nm}}),dropTarget()||undefined)});
+
+/* ---------- paralel okuma, durdurma, metin önbelleği ---------- */
+let PSTOP=false,PRUN=0;
+function qStat(k,n){const el=$('#qStat');if(!el)return;el.innerHTML=n&&k<n?`<span class="sm mut">${esc(tt`Okunuyor ${k}/${n}`)}</span> <i class="qbar"><u style="width:${(100*k/n).toFixed(1)}%"></u></i> <button type="button" class="quiet" id="qStop">${esc(tt('Durdur'))}</button>`:'';const b=$('#qStop');if(b)b.onclick=()=>{PSTOP=true;say(tt('Okuma durduruldu; okunanlar hazır, kalanları tek tek açabilirsin.'))}}
+function prefetch(){PSTOP=false;const q=pending().filter(j=>!drafts[j]?.analyzed);const n=q.length;let k=0;PRUN++;const me=PRUN;
+  const run=async()=>{while(q.length&&!PSTOP&&me===PRUN){const j=q.shift();if(!files[j])return;try{await enrich(j)}catch(e){}k++;qStat(k,n);if(k%4===0||!q.length)render()}};
+  Promise.all([run(),run(),run()]).then(()=>{if(me===PRUN){qStat();render()}})}
+const txCache={get:h=>h?idb('get',null,'tx:'+h):Promise.resolve(null),put:(h,t)=>h&&t?idb('put',t.slice(0,FTMAX),'tx:'+h):null};
+
+/* ---------- klasör yapısından çıkarım ---------- */
+const GENF=/^(\d{4}|\d{2}|genel|general|diger|misc|yeni klasor|new folder|ekler|attachments|taslaklar|drafts|imzali|signed|gelen|giden|inbox|outbox|scan|tarama|eski|old|arsiv|archive|e[- ]?postalar|e[- ]?posta|e[- ]?mails?|emails?|mails?|outlook|belgeler|documents|dosyalar|files|secretary gelen)$/;
+function folderGuess(rel){const parts=String(rel||'').split('\\').slice(0,-1);if(!parts.length)return null;let c=null,ci=-1;
+  parts.forEach((p,i)=>{if(c)return;const k=regOf(p)||snap(p);if(k){c=k;ci=i}});if(!c)return null;
+  let m='';for(const p of parts.slice(ci+1)){const fp=fold(p);if(!fp||GENF.test(fp))continue;const ex=Object.values(D.matters).find(x=>fold(x.c)===fold(c.n)&&fold(x.n)===fp);m=ex?ex.n:clean(p);break}
+  return {c:c.n,m}}
+
+/* ---------- klasör tasnif tablosu ---------- */
+let FA={};
+const dirOf=f=>String(f.rel||'').split('\\').slice(0,-1).join('\\');
+function clsTree(){const M=new Map;files.forEach((f,i)=>{if(f.done||f.from)return;const d=dirOf(f);const parts=d.split('\\').filter(Boolean);for(let k=1;k<=parts.length;k++){const p=parts.slice(0,k).join('\\');if(!M.has(p))M.set(p,{p,depth:k-1,name:parts[k-1],own:[],all:[]});M.get(p).all.push(i);if(k===parts.length)M.get(p).own.push(i)}});return [...M.values()].sort((a,b)=>a.p.localeCompare(b.p,LOC))}
+function effAssign(f){const parts=dirOf(f).split('\\').filter(Boolean);let c='',m='';for(let k=parts.length;k>=1;k--){const a=FA[parts.slice(0,k).join('\\')];if(a){if(!c&&a.c)c=a.c;if(!m&&a.m&&(!c||!a.c||fold(a.c)===fold(c)))m=a.m}}return c?{c,m}:null}
+function renderCls(){const el=$('#clsP');if(!el)return;const T=clsTree();el.hidden=!T.length;if(!T.length)return;
+  const st=ix=>{let r=0,w=0,rd=0;ix.forEach(i=>{const f=files[i];if(f.done)return;if(!f.info&&!f.demo)rd++;else if(confOf(i).ok)r++;else w++});return {r,w,rd}};
+  $('#clsB').innerHTML=T.map(n=>{const a=FA[n.p]||{},g=folderGuess(n.p+'\\x'),s=st(n.all),reg=regOf(a.c||'');
+    return `<tr><td class="new" style="padding-left:${10+n.depth*18}px">📁 ${esc(n.name)} <span class="sm mut">${n.all.length}</span></td>
+      <td><div class="acw"><input data-fa="${esc(n.p)}|c" value="${esc(a.c||'')}" placeholder="${esc(g?.c?g.c:n.depth?tt('üstten'):tt('Müvekkil'))}"></div>${a.c&&!reg?`<button type="button" class="quiet" data-fareg="${esc(n.p)}">${esc(tt('Müvekkil olarak kaydet'))}</button>`:''}${!a.c&&!n.depth&&!g&&!regOf(n.name)&&!GENF.test(fold(n.name))?`<button type="button" class="quiet" data-fareg2="${esc(n.p)}">${esc(tt`“${n.name}” müvekkil olarak kaydet`)}</button>`:''}</td>
+      <td><div class="acw"><input data-fa="${esc(n.p)}|m" value="${esc(a.m||'')}" placeholder="${esc(g?.m||(n.depth?tt('üstten / içerikten'):tt('içerikten')))}"></div></td>
+      <td class="sm" style="white-space:nowrap">${s.r?`<span class="st rdy">${esc(tt`${s.r} hazır`)}</span> `:''}${s.w?`<span class="st w">${esc(tt`${s.w} kontrol`)}</span> `:''}${s.rd?`<span class="st">${esc(tt`${s.rd} okunuyor`)}</span>`:''}</td></tr>`}).join('');
+  el.querySelectorAll('[data-fa]').forEach(inp=>{const [p,k]=inp.dataset.fa.split(/\|(?=[cm]$)/);acAttach(inp,k==='c'?AC.client:()=>AC.matter(FA[p]?.c||effAssign({rel:p+'\\x'})?.c||''))})}
+function applyFA(){files.forEach((f,i)=>{if(f.done||f.from||!dirOf(f))return;const a=effAssign(f)||folderGuess(f.rel);const was=JSON.stringify(f.pre||null),now=JSON.stringify(a||null);if(was===now)return;f.pre=a||undefined;
+    const old=drafts[i];delete drafts[i];const d=draftFor(i);if(old?.analyzed){d.analyzed=false;enrich(i).then(()=>render())}});render()}
+let faT;document.addEventListener('change',e=>{const t=e.target;if(!t.dataset?.fa)return;const [p,k]=t.dataset.fa.split(/\|(?=[cm]$)/);FA[p]=FA[p]||{};let v=t.value.trim();if(k==='c'){const r=regOf(v);if(r)v=r.n}FA[p][k]=v;clearTimeout(faT);faT=setTimeout(applyFA,50)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fareg],[data-fareg2]');if(!b)return;const p=b.dataset.fareg||b.dataset.fareg2,name=b.dataset.fareg?FA[p]?.c:p.split('\\').pop();if(name&&regClient(name)){FA[p]={...(FA[p]||{}),c:regOf(name).n};applyFA()}});
+
+/* ---------- hızlı onay tablosu ---------- */
+const GF=[['c','Müvekkil'],['m','Matter'],['t','Belge tipi'],['dn','Belge adı'],['v','Sürüm'],['d','Tarih']];
+const GSEL=new Set;
+const gVal=(d,k)=>({c:d.client,m:d.matter,t:d.type,dn:dnOf(d),v:vD(d.ver),d:d.date})[k]||'';
+function gSet(i,k,v){const d=draftFor(i),f=files[i];v=String(v||'').trim();
+  if(k==='c'){const r=regOf(v);d.client=r?r.n:v;d.cEdited=true;d.cSrc=''}
+  else if(k==='t'){const t=typeByLabel(v);d.type=t?t.l:v;d.cat=t?.cat||d.cat;d.src=t?'list':'';d.tEdited=true}
+  else if(k==='m'){d.matter=v;d.mEdited=true;d.proj=!!D.matters[fold(d.client)+'|'+fold(v)]?.proj}
+  else if(k==='dn'){const auto=fold(v)===fold(dnAuto(d));d.title=auto?'':v;d.nEdited=!auto&&!!v;d.nSrc=''}
+  else if(k==='v'){d.ver='v.'+vI(v);d.vEdited=true}else if(k==='d')d.date=v;
+  if((k==='c'||k==='t')&&!d.mEdited&&regOf(d.client)&&d.type){const s=suggestMatter(d,mtext(f),f.info?.proj);d.matter=s.m;d.proj=s.p;d.mSrc=s.src}
+  if(!d.vEdited&&!d.vName&&regOf(d.client)&&d.type&&d.matter){d.ver=autoVer(d).v}}
+function renderGrid(){const el=$('#gridP');if(!el)return;const P=pending();el.hidden=S.qv!=='grid'||!P.length;$('#tb').closest('.scroll').hidden=!el.hidden;if(el.hidden)return;
+  $('#gridB').innerHTML=P.map(i=>{const f=files[i],d=draftFor(i),c=f.info||f.demo?confOf(i):null;
+    return `<tr data-gi="${i}"><td class="ck"><input type="checkbox" data-gsel="${i}"${GSEL.has(i)?' checked':''}></td><td class="new gname" title="${esc(f.name)}">${fileIco(f.name)}${esc(f.name)}</td>
+      ${GF.map(([k])=>`<td><div class="acw"><input data-g="${i}|${k}" value="${esc(gVal(d,k))}"${k==='v'||k==='d'?' style="width:84px"':''}></div></td>`).join('')}
+      <td>${c?`<span class="st ${c.ok?'rdy':'w'}" title="${esc(c.why.join(' · '))}">${esc(c.ok?tt('Hazır'):c.why[0])}</span>`:`<span class="st">${esc(tt('Okunuyor'))}</span>`}</td><td><button type="button" class="quiet" data-open="${i}">${esc(tt('Kart'))}</button></td></tr>`}).join('');
+  el.querySelectorAll('[data-g]').forEach(inp=>{const [i,k]=inp.dataset.g.split('|');if(k==='c')acAttach(inp,AC.client);else if(k==='m')acAttach(inp,()=>AC.matter(drafts[i]?.client));else if(k==='t')acAttach(inp,AC.type);else if(k==='dn')acAttach(inp,()=>AC.dn(drafts[i]?.client,drafts[i]?.type))});
+  $('#gAll').checked=P.length&&P.every(i=>GSEL.has(i));$('#gOk').textContent=tt`Seçilileri onayla (${[...GSEL].filter(i=>P.includes(i)).length})`}
+document.addEventListener('change',e=>{const t=e.target,x=t.dataset;
+  if(x.g){const [i,k]=x.g.split('|');gSet(+i,k,t.value);render()}
+  else if(x.gsel!==undefined){t.checked?GSEL.add(+x.gsel):GSEL.delete(+x.gsel);renderGrid()}
+  else if(t.id==='gAll'){pending().forEach(i=>t.checked?GSEL.add(i):GSEL.delete(i));renderGrid()}
+  else if(t.name==='qv'){S.qv=t.value;save('s',S);render()}
+  else if(t.name==='fold'){S.fold=t.value;save('s',S)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-gfill],#gOk');if(!b)return;const P=pending();
+  if(b.dataset.gfill){const k=b.dataset.gfill,rows=P.filter(i=>GSEL.has(i));if(rows.length<2)return say(tt('Aşağı kopyalamak için en az iki satır seç; ilk seçilinin değeri diğerlerine yazılır.'));const v=gVal(draftFor(rows[0]),k);rows.slice(1).forEach(i=>gSet(i,k,v));render();return}
+  if(b.id==='gOk'){if(busy)return;const rows=P.filter(i=>GSEL.has(i));busy=true;let n=0,bad=0;const done=[];try{for(const i of rows){cur=i;const d=draftFor(i);if(!d.client||!d.type||!d.matter||!dnOf(d)){bad++;continue}if(await confirmRev(true)){n++;done.push(files[i].done)}else bad++}}finally{busy=false}
+    GSEL.clear();await ftSave();render();toastDone(done);say(tt`${n} belge kaydedildi.`+(bad?tt` ${bad} belge eksik bilgi nedeniyle kaydedilmedi.`:''))}});
+
+/* ---------- e-posta: iç içe e-postalar, mükerrer ekler ---------- */
+async function expandMail(list){const out=[],seen=new Set;const add=async(f,depth)=>{out.push(f);if(f.demo||!isMail(f.name)||depth>3)return;
+  try{const M=await parseMail(f);for(const a of M.atts){let h='';try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',a.data))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}
+      if(h&&seen.has(h)){f.dupAtt=(f.dupAtt||0)+1;continue}if(h)seen.add(h);
+      await add({name:a.name,lm:f.lm,file:new File([a.data],a.name),rel:f.rel||f.name,from:f},depth+1)}}catch(e){f.mailErr=e.message}};
+  for(const f of list)await add(f,0);return out}
+function domClient(M){const ds=String((M.from||'')+' '+(M.to||'')).toLowerCase().match(/@([a-z0-9.-]+\.[a-z]{2,})/g)||[];for(const d of ds){const dom=d.slice(1);const c=D.clients.find(c=>c.dom&&(dom===c.dom||dom.endsWith('.'+c.dom)));if(c)return c}return null}
+
+/* ---------- izlenen gelen klasörü ---------- */
+let INBOX=null,inboxN=0;
+async function inboxScan(){if(!INBOX)return;try{if(await INBOX.queryPermission({mode:'readwrite'})!=='granted'){inboxN=-1;return inboxUI()}const L=(await walk(INBOX)).filter(x=>!/^_islendi\\/.test(x.rel));inboxN=L.length;inboxScan.L=L}catch(e){inboxN=-1}inboxUI()}
+function inboxUI(){const t=$('#inboxBar'),st=$('#inboxSt');if(st)st.textContent=INBOX?(inboxN<0?tt`“${INBOX.name}” · erişim izni gerekli`:tt`“${INBOX.name}” izleniyor · ${inboxN} bekleyen`):tt('Seçilmedi');
+  if(!t)return;t.hidden=!INBOX||!inboxN;t.innerHTML=inboxN<0?`${esc(tt('Gelen klasörüne erişim izni gerekli.'))} <button type="button" data-inbox="perm">${esc(tt('İzin ver'))}</button>`:`📥 ${esc(tt`Gelen klasöründe ${inboxN} yeni belge`)} <button type="button" class="primary" data-inbox="get">${esc(tt('Getir ve dosyala'))}</button>`}
+async function inboxPick(){try{const h=await showDirectoryPicker({id:'secretary-inbox',mode:'readwrite'});INBOX=h;await idb('put',h,'inbox');await inboxScan();say(tt`Gelen klasörü: ${h.name}`)}catch(e){if(e.name!=='AbortError')say(tt('Klasör seçilemedi: ')+e.message)}}
+async function inboxDone(f){try{const dst=await INBOX.getDirectoryHandle('_islendi',{create:true}),blob=await blobOf(f);const w=await (await dst.getFileHandle(f.name,{create:true})).createWritable();await w.write(blob);await w.close();await f.parent.removeEntry(f.name)}catch(e){}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-inbox]');if(!b)return;const k=b.dataset.inbox;
+  if(k==='pick')return inboxPick();if(k==='off'){INBOX=null;await idb('put',null,'inbox');inboxN=0;return inboxUI()}
+  if(k==='perm'){if(await INBOX.requestPermission({mode:'readwrite'})==='granted')inboxScan();return}
+  if(k==='get'){await inboxScan();const L=(inboxScan.L||[]).map(x=>({...x,inbox:true}));if(L.length)addFiles(L)}});
+setInterval(()=>{if(INBOX&&document.visibilityState==='visible')inboxScan()},120000);
+(async()=>{if(!FS)return;const h=await idb('get',null,'inbox');if(h){INBOX=h;inboxScan()}})();
 
 /* ---------- dil ---------- */
 const EN={
