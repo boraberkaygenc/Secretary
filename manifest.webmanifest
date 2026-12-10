@@ -1,7 +1,7 @@
 {
   "name": "Secretary · Belge dosyalama",
   "short_name": "Secretary",
-  "id": "./",
+  "id": "/Secretary/",
   "start_url": "./?app=secretary#ozet",
   "scope": "./",
   "display": "standalone",
