@@ -1,4 +1,4 @@
-# Secretary · Belge Dosyalama Asistanı
+# Secretary
 
 Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen tek sayfalık araç.
 
