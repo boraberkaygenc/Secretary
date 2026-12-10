@@ -76,6 +76,18 @@ th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);background:
 td{padding:5px 6px;border-bottom:1px solid var(--rule2);vertical-align:top}
 tr:hover td{background:rgba(47,111,214,.05)}
 td input{min-height:28px;padding:2px 6px}
+.cbg{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:hsl(var(--h) 52% 40%);color:#fff;font:600 9.5px/1 var(--sans);letter-spacing:.3px;vertical-align:middle;margin-right:6px}
+.cbg.lg{width:40px;height:40px;font-size:14px;margin:0}.cbg.xl{width:58px;height:58px;font-size:20px;margin:0}
+.mbg{display:inline-grid;place-items:center;min-width:22px;height:18px;padding:0 5px;flex:none;border-radius:5px;background:hsl(var(--h) 52% 45% / .16);color:hsl(var(--h) 60% 66%);border:1px solid hsl(var(--h) 52% 50% / .45);font:600 9px/1 var(--sans);letter-spacing:.3px;vertical-align:middle;margin-right:6px}
+[data-look=kagit] .mbg,[data-look=bordo] .mbg{color:hsl(var(--h) 55% 30%)}
+.chipc{display:inline-flex;align-items:center;border:1px solid var(--rule);padding:2px 9px 2px 3px;border-radius:14px;color:var(--fg);text-decoration:none;font-size:12.5px}
+.acw{position:relative;display:flex;align-items:center}.acw .inb:empty{display:none}.acw .inb{position:absolute;left:7px;top:50%;transform:translateY(-50%);pointer-events:none}.acw .inb:not(:empty)+input{padding-left:36px}
+.acx{position:absolute;left:0;right:0;top:100%;z-index:50;background:var(--panel);border:1px solid var(--accent);border-top:0;max-height:260px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.acx div{display:flex;align-items:center;gap:6px;padding:7px 10px;cursor:pointer;font-size:13.5px}.acx div.on,.acx div:hover{background:var(--sel)}.acx small{margin-left:auto;color:var(--muted);font-size:11.5px}.acx mark{background:none;color:var(--accent);font-weight:600;padding:0}
+.drop.locked{opacity:.55}
+tr[draggable=true]{cursor:grab}.mlist a.dropon,.chead.dropon{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--sel)}
+.bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--rule);background:var(--sel);position:sticky;top:0;z-index:2}.bulk b{font-weight:600}
+td.ck,th.ck{width:28px;padding-right:0}td.ck input,th.ck input{width:15px;height:15px;min-height:0;margin:0}
 .new{overflow-wrap:anywhere}.hier{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}.hier i{font-style:normal;color:var(--muted)}.hier b{font-weight:600}button.del{color:#b3261e}button.del:hover{border-color:#b3261e}.fn{color:var(--ink,inherit);opacity:.85;margin-top:2px}.path{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .no{font-family:var(--mono);white-space:nowrap}
 .st{font-size:12px;white-space:nowrap}.st.ok{color:var(--up)}.st.w{color:var(--warn)}
@@ -259,6 +271,10 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
   <div class="panel" id="setupP"><h2>Kayıt klasörü</h2><div class="pb setup" id="setup">
     <div><div class="fg2" id="setupTxt">Belgelerin kaydedileceği klasörü seç. Müvekkil ve matter klasörleri bunun içinde açılır; arşiv kaydı da bu klasöre yazılır, böylece numaralar hiç sıfırlanmaz.</div></div>
     <button class="primary" type="button" id="chooseRoot">Kayıt klasörünü seç</button></div></div>
+  <div class="panel" id="firstCli"><h2>Önce müvekkil kaydı</h2><div class="pb">
+    <p class="fg2" style="margin:0 0 10px">Secretary belgeleri yalnızca kayıtlı müvekkillerle eşleştirir; kendiliğinden yeni müvekkil üretmez. Önce müvekkillerini kaydet, sonra belgeleri bırak: belge hangi kayıtlı müvekkilden söz ediyorsa ona bağlanır.</p>
+    <form class="row" id="fcForm"><input id="fcName" placeholder="Müvekkil adı, diğer adı, kısaltma" style="max-width:420px" autocomplete="off"><button class="primary" type="submit">Müvekkili kaydet</button></form>
+    <div class="row" id="fcList" style="margin-top:10px;flex-wrap:wrap;gap:6px"></div></div></div>
   <div class="panel"><h2>Belge ekle <small id="formula"></small></h2><div class="pb">
     <div class="drop" id="drop"><p>Belgeleri buraya bırak. Her belge için onay ekranı açılır.</p>
       <div class="row" style="justify-content:center">
@@ -298,7 +314,7 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
     </div></details>
   </div></div>
   <div class="srch"><aside class="panel" id="facets"></aside>
-    <div class="panel"><h2><span id="resT">Sonuçlar</span><small><button type="button" class="quiet" id="copyLog">CSV kopyala</button></small></h2><div class="scroll"><table class="stack res"><thead><tr><th>No</th><th>Belge</th><th>Tür · sürüm</th><th>Tarih</th><th></th></tr></thead><tbody id="logB"></tbody></table></div></div></div>
+    <div class="panel"><h2><span id="resT">Sonuçlar</span><small><button type="button" class="quiet" id="copyLog">CSV kopyala</button></small></h2><div class="scroll"><div id="bulkS"></div><table class="stack res"><thead><tr><th class="ck"><input type="checkbox" data-selall="srch" aria-label="Tümünü seç"></th><th>No</th><th>Belge</th><th>Tür · sürüm</th><th>Tarih</th><th></th></tr></thead><tbody id="logB"></tbody></table></div></div></div>
 </section>
 
 <section class="view" id="v-ayarlar">
@@ -345,10 +361,10 @@ a.lnk{color:inherit;text-decoration:none}a.lnk:hover{color:var(--accent);text-de
     <div class="sm mut">Yüklenen dosya</div>
     <div class="title" id="revTitle"></div>
     <div class="info" id="rInfo" hidden></div>
-    <div class="f"><label for="rClient"><span><span class="n">1</span>Müvekkil</span><span class="hint" id="hClient"></span></label><input id="rClient" list="dlClients" required></div>
+    <div class="f"><label for="rClient"><span><span class="n">1</span>Müvekkil</span><span class="hint" id="hClient"></span></label><div class="acw"><span id="rcBadge" class="inb"></span><input id="rClient" required autocomplete="off" placeholder="Kayıtlı müvekkil adı"></div></div>
     <div class="f"><label for="rType"><span><span class="n">2</span>Belge tipi</span><span class="hint" id="hType"></span></label>
-      <div class="two"><input id="rType" list="dlTypes" required placeholder="ör. Kredi Sözleşmesi"><input id="rKw" placeholder="Dosya adında bu tipi gösteren kelime" aria-label="Anahtar kelime"></div></div>
-    <div class="f"><label for="rMatter"><span><span class="n">3</span>Matter adı</span><span class="hint" id="hMatter"></span></label><input id="rMatter" list="dlMatters" required>
+      <div class="two"><div class="acw"><input id="rType" required placeholder="ör. Kredi Sözleşmesi"></div><input id="rKw" placeholder="Dosya adında bu tipi gösteren kelime" aria-label="Anahtar kelime"></div></div>
+    <div class="f"><label for="rMatter"><span><span class="n">3</span>Matter adı</span><span class="hint" id="hMatter"></span></label><div class="acw"><input id="rMatter" required></div>
       <label class="cb"><input type="checkbox" id="rProj">Proje</label></div>
     <div class="f"><label for="rTitle"><span><span class="n">4</span>Belge adı</span><span class="hint" id="hTitle"></span></label><input id="rTitle" required placeholder="ör. Hisse Devir Sözleşmesi Taslağı"></div>
     <div class="two f"><div><label for="rVer"><span>Sürüm</span><span class="hint" id="hVer"></span></label><input id="rVer"></div><div><label for="rDate" id="lDate"><span>Tarih</span></label><input id="rDate" inputmode="numeric"></div></div>
@@ -511,10 +527,7 @@ function parse(f){
   const dFound=!!findDate(base),dt=S.dsrc==='today'?new Date():S.dsrc==='mod'?new Date(f.lm||Date.now()):(findDate(base)||new Date());
   const ci=client?toks.findIndex(t=>sigOf(client.n).includes(fold(t))||client.a.some(a=>sigOf(a).includes(fold(t)))):-1;
   const rest=toks.filter((t,ix)=>ix>ci).filter(t=>{const ft=fold(t);return ft&&!drop.has(ft)&&!NOISE.has(ft)&&!HEADS.has(ft)&&!/^\d+$/.test(ft)&&!/^v\d+[a-z]?$/.test(ft)&&ft!=='sozlesme'});
-  let guess='';
-  if(!client){const cp=toks.filter(t=>/^[A-ZÇĞİÖŞÜ]/.test(t)&&!drop.has(fold(t))&&!NOISE.has(fold(t)));const si=cp.findLastIndex(t=>SUFFIX.test(fold(t)));guess=si>0?cp.slice(Math.max(0,si-2),si+1).join(' '):''}
-  const subject=rest.filter(t=>!guess.split(' ').includes(t)).join(' ');
-  const sg=!client&&guess?snap(guess):null;if(sg){client=sg;guess=''}
+  const guess='',subject=rest.join(' ');
   return {dFound,ext,client,type,src,hint,ver:`v.${vn}.${vl}`,vName:!!vm,isB:vl==='B',date:fmtDate(dt),subject,guess,kw:rest[0]||''};
 }
 const typeByLabel=l=>allTypes().find(t=>fold(t.l)===fold(l));
@@ -528,8 +541,9 @@ function suggestMatter(d,text,code){
 const mtext=f=>fold(f.name.replace(/\.[^.]*$/,'')+' '+(f.ftext||'').slice(0,5000));
 function draftFor(i){
   if(drafts[i])return drafts[i];
-  const r=parse(files[i]),d={client:r.client?.n||r.guess,sugg:r.client?'':r.guess,cFound:!!r.client,type:r.type?.l||'',src:r.src,hint:r.hint,kw:r.src==='dict'?'':r.kw,subject:r.subject,ver:r.ver,vName:r.vName,isB:r.isB,date:r.date,dFound:r.dFound,ext:r.ext,mEdited:false,cSrc:r.client?'name':r.guess?'guess':''};
-  if(d.client&&d.type){const s=suggestMatter(d,mtext(files[i]));d.matter=s.m;d.proj=s.p;d.mSrc=s.src}else{d.matter='';d.proj=!!r.type?.p}
+  const r=parse(files[i]),d={client:r.client?.n||'',sugg:'',cFound:!!r.client,type:r.type?.l||'',src:r.src,hint:r.hint,kw:r.src==='dict'?'':r.kw,subject:r.subject,ver:r.ver,vName:r.vName,isB:r.isB,date:r.date,dFound:r.dFound,ext:r.ext,mEdited:false,cSrc:r.client?'name':''};
+  const pre=files[i].pre;if(pre){if(pre.c){d.client=pre.c;d.cEdited=true;d.cSrc='pre'}if(pre.m){d.matter=pre.m;d.mEdited=true;d.proj=!!D.matters[fold(pre.c)+'|'+fold(pre.m)]?.proj}}
+  if(!d.mEdited){if(d.client&&d.type){const s=suggestMatter(d,mtext(files[i]));d.matter=s.m;d.proj=s.p;d.mSrc=s.src}else{d.matter='';d.proj=!!r.type?.p}}
   return drafts[i]=d;
 }
 
@@ -617,8 +631,7 @@ async function enrich(i){
   const I=f.info=await f.infoP,d=draftFor(i);if(d.analyzed)return;d.analyzed=true;
   if(!I.title&&!I.type&&!I.client&&!(I.parties||[]).length)return;
   if(!d.cEdited&&d.cSrc!=='mail'&&d.cSrc!=='name'){const kp=(I.parties||[]).map(x=>snap(bare(x))).find(Boolean);
-    if(I.client){d.client=I.client.n;d.cSrc='content'}else if(kp){d.client=kp.n;d.cSrc='content'}
-    else if(!d.client&&I.parties?.[0]){d.client=bare(I.parties[0]);d.cSrc='party';d.sugg=d.client}}
+    if(I.client){d.client=I.client.n;d.cSrc='content'}else if(kp){d.client=kp.n;d.cSrc='content'}}
   if(!d.tEdited&&d.src!=='dict'&&I.type){if(d.src!=='guess')d.subject='';d.type=I.type;d.src='content';d.kw=''}
   if(!d.dFound&&I.date&&S.dsrc==='name')d.date=fmtDate(I.date);
   if(!d.mEdited&&!d.mailM&&d.client&&d.type){const x=suggestMatter(I.subType?{...d,type:I.subType}:d,mtext(f),I.proj);d.matter=x.m;d.proj=x.p;d.mSrc=x.src}
@@ -626,6 +639,13 @@ async function enrich(i){
 function prefetch(){(async()=>{for(const j of pending()){if(!files[j])return;await enrich(j)}render()})()}
 
 /* ---------- numbering ---------- */
+const regOf=v=>{const f=fold(v||'');return f?D.clients.find(c=>[c.n,...c.a].some(a=>fold(a)===f)):null};
+let showFC=false;
+function regClient(raw,quiet){const[n,...a]=String(raw).split(',').map(x=>clean(x.trim())).filter(Boolean);if(!n)return false;
+  if(regOf(n))return true;const ex=snap(n);
+  if(ex&&!confirm(tt`Kayıtlı “${ex.n}” ile aynı olabilir. Yine de yeni müvekkil olarak kaydedilsin mi?`))return false;
+  if(!quiet&&!ex&&!confirm(tt`“${n}” yeni müvekkil olarak kaydedilsin mi?`))return false;
+  D.clients.push({n,a});persist();return true}
 const dnOf=d=>clean(cap(d.nEdited&&d.title?d.title:d.type||''));
 const docN=l=>l.dn||l.t||'';
 const fileName=(no,v,c,m,dn,d6,ext)=>clean(`${S.firm?S.firm+' - ':''}${no} - ${vD(v)} ${clean(c)} - ${clean(dn)} - ${d6||''}`)+ext;
@@ -679,12 +699,13 @@ function autoVer(d){const n=numFor(d),k=n.key,t=fold(d.type),B=d.isB&&S.ver==='p
   return {v:`v.${mx+1}.A`,prev}}
 function updRev(){const d=drafts[cur];if(!d)return;info();
   if(!d.nEdited&&document.activeElement?.id!=='rTitle')$('#rTitle').value=dnOf(d);$('#hTitle').textContent=tt(d.nEdited?'Elle':'Belge tipinden');
-  if(!d.vEdited&&!d.vName&&d.client&&d.type&&d.matter){const a=autoVer(d);d.ver=a.v;d.vPrev=a.prev;if(document.activeElement?.id!=='rVer')$('#rVer').value=vD(d.ver)}
+  if(!d.vEdited&&!d.vName&&regOf(d.client)&&d.type&&d.matter){const a=autoVer(d);d.ver=a.v;d.vPrev=a.prev;if(document.activeElement?.id!=='rVer')$('#rVer').value=vD(d.ver)}
   $('#hVer').textContent=d.vEdited?tt('Elle'):d.vName?tt('Addan'):d.vPrev?tt`Son ${vD(d.vPrev)} → otomatik`:tt('İlk sürüm');
   const c=D.clients.find(x=>fold(x.n)===fold(d.client));
   $('#hClient').className='hint'+(c?'':' w');const sn=!c&&d.client?snap(d.client):null,cd=c?D.log.filter(l=>l.c===c.n).length:0;
-  $('#hClient').innerHTML=!d.client?esc(tt('Bulunamadı, yaz')):sn?esc(tt`Kayıtlı “${sn.n}” mi?`)+`<button type="button" data-useclient="${esc(sn.n)}">${esc(tt('Evet, kullan'))}</button>`:
-    !c?esc(d.cSrc==='party'?tt('İçerikteki taraflardan · yeni müvekkil'):tt('Yeni müvekkil')):esc(d.cSrc==='mail'?tt`E-postadan · kayıtlı, ${cd} belge`:d.cSrc==='content'?tt`İçerikten tanındı · kayıtlı, ${cd} belge`:d.cSrc==='name'?tt`Addan tanındı · kayıtlı, ${cd} belge`:tt`Kayıtlı · ${cd} belge`);
+  $('#rcBadge').innerHTML=c?cBadge(c.n):'';
+  $('#hClient').innerHTML=!d.client?esc(tt('Kayıtlı müvekkillerden seç')):sn?esc(tt`Kayıtlı “${sn.n}” mi?`)+`<button type="button" data-useclient="${esc(sn.n)}">${esc(tt('Evet, kullan'))}</button>`:
+    !c?esc(tt('Kayıtlı değil'))+`<button type="button" data-regclient="1">${esc(tt('Müvekkil olarak kaydet'))}</button>`:esc(d.cSrc==='mail'?tt`E-postadan · kayıtlı, ${cd} belge`:d.cSrc==='content'?tt`İçerikten eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='name'?tt`Addan eşleşti · kayıtlı, ${cd} belge`:d.cSrc==='pre'?tt`Seçili klasörden · ${cd} belge`:tt`Kayıtlı · ${cd} belge`);
   const t=typeByLabel(d.type);
   $('#hType').className='hint'+((t&&d.src!=='guess')||d.src==='content'?'':' w');
   $('#hType').textContent=!d.type?(d.hint?tt`Bulunamadı (“${d.hint}” geçiyor), yaz`:tt('Bulunamadı, yaz')):d.src==='content'?({title:'İçerikten bulundu (başlık)',mail:'E-posta'})[files[cur].info?.tSrc]||'İçerikten tahmin':t?(d.src==='dict'?'Addan bulundu':'Listeden'):d.src==='guess'?'Kalıptan tahmin, kontrol et':'Yeni tip, öğrenilecek';$('#hType').textContent=tt($('#hType').textContent);
@@ -693,10 +714,12 @@ function updRev(){const d=drafts[cur];if(!d)return;info();
   $('#dlMatters').innerHTML=ms.map(m=>`<option value="${esc(m.n)}">${m.seq} ${esc(tt('belge'))}</option>`).join('');
   const n=numFor(d);
   $('#hMatter').className='hint'+(n.m?'':' w');$('#hMatter').textContent=!d.matter?tt('Yaz'):n.m?(d.mSrc==='match'&&!d.mEdited?tt`Addan/içerikten eşleşti · ${n.m.seq} belge`:tt`Mevcut matter · ${n.m.seq} belge`):tt('Yeni matter açılacak');
-  if(d.client&&d.type&&d.matter){const x=namesFor(d,n);
+  if(c&&d.type&&d.matter){const x=namesFor(d,n);
     $('#pNo').innerHTML=`${esc(n.no)}<small>${esc(tt('sıradaki belge numarası'))}</small>`;$('#pName').textContent=x.name;$('#pPath').textContent=`${root?root.name:'[kayıt klasörü]'}\\${x.cDir}\\${x.mDir}\\`}
   else{$('#pNo').innerHTML=`<small style="margin:0">${esc(tt('Üç alan dolunca numara ve yeni ad burada görünür.'))}</small>`;$('#pName').textContent='';$('#pPath').textContent=''}
 }
+setTimeout(()=>{acAttach($('#rClient'),AC.client);acAttach($('#rMatter'),()=>AC.matter(drafts[cur]?.client));acAttach($('#rType'),AC.type);acAttach($('#rTitle'),()=>AC.dn(drafts[cur]?.client,drafts[cur]?.type));});
+$('#rClient').addEventListener('change',()=>{const d=drafts[cur],k=regOf($('#rClient').value);if(d&&k&&k.n!==d.client){d.client=k.n;$('#rClient').value=k.n;updRev()}});
 $('#revForm').addEventListener('input',e=>{const d=drafts[cur],id=e.target.id;
   if(id==='rClient'){d.client=e.target.value.trim();d.cEdited=true;d.cSrc=''}
   if(id==='rType'){d.type=e.target.value.trim();d.src=typeByLabel(d.type)?'list':'';d.tEdited=true}
@@ -706,7 +729,7 @@ $('#revForm').addEventListener('input',e=>{const d=drafts[cur],id=e.target.id;
   if(id==='rTitle'){d.title=e.target.value.trim();d.nEdited=!!d.title}
   if(id==='rVer'){d.ver='v.'+vI(e.target.value);d.vEdited=true}
   if(id==='rDate')d.date=e.target.value.trim();
-  if((id==='rClient'||id==='rType')&&!d.mEdited&&d.client&&d.type){const s=suggestMatter(d,mtext(files[cur]),files[cur].info?.proj);d.matter=s.m;d.proj=s.p;d.mSrc=s.src;$('#rMatter').value=d.matter;$('#rProj').checked=d.proj}
+  if((id==='rClient'||id==='rType')&&!d.mEdited&&regOf(d.client)&&d.type){const s=suggestMatter(d,mtext(files[cur]),files[cur].info?.proj);d.matter=s.m;d.proj=s.p;d.mSrc=s.src;$('#rMatter').value=d.matter;$('#rProj').checked=d.proj}
   updRev()});
 
 function teach(d){
@@ -717,6 +740,7 @@ function teach(d){
 async function confirmRev(){
   const d=drafts[cur],f=files[cur];if(!d.client||!d.type||!d.matter||!dnOf(d))return;
   if(!/^\d{6}$/.test(d.date))return $('#revMsg').textContent=tt('Tarih 6 hane olmalı.');
+  {const k=regOf(d.client);if(!k)return $('#revMsg').textContent=tt('Bu müvekkil kayıtlı değil. Önce “Müvekkil olarak kaydet”e bas ya da kayıtlı bir müvekkil seç.');d.client=k.n}
   d.type=clean(cap(d.type));d.client=clean(d.client);d.matter=clean(d.matter);
   if(FS&&!f.demo&&(!root||!rootOk)){rev.close();$('#setup').classList.add('pulse');return say('Önce kayıt klasörünü seç; ardından inceleme kaldığı yerden sürer.')}
   const n=numFor(d),x=namesFor(d,n);let written=false,finalName=x.name;
@@ -763,12 +787,16 @@ function tick(){const d=new Date();$('#clock').innerHTML=`${esc(d.toLocaleDateSt
 setInterval(tick,15000);
 const cHref=(c,m)=>'#muvekkil/'+encodeURIComponent(c)+(m?'/'+encodeURIComponent(m):'');
 const qHref=q=>'#defter?q='+encodeURIComponent(q);
-const ini=n=>n.split(/\s+/).filter(w=>w&&!GEN.has(fold(w))).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase(LOC)||'·';
+const hue=n=>{let h=7;for(const ch of fold(n||''))h=(h*31+ch.charCodeAt(0))%360;return h};
+const cBadge=(n,cl)=>`<span class="cbg${cl?' '+cl:''}" style="--h:${hue(n)}" title="${esc(n)}">${esc(ini(n))}</span>`;
+const mBadge=(c,m)=>`<span class="mbg" style="--h:${hue(c)}" title="${esc(m)}">${esc(ini(m))}</span>`;
+const ini=n=>{const all=String(n||'').split(/[\s\-–.,&]+/).filter(w=>/^[\p{L}\d]/u.test(w)),sig=all.filter(w=>!GEN.has(fold(w))),use=sig.length>=2?sig:[...sig,...all.filter(w=>!sig.includes(w))];return (use.length>=2?use.slice(0,2).map(w=>w[0]).join(''):(use[0]||'').slice(0,2)).toLocaleUpperCase(LOC)||'·'};
 
 function render(){
   save('s',S);if(!root)save('d',D);
   $('#folder').innerHTML=root?`${rootOk?'':`<button class="primary" type="button" id="regrant">${esc(tt('Erişime izin ver'))}</button>`}<button type="button" id="chg">${esc(tt('Klasörü değiştir'))}</button>`:'';
   $('#setupP').hidden=!!(root&&rootOk);
+  $('#firstCli').hidden=D.clients.length>2&&!showFC;$('#fcList').innerHTML=D.clients.length?`<span class="sm mut">${esc(tt`${D.clients.length} kayıtlı müvekkil:`)}</span>`+D.clients.slice(-12).map(c=>`<a class="chipc" href="${esc(cHref(c.n))}">${cBadge(c.n)}${esc(c.n)}</a>`).join(''):'';$('#drop').classList.toggle('locked',!D.clients.length);
   if(!FS){$('#setupTxt').textContent=tt('Bu tarayıcı bilgisayarındaki klasöre yazamıyor. Chrome veya Edge ile aç; diğer tarayıcılarda sonuç PowerShell betiği olarak verilir.');$('#chooseRoot').hidden=true}
   const nm=Object.keys(D.matters).length;
   $('#strip').innerHTML=[
@@ -799,7 +827,7 @@ function applyLook(){const r=document.documentElement;r.dataset.look=S.look;
   const href=`https://fonts.googleapis.com/css2?${fam}&display=swap`;if(l.href!==href)l.href=href}
 const tsOf=l=>l.ts||(()=>{const m=String(l.at||'').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0})();
 const dOf=l=>l.dt||tsOf(l);
-function rowsOf(){return D.log.map(l=>({...l,c:l.c||(l.dir||'').split('\\')[0].replace(/^\d+\s+/,''),t:l.t||tt('Belirtilmemiş'),m:l.m||((l.dir||'').split('\\')[1]||'').replace(/^[\d.]+\s+/,''),ts:tsOf(l)}))}
+function rowsOf(){return D.log.map(l=>({...l,src0:l,c:l.c||(l.dir||'').split('\\')[0].replace(/^\d+\s+/,''),t:l.t||tt('Belirtilmemiş'),m:l.m||((l.dir||'').split('\\')[1]||'').replace(/^[\d.]+\s+/,''),ts:tsOf(l)}))}
 const fdate=t=>t?new Date(t).toLocaleDateString(LOC):'';
 function barRows(map,el,href){const a=[...map].sort((x,y)=>y[1]-x[1]).slice(0,8),mx=a[0]?.[1]||1;
   $(el).innerHTML=a.length?a.map(([k,v])=>`<div class="bar">${href?`<a href="${esc(href(k))}" title="${esc(k)}">${esc(k)}</a>`:`<span title="${esc(k)}">${esc(k)}</span>`}<i style="width:${(100*v/mx).toFixed(1)}%"></i><b>${v}</b></div>`).join(''):`<div class="empty">${esc(tt('Henüz veri yok.'))}</div>`}
@@ -811,7 +839,7 @@ function renderOzet(){
     .map(([b,v,i])=>`<div class="kpi"><b>${esc(tt(b))}</b><span>${v}</span><i>${esc(tt(i))}</i></div>`).join('');
   const W=[];for(let k=11;k>=0;k--){const s0=wk-k*7*864e5;W.push({s0,n:L.filter(l=>l.ts>=s0&&l.ts<s0+7*864e5).length})}const mx=Math.max(1,...W.map(w=>w.n));
   $('#weeks').innerHTML=L.length?`<div class="cols">${W.map((w,k)=>`<div class="${k===11?'now':''}" title="${esc(fdate(w.s0))}: ${w.n}"><em>${w.n||''}</em><u style="height:${(100*w.n/mx).toFixed(1)}%"></u></div>`).join('')}</div><div class="colx">${W.map((w,k)=>`<span>${k%2&&innerWidth<700?'':new Date(w.s0).toLocaleDateString(LOC,{day:'2-digit',month:'2-digit'})}</span>`).join('')}</div>`:`<div class="empty">${esc(tt('İlk belgeyi kaydettiğinde haftalık akış burada görünür.'))} <a href="#belgeler">${esc(tt('Belge ekle'))}</a></div>`;
-  $('#recent').innerHTML=L.slice(-8).reverse().map(l=>`<tr><td class="no">${esc(l.no)}</td><td class="new"><div class="hier"><a class="lnk" href="${esc(cHref(l.c))}">${esc(l.c)}</a><i>›</i><a class="lnk" href="${esc(cHref(l.c,l.m))}">${esc(l.m)}</a><i>›</i><b>${esc(docN(l))}</b></div><div class="path fn" title="${esc(l.dir?l.dir+'\\'+l.name:l.name)}">${esc(l.name||'')}</div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(l.ts))}</td></tr>`).join('')||`<tr><td class="empty">${esc(tt('Henüz kayıt yok.'))}</td></tr>`;
+  $('#recent').innerHTML=L.slice(-8).reverse().map(l=>`<tr><td class="no">${esc(l.no)}</td><td class="new"><div class="hier"><a class="lnk" href="${esc(cHref(l.c))}">${cBadge(l.c)}${esc(l.c)}</a><i>›</i><a class="lnk" href="${esc(cHref(l.c,l.m))}">${mBadge(l.c,l.m)}${esc(l.m)}</a><i>›</i><b>${esc(docN(l))}</b></div><div class="path fn" title="${esc(l.dir?l.dir+'\\'+l.name:l.name)}">${esc(l.name||'')}</div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(l.ts))}</td></tr>`).join('')||`<tr><td class="empty">${esc(tt('Henüz kayıt yok.'))}</td></tr>`;
   const by=k=>{const m=new Map;L.forEach(l=>m.set(l[k],(m.get(l[k])||0)+1));return m};
   barRows(by('c'),'#byClient',k=>cHref(k));barRows(by('t'),'#byType',k=>qHref(`tür:"${k}"`));
   const hm=new Map;L.filter(l=>l.ts>=day-90*864e5).forEach(l=>{const k=fold(l.c)+'|'+fold(l.m);const o=hm.get(k)||{c:l.c,m:l.m,n:0,last:0};o.n++;o.last=Math.max(o.last,l.ts);hm.set(k,o)});
@@ -829,22 +857,22 @@ function renderClients(){
   if(RT.c)return renderClientPage();
   const cs=D.clients.filter(c=>!q||[c.n,...c.a].some(a=>fold(a).includes(q))).map(c=>({c,st:cStats(c)})).sort((a,b)=>b.st.last-a.st.last||a.c.n.localeCompare(b.c.n,LOC));
   $('#cliN').textContent=tt`${D.clients.length} müvekkil`;
-  $('#cliCards').innerHTML=cs.map(({c,st})=>`<a class="card" href="${esc(cHref(c.n))}"><div class="top"><span class="mono2">${esc(ini(c.n))}</span><div style="min-width:0"><h4>${esc(c.n)}</h4><div class="al">${c.a.length?esc(tt('diğer adları: ')+c.a.join(', ')):'&nbsp;'}</div></div></div>
+  $('#cliCards').innerHTML=cs.map(({c,st})=>`<a class="card" href="${esc(cHref(c.n))}"><div class="top">${cBadge(c.n,'lg')}<div style="min-width:0"><h4>${esc(c.n)}</h4><div class="al">${c.a.length?esc(tt('diğer adları: ')+c.a.join(', ')):'&nbsp;'}</div></div></div>
     <div class="meta"><div><b>${st.ms.length}</b>${esc(tt('matter'))}</div><div><b>${st.L.length}</b>${esc(tt('belge'))}</div><div><b>${st.last?esc(fdate(st.last)):'–'}</b>${esc(tt('son kayıt'))}</div></div>
-    <div class="ty">${esc(st.types.slice(0,3).join(' · '))||'&nbsp;'}</div></a>`).join('')||`<div class="empty">${esc(tt(D.clients.length?'Eşleşen müvekkil yok.':'Henüz müvekkil yok; ilk belgede sorulur ya da buradan eklenir.'))}</div>`;
+    <div class="ty">${esc(st.types.slice(0,3).join(' · '))||'&nbsp;'}</div></a>`).join('')||`<div class="empty">${esc(tt(D.clients.length?'Eşleşen müvekkil yok.':'Henüz müvekkil yok. Belge dosyalamadan önce müvekkilleri buradan kaydet.'))}</div>`;
 }
-function docRows(L,showM){return L.map(l=>`<tr><td class="no">${esc(l.no)}</td><td class="new"><b>${esc(docN(l))}</b>${showM?`<div class="sub">${esc(tt('Matter'))}: <a href="${esc(cHref(l.c,l.m))}">${esc(l.m)}</a></div>`:''}<div class="path fn">${esc(l.name)}</div></td><td>${esc(l.t)}<div class="sub">${esc(vD(verOf(l)))}</div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(dOf(l)))}</td>
+function docRows(L,showM){return L.map(l=>`<tr draggable="true" data-drag="${D.log.indexOf(l.src0||l)}"><td class="ck"><input type="checkbox" data-sel="${D.log.indexOf(l.src0||l)}"${SEL.has(l.src0||l)?' checked':''} aria-label="${esc(tt('Seç'))}"></td><td class="no">${esc(l.no)}</td><td class="new"><b>${esc(docN(l))}</b>${showM?`<div class="sub"><a href="${esc(cHref(l.c,l.m))}">${mBadge(l.c,l.m)}${esc(l.m)}</a></div>`:''}<div class="path fn">${esc(l.name)}</div></td><td>${esc(l.t)}<div class="sub">${esc(vD(verOf(l)))}</div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(dOf(l)))}</td>
   <td style="text-align:right;white-space:nowrap">${l.ok&&root?`<button type="button" data-opendoc="${D.log.indexOf(D.log.find(x=>x.no===l.no&&x.name===l.name))}">${esc(tt('İndir'))}</button> `:''}<button type="button" class="quiet" data-editd="${D.log.indexOf(D.log.find(x=>x.no===l.no&&x.name===l.name))}">${esc(tt('Düzenle'))}</button> <button type="button" class="quiet del" data-deld="${D.log.indexOf(D.log.find(x=>x.no===l.no&&x.name===l.name))}">${esc(tt('Sil'))}</button></td></tr>`).join('')}
 function renderClientPage(){
   const c=D.clients.find(x=>fold(x.n)===fold(RT.c));const el=$('#cliPage');
   if(!c){el.innerHTML=`<div class="crumbs"><a href="#muvekkiller">${esc(tt('Müvekkiller'))}</a></div><div class="panel"><div class="empty">${esc(tt('Bu müvekkil bulunamadı.'))}</div></div>`;return}
   const st=cStats(c),i=D.clients.indexOf(c),sel=RT.m?st.ms.find(m=>fold(m.n)===fold(RT.m)):null;
-  const L=st.L.filter(l=>!sel||fold(l.m)===fold(sel.n)).sort((a,b)=>b.ts-a.ts);
+  const L=st.L.filter(l=>!sel||fold(l.m)===fold(sel.n)).sort((a,b)=>b.ts-a.ts);VIS.cp=L.map(l=>l.src0);
   const mrow=m=>{const ml=st.L.filter(l=>fold(l.m)===fold(m.n)),last=Math.max(0,...ml.map(l=>l.ts)),ty=[...new Set(ml.map(l=>l.t))];
-    return `<a href="${esc(cHref(c.n,m.n))}" class="${sel===m?'on':''}"><div class="mt"><b>${esc(m.n)}${m.proj?`<span class="tagp">${esc(tt('Proje'))}</span>`:''}</b><span>${ml.length}</span></div><div class="ms">${esc(ty.slice(0,3).join(' · '))}${last?' · '+esc(fdate(last)):''}</div></a>`};
+    return `<a href="${esc(cHref(c.n,m.n))}" class="${sel===m?'on':''}" data-dropm="${esc(fold(m.c)+'|'+fold(m.n))}"><div class="mt"><b>${mBadge(c.n,m.n)}${esc(m.n)}${m.proj?`<span class="tagp">${esc(tt('Proje'))}</span>`:''}</b><span>${ml.length}</span></div><div class="ms">${esc(ty.slice(0,3).join(' · '))}${last?' · '+esc(fdate(last)):''}</div></a>`};
   const others=D.clients.filter(x=>x!==c);
   el.innerHTML=`<div class="crumbs"><a href="#muvekkiller">${esc(tt('Müvekkiller'))}</a> / ${sel?`<a href="${esc(cHref(c.n))}">${esc(c.n)}</a> / <b>${esc(sel.n)}</b>`:`<b>${esc(c.n)}</b>`}</div>
-  <div class="panel"><div class="pb chead"><span class="mono2">${esc(ini(c.n))}</span>
+  <div class="panel"><div class="pb chead" data-dropc="${esc(c.n)}">${cBadge(c.n,'xl')}
     <div><h1>${esc(c.n)}</h1><div class="al"><span class="sm mut">${esc(tt('Diğer adları'))}</span><input data-calias="${i}" value="${esc(c.a.join(', '))}" placeholder="${esc(tt('kısaltma, eski unvan, yazım biçimi'))}" aria-label="${esc(tt('Diğer adları'))}"></div></div>
     <div><div class="ckpi"><div><b>${esc(tt('Matter'))}</b><span>${st.ms.length}</span></div><div><b>${esc(tt('Belge'))}</b><span>${st.L.length}</span></div><div><b>${esc(tt('İlk'))}</b><span>${st.L.length?esc(fdate(st.first)):'–'}</span></div><div><b>${esc(tt('Son'))}</b><span>${st.last?esc(fdate(st.last)):'–'}</span></div></div>
     <div class="cact" style="margin-top:8px"><a href="${esc(qHref(`müvekkil:"${c.n}"`))}"><button type="button">${esc(tt('Arşivde ara'))}</button></a>
@@ -854,7 +882,7 @@ function renderClientPage(){
       <a href="${esc(cHref(c.n))}" class="${sel?'':'on'}"><div class="mt"><b>${esc(tt('Tüm belgeler'))}</b><span>${st.L.length}</span></div></a>
       ${st.ms.slice().sort((a,b)=>a.n.localeCompare(b.n,LOC)).map(mrow).join('')}</div></div>
     <div class="panel"><h2><span>${esc(sel?sel.n:tt('Tüm belgeler'))}</span><small>${sel?`<button type="button" class="quiet" data-editm="${esc(fold(sel.c)+'|'+fold(sel.n))}">${esc(tt('Matter\'ı düzenle'))}</button> <button type="button" class="quiet del" data-delm="${esc(fold(sel.c)+'|'+fold(sel.n))}">${esc(tt('Matter\'ı sil'))}</button> · `:''}${esc(tt`${L.length} belge`)}${sel?` · <a class="lnk" href="${esc(qHref(`müvekkil:"${c.n}" matter:"${sel.n}"`))}">${esc(tt('arşivde ara'))}</a>`:''}</small></h2>
-      <div class="scroll"><table class="stack res"><thead><tr><th>No</th><th>${esc(tt('Belge'))}</th><th>${esc(tt('Tür · sürüm'))}</th><th>${esc(tt('Tarih'))}</th><th></th></tr></thead><tbody>${docRows(L,!sel)||`<tr><td colspan="5" class="empty">${esc(tt('Henüz belge yok.'))}</td></tr>`}</tbody></table></div></div></div>`;
+      ${bulkBar()}<div class="scroll"><table class="stack res"><thead><tr><th class="ck"><input type="checkbox" data-selall="cp" aria-label="${esc(tt('Tümünü seç'))}"${L.length&&L.every(l=>SEL.has(l.src0))?' checked':''}></th><th>No</th><th>${esc(tt('Belge'))}</th><th>${esc(tt('Tür · sürüm'))}</th><th>${esc(tt('Tarih'))}</th><th></th></tr></thead><tbody>${docRows(L,!sel)||`<tr><td colspan="6" class="empty">${esc(tt('Henüz belge yok.'))}</td></tr>`}</tbody></table></div></div></div>`;
 }
 function mergeClient(A,B){
   B.a=[...new Set([...B.a,A.n,...A.a])].filter(a=>fold(a)!==fold(B.n));
@@ -902,7 +930,7 @@ async function migrate(){if(busy||!root||!rootOk)return;const old=D.log.filter(n
 
 let ED=null;
 const fld=(id,label,val,list,ph)=>`<div class="f"><label for="${id}"><span>${esc(label)}</span></label><input id="${id}" value="${esc(val??'')}"${list?` list="${list}"`:''}${ph?` placeholder="${esc(ph)}"`:''}></div>`;
-function openEdit(kind,ref){ED={kind,ref};$('#edMsg').textContent='';$('#edDel').hidden=kind==='client';$('#edDel').textContent=tt(kind==='matter'?'Matter\'ı sil':'Belgeyi sil');
+function openEdit(kind,ref){ED={kind,ref};$('#edMsg').textContent='';$('#edDel').hidden=kind==='client'||kind==='bulk';$('#edDel').textContent=tt(kind==='matter'?'Matter\'ı sil':'Belgeyi sil');
   $('#dlClients').innerHTML=D.clients.map(c=>`<option value="${esc(c.n)}">`).join('');$('#dlTypes').innerHTML=allTypes().map(t=>`<option value="${esc(t.l)}">`).join('');
   $('#dlMatters').innerHTML=Object.values(D.matters).map(m=>`<option value="${esc(m.n)}">${esc(m.c)}</option>`).join('');
   let h='';
@@ -910,13 +938,17 @@ function openEdit(kind,ref){ED={kind,ref};$('#edMsg').textContent='';$('#edDel')
     h=`<h3 class="edh">${esc(tt('Belgeyi düzenle'))}</h3><div class="sm mut" style="margin-bottom:12px">${esc(l.no)}${l.ono?' · '+esc(tt('eski no '))+esc(l.ono):''} · ${esc(tt('ilk adı: '))}${esc(l.old||'')}</div>`+
       fld('eC',tt('Müvekkil'),l.c,'dlClients')+fld('eM',tt('Matter adı'),l.m,'dlMatters')+`<label class="cb" style="margin:-4px 0 12px"><input type="checkbox" id="eP"${pj?' checked':''}>${esc(tt('Proje'))}</label>`+
       fld('eT',tt('Belge tipi'),l.t,'dlTypes')+fld('eN',tt('Belge adı'),docN(l))+`<div class="two">${fld('eV',tt('Sürüm'),vD(verOf(l)||'1.A'),null,'v.1.0')}${fld('eD',tt`Tarih (${dateLabel()})`,d6Of(l))}</div>`}
+  else if(kind==='bulk'){const L=ref,c0=L[0].c,same=L.every(l=>fold(l.c)===fold(c0));
+    h=`<h3 class="edh">${esc(tt`${L.length} belgeyi taşı`)}</h3><div class="sm mut" style="margin-bottom:12px">${esc(tt('Seçili belgeler yeni müvekkil ve matter\'a taşınır; dosyalar diskte de yeni klasörlerine geçer ve adları güncellenir.'))}</div>`+
+      fld('eC',tt('Müvekkil'),same?c0:'',null,tt('Kayıtlı müvekkil'))+fld('eM',tt('Matter adı'),'')+`<label class="cb" style="margin:-4px 0 12px"><input type="checkbox" id="eP">${esc(tt('Proje'))}</label>`}
   else if(kind==='client'){const c=ref;
     h=`<h3 class="edh">${esc(tt('Müvekkili düzenle'))}</h3><div class="sm mut" style="margin-bottom:12px">${esc(tt('Ad değişirse müvekkilin bütün belgeleri yeniden adlandırılır ve klasörü taşınır. Eski ad, diğer adlara eklenir. Kayıtlı başka bir müvekkilin adını yazarsan ikisi birleşir.'))}</div>`+
       fld('eC',tt('Müvekkil adı'),c.n)+fld('eA',tt('Diğer adları'),c.a.join(', '),null,tt('kısaltma, eski unvan, yazım biçimi'))}
   else {const m=ref;
     h=`<h3 class="edh">${esc(tt('Matter\'ı düzenle'))}</h3><div class="sm mut" style="margin-bottom:12px">${esc(tt('Matter\'daki bütün belgeler yeni ada ve klasöre taşınır. Başka bir müvekkile de aktarılabilir.'))}</div>`+
       fld('eM',tt('Matter adı'),m.n)+fld('eC',tt('Müvekkil'),m.c,'dlClients')+`<label class="cb" style="margin:-4px 0 12px"><input type="checkbox" id="eP"${m.proj?' checked':''}>${esc(tt('Proje'))}</label>`}
-  $('#edBody').innerHTML=h;edPrev();$('#edDlg').showModal()}
+  $('#edBody').innerHTML=h;acAttach($('#eC'),AC.client);acAttach($('#eM'),()=>AC.matter($('#eC')?.value));acAttach($('#eT'),AC.type);acAttach($('#eN'),()=>AC.dn($('#eC')?.value,$('#eT')?.value));
+  edPrev();$('#edDlg').showModal()}
 const canonC=v=>{v=clean(v);const c=D.clients.find(x=>fold(x.n)===fold(v));return c?c.n:v};
 function edVals(){const g=id=>($('#'+id)?.value||'').trim();return {c:canonC(g('eC')),m:clean(g('eM')),t:clean(cap(g('eT'))),dn:clean(cap(g('eN'))),v:vI(g('eV')||'1.0'),d6:g('eD'),a:g('eA'),p:$('#eP')?.checked}}
 function edPrev(){if(!ED)return;const v=edVals(),el=$('#edPrev');
@@ -925,6 +957,7 @@ function edPrev(){if(!ED)return;const v=edVals(),el=$('#edPrev');
     el.innerHTML=`<div class="new">${esc(t.name)}</div><div class="path">${esc((root?root.name:'')+'\\'+t.dir)}\\</div>`}
   else if(ED.kind==='client'){const n=D.log.filter(l=>l.c===ED.ref.n).length,ex=D.clients.find(x=>x!==ED.ref&&fold(x.n)===fold(v.c));
     el.innerHTML=esc(ex?tt`“${ex.n}” ile birleştirilecek · ${n} belge taşınacak`:fold(v.c)===fold(ED.ref.n)&&v.c===ED.ref.n?tt('Yalnızca diğer adlar değişecek'):tt`${n} belge yeniden adlandırılacak · klasör: ${clean(v.c)}`)}
+  else if(ED.kind==='bulk'){el.innerHTML=esc(regOf(v.c)?tt`${ED.ref.length} belge → ${regOf(v.c).n}\\${clean(v.m)||'…'}`:tt('Kayıtlı bir müvekkil seç.'))}
   else {const n=D.log.filter(l=>fold(l.c)===fold(ED.ref.c)&&fold(l.m)===fold(ED.ref.n)).length;el.innerHTML=esc(tt`${n} belge → ${clean(v.c)}\\${clean(v.m)}`)}}
 $('#edForm').addEventListener('input',edPrev);$('#edForm').addEventListener('change',edPrev);
 $('#edCancel').onclick=()=>$('#edDlg').close();
@@ -942,17 +975,20 @@ async function delMatter(M){if(busy)return false;
     const go=cHref(M.c);if(location.hash!==go)location.hash=go.slice(1);render();renderViews();return true}
   catch(e){say(tt('Silinemedi: ')+e.message);await persist();render();return false}
   finally{busy=false}}
+async function rmDoc(l){let gone=true;if(l.ok&&root&&rootOk){try{const d=await dirAt(l.dir,false);await d.removeEntry(l.name);await pruneDir(l.dir)}catch(e){if(e.name!=='NotFoundError')throw e;gone=false}}
+  const i=D.log.indexOf(l);if(i>=0)D.log.splice(i,1);IX.delete(l);SEL.delete(l);return gone}
 async function delDoc(l){if(busy)return false;
   const disk=l.ok&&root&&rootOk;
   if(!confirm(tt`“${l.name}” silinsin mi?`+'\n\n'+(disk?tt('Dosya kayıt klasöründen de silinir. Bu geri alınamaz.'):tt('Yalnızca kayıt silinir; diskteki dosyaya dokunulmaz.'))))return false;
   busy=true;let gone=true;
-  try{if(disk){try{const d=await dirAt(l.dir,false);await d.removeEntry(l.name);await pruneDir(l.dir)}catch(e){if(e.name!=='NotFoundError')throw e;gone=false}}
-    const i=D.log.indexOf(l);if(i>=0)D.log.splice(i,1);IX.delete(l);rebuildMatters();await persist();render();renderViews();
+  try{gone=await rmDoc(l);rebuildMatters();await persist();render();renderViews();
     say(disk&&gone?tt`Silindi: ${l.name}`:disk?tt`Kayıt silindi (dosya diskte zaten yoktu): ${l.name}`:tt`Kayıt silindi: ${l.name}`);return true}
   catch(e){say(tt('Silinemedi: ')+e.message);return false}
   finally{busy=false}}
 $('#edForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const v=edVals(),ok=$('#edOk');
   if(ED.kind!=='client'&&(!v.c||!v.m))return $('#edMsg').textContent=tt('Müvekkil ve matter boş olamaz.');
+  if(ED.kind!=='client'&&!regOf(v.c))return $('#edMsg').textContent=tt('Bu müvekkil kayıtlı değil. Önce Müvekkiller sayfasından kaydet.');
+  if(ED.kind==='bulk'){const L=ED.ref;$('#edDlg').close();await moveDocs(L,v.c,v.m,v.p);return}
   if(ED.kind==='doc'&&(!v.t||!v.dn||!/^\d{6}$/.test(v.d6)))return $('#edMsg').textContent=tt('Tür ve belge adı boş olamaz, tarih 6 hane olmalı.');
   if(ED.kind==='client'&&!v.c)return $('#edMsg').textContent=tt('Ad boş olamaz.');
   busy=true;ok.disabled=true;missing=0;let go='';
@@ -974,6 +1010,70 @@ $('#edForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const v=edVals
     if(location.hash!==go)location.hash=go.slice(1);else renderViews()}
   catch(e){$('#edMsg').textContent=tt('Uygulanamadı: ')+e.message;await persist();render()}
   finally{busy=false;ok.disabled=false}};
+/* ---------- seçim, toplu işlem, sürükle-bırak ---------- */
+const SEL=new Set(),VIS={cp:[],srch:[]};
+function bulkBar(){const n=[...SEL].filter(l=>D.log.includes(l)).length;if(!n)return '';
+  return `<div class="bulk"><b>${esc(tt`${n} belge seçili`)}</b><button type="button" data-bulk="move">${esc(tt('Taşı…'))}</button>${root&&rootOk?`<button type="button" data-bulk="zip">${esc(tt('İndir (zip)'))}</button>`:''}<button type="button" class="del" data-bulk="del">${esc(tt('Sil'))}</button><button type="button" class="quiet" data-bulk="clear">${esc(tt('Seçimi temizle'))}</button><span class="sm mut">${esc(tt('İpucu: seçili belgeleri soldaki bir matter\'ın üstüne sürükleyerek de taşıyabilirsin.'))}</span></div>`}
+function selRefresh(){renderViews()}
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset?.sel!==undefined){const l=D.log[+t.dataset.sel];if(l){t.checked?SEL.add(l):SEL.delete(l)}selRefresh()}
+  else if(t.dataset?.selall!==undefined){const L=VIS[t.dataset.selall]||[];L.forEach(l=>t.checked?SEL.add(l):SEL.delete(l));selRefresh()}});
+async function moveDocs(L,c,m,proj){if(busy||!L.length)return;const k=regOf(c);if(!k)return say(tt('Hedef müvekkil kayıtlı değil.'));
+  busy=true;missing=0;try{setProj(k.n,m,proj??!!D.matters[fold(k.n)+'|'+fold(m)]?.proj);for(const l of L)await applyRec(l,{c:k.n,m});rebuildMatters();await persist();
+    say(tt`${L.length} belge taşındı → ${k.n} › ${m}`+(missing?tt` ${missing} dosya diskte bulunamadı; yalnızca kaydı güncellendi.`:''))}
+  catch(e){say(tt('Taşınamadı: ')+e.message);await persist()}finally{busy=false;SEL.clear();render()}}
+async function bulkDel(){const L=[...SEL].filter(l=>D.log.includes(l));if(!L.length||busy)return;const disk=root&&rootOk;
+  if(!confirm(tt`${L.length} belge silinsin mi?`+'\n\n'+(disk?tt('Dosyalar kayıt klasöründen de silinir. Bu geri alınamaz.'):tt('Yalnızca kayıtlar silinir; diskteki dosyalara dokunulmaz.'))))return;
+  busy=true;let miss=0;try{for(const l of L)if(!await rmDoc(l))miss++;rebuildMatters();await persist();say(tt`${L.length} belge silindi`+(miss?tt` (${miss} dosya diskte zaten yoktu)`:''))}
+  catch(e){say(tt('Silinemedi: ')+e.message);await persist()}finally{busy=false;SEL.clear();render()}}
+async function bulkZip(){const L=[...SEL].filter(l=>D.log.includes(l)&&l.ok);if(!L.length)return say(tt('Seçili belgelerin diskte dosyası yok.'));
+  if(!window.JSZip)await loadScript(JSZIPU);const z=new JSZip();let n=0;
+  for(const l of L){try{const f=await (await (await dirAt(l.dir,false)).getFileHandle(l.name)).getFile();z.file(l.dir.replace(/\\/g,'/')+'/'+l.name,f);n++}catch(e){}}
+  const blob=await z.generateAsync({type:'blob'}),name=`Secretary - ${n} ${LANG==='en'?'documents':'belge'}.zip`;
+  if(window.showSaveFilePicker){let h;try{h=await showSaveFilePicker({suggestedName:name,startIn:'downloads',id:'secretary-dl'})}catch(e){if(e.name==='AbortError')return;throw e}const w=await h.createWritable();await w.write(blob);await w.close();return say(tt`İndirildi: ${h.name}`)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bulk]');if(!b)return;const k=b.dataset.bulk;
+  if(k==='clear'){SEL.clear();selRefresh()}else if(k==='del')bulkDel();else if(k==='zip')bulkZip().catch(x=>say(tt('İndirilemedi: ')+x.message));
+  else if(k==='move'){const L=[...SEL].filter(l=>D.log.includes(l));if(L.length)openEdit('bulk',L)}});
+// sürükle-bırak: belge satırı → matter; bilgisayardan dosya → matter / müvekkil
+let DRAG=null;
+document.addEventListener('dragstart',e=>{const tr=e.target.closest?.('tr[data-drag]');if(!tr)return;const l=D.log[+tr.dataset.drag];if(!l)return;
+  DRAG=SEL.has(l)?[...SEL].filter(x=>D.log.includes(x)):[l];e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',DRAG.map(x=>x.name).join('\n'))});
+document.addEventListener('dragend',()=>{DRAG=null;document.querySelectorAll('.dropon').forEach(x=>x.classList.remove('dropon'))});
+const dropT=e=>e.target.closest?.('[data-dropm],[data-dropc]');
+document.addEventListener('dragover',e=>{const t=dropT(e);if(!t)return;if(t.dataset.dropc!==undefined&&DRAG)return;const files=[...(e.dataTransfer?.types||[])].includes('Files');if(!DRAG&&!files)return;
+  e.preventDefault();document.querySelectorAll('.dropon').forEach(x=>x!==t&&x.classList.remove('dropon'));t.classList.add('dropon')});
+document.addEventListener('dragleave',e=>{const t=dropT(e);if(t&&!t.contains(e.relatedTarget))t.classList.remove('dropon')});
+document.addEventListener('drop',e=>{const t=dropT(e);if(!t)return;e.preventDefault();t.classList.remove('dropon');
+  const M=t.dataset.dropm!==undefined?D.matters[t.dataset.dropm]:null,c=M?M.c:t.dataset.dropc;
+  if(DRAG){const L=DRAG.filter(l=>!(M&&fold(l.c)===fold(M.c)&&fold(l.m)===fold(M.n)));DRAG=null;if(M&&L.length)moveDocs(L,M.c,M.n);return}
+  if(e.dataTransfer.files?.length){addFiles(fromFiles(e.dataTransfer.files),{c,m:M?M.n:''});say(M?tt`Dosyalar “${M.n}” matter'ına dosyalanacak.`:tt`Dosyalar “${c}” müvekkiline dosyalanacak.`)}});
+
+/* ---------- otomatik tamamlama ---------- */
+function acRank(q,v){const f=fold(v);if(!q)return 5;if(f.startsWith(q))return 0;if((' '+f).includes(' '+q))return 1;if(f.includes(q))return 2;
+  if(q.length>=4){const w=f.split(' ');if(w.some(x=>lev(x.slice(0,q.length),q)<=1))return 3}return -1}
+function acMark(v,q){const f=fold(v),i=q?f.indexOf(q):-1;if(i<0||f.length!==v.length)return esc(v);return esc(v.slice(0,i))+'<mark>'+esc(v.slice(i,i+q.length))+'</mark>'+esc(v.slice(i+q.length))}
+const AC={
+  client:()=>D.clients.map(c=>({v:c.n,keys:[c.n,...c.a],b:cBadge(c.n),sub:c.a.length?c.a.join(', '):''})),
+  matter:c=>Object.values(D.matters).filter(m=>!c||fold(m.c)===fold(regOf(c)?.n||c)).map(m=>({v:m.n,keys:[m.n],b:mBadge(m.c,m.n),sub:c?tt`${m.seq} belge`:m.c})),
+  type:()=>[...new Set([...allTypes().map(t=>t.l),...D.log.map(l=>l.t).filter(Boolean)])].map(v=>({v,keys:[v]})),
+  dn:(c,t)=>{const m=new Map;for(const l of D.log){const n=docN(l);if(!n)continue;const sc=(regOf(c)&&fold(l.c)===fold(regOf(c).n)?2:0)+(t&&fold(l.t)===fold(t)?1:0);m.set(n,Math.max(m.get(n)||0,sc))}
+    allTypes().forEach(x=>{if(!m.has(x.l))m.set(x.l,0)});return [...m].sort((a,b)=>b[1]-a[1]).map(([v])=>({v,keys:[v]}))}};
+function acAttach(inp,src){if(!inp||inp.dataset.ac)return;inp.dataset.ac=1;inp.removeAttribute('list');inp.setAttribute('autocomplete','off');
+  let box=null,items=[],hi=-1;const wrap=inp.parentElement;if(getComputedStyle(wrap).position==='static')wrap.style.position='relative';
+  const close=()=>{box?.remove();box=null;hi=-1};
+  const pick=i=>{const it=items[i];if(!it)return;inp.value=it.v;close();inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))};
+  const show=()=>{const q=fold(inp.value.trim());const seen=new Set;items=[];
+    for(const it of src()){if(seen.has(fold(it.v)))continue;let r=-1;for(const k of it.keys){const x=acRank(q,k);if(x>=0&&(r<0||x<r))r=x}if(r<0)continue;seen.add(fold(it.v));items.push({...it,r})}
+    items.sort((a,b)=>a.r-b.r||a.v.localeCompare(b.v,LOC));items=items.slice(0,8);
+    if(!items.length||(items.length===1&&fold(items[0].v)===q)){close();return}
+    if(!box){box=document.createElement('div');box.className='acx';wrap.appendChild(box);box.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();pick(+d.dataset.i)}})}
+    hi=q?0:-1;box.innerHTML=items.map((it,i)=>`<div data-i="${i}" class="${i===hi?'on':''}">${it.b||''}<span>${acMark(it.v,q)}</span>${it.sub?`<small>${esc(it.sub)}</small>`:''}</div>`).join('')};
+  inp.addEventListener('input',e=>{if(e.isTrusted)show()});inp.addEventListener('focus',show);inp.addEventListener('blur',()=>setTimeout(close,120));
+  inp.addEventListener('keydown',e=>{if(!box)return;const n=items.length;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+n)%n;[...box.children].forEach((d,i)=>d.classList.toggle('on',i===hi))}
+    else if((e.key==='Enter'||e.key==='Tab')&&hi>=0){e.preventDefault();pick(hi)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}})}
+
 async function openDoc(l){if(!root||!rootOk)return say(tt('Önce kayıt klasörünü seç.'));
   try{let d=root;for(const part of l.dir.split('\\'))d=await d.getDirectoryHandle(part);const f=await (await d.getFileHandle(l.name)).getFile();
     if(window.showSaveFilePicker){let h;try{h=await showSaveFilePicker({suggestedName:l.name,startIn:'downloads',id:'secretary-dl'})}catch(e){if(e.name==='AbortError')return;throw e}
@@ -1076,11 +1176,12 @@ function renderSearch(){
   $('#qChips').innerHTML=Q.chips.map((c,i)=>`<span class="qc"><i>${esc(c.label)}:</i> ${esc(c.val)}<button type="button" data-rmq="${i}" aria-label="${esc(tt('Kaldır'))}">×</button></span>`).join('');
   $('#qChips').dataset.raw=JSON.stringify(Q.chips.map(c=>c.raw));
   const re=hlRe([...Q.terms,...Q.phr]);
+  VIS.srch=R.slice(0,300).map(x=>x.l);$('#bulkS').innerHTML=bulkBar();$('[data-selall=srch]').checked=!!VIS.srch.length&&VIS.srch.every(l=>SEL.has(l));
   $('#logB').innerHTML=R.slice(0,300).map(({l,where})=>{const sn=where.has('x')?snipOf(l,[...Q.terms,...Q.phr].map(lf)):'';
-    return `<tr><td class="no">${hl(l.no,Q.no.length?hlRe(Q.no):null)}</td><td class="new"><div class="hier"><a href="${esc(cHref(l.c))}">${hl(l.c,re)}</a><i>›</i><a href="${esc(cHref(l.c,l.m))}">${hl(l.m,re)}</a><i>›</i><b>${hl(docN(l),re)}</b></div><div class="path fn">${hl(l.name,re)}</div>
+    return `<tr draggable="true" data-drag="${D.log.indexOf(l)}"><td class="ck"><input type="checkbox" data-sel="${D.log.indexOf(l)}"${SEL.has(l)?' checked':''} aria-label="${esc(tt('Seç'))}"></td><td class="no">${hl(l.no,Q.no.length?hlRe(Q.no):null)}</td><td class="new"><div class="hier"><a href="${esc(cHref(l.c))}">${cBadge(l.c)}${hl(l.c,re)}</a><i>›</i><a href="${esc(cHref(l.c,l.m))}">${mBadge(l.c,l.m)}${hl(l.m,re)}</a><i>›</i><b>${hl(docN(l),re)}</b></div><div class="path fn">${hl(l.name,re)}</div>
       <div class="sub">${where.has('p')&&l.p?.length?' · '+hl(l.p.join(', '),re):''}${where.has('old')?' · '+esc(tt('eski ad: '))+hl(l.old,re):''}</div>${sn?`<div class="snip">${hl(sn,re)}</div>`:''}</td>
       <td>${hl(l.t||'',re)}<div class="sub">${esc(vD(verOf(l)))}</div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(dOf(l)))}</td>
-      <td style="text-align:right;white-space:nowrap">${l.ok&&root?`<button type="button" data-opendoc="${D.log.indexOf(l)}">${esc(tt('İndir'))}</button> `:''}<button type="button" class="quiet" data-editd="${D.log.indexOf(l)}">${esc(tt('Düzenle'))}</button> <button type="button" class="quiet del" data-deld="${D.log.indexOf(l)}">${esc(tt('Sil'))}</button></td></tr>`}).join('')||`<tr><td colspan="5" class="empty">${esc(tt(D.log.length?'Sonuç yok. Kelimeyi kısaltmayı ya da bir filtreyi kaldırmayı dene.':'Arşiv boş. Kaydettiğin belgeler burada aranır.'))}</td></tr>`;
+      <td style="text-align:right;white-space:nowrap">${l.ok&&root?`<button type="button" data-opendoc="${D.log.indexOf(l)}">${esc(tt('İndir'))}</button> `:''}<button type="button" class="quiet" data-editd="${D.log.indexOf(l)}">${esc(tt('Düzenle'))}</button> <button type="button" class="quiet del" data-deld="${D.log.indexOf(l)}">${esc(tt('Sil'))}</button></td></tr>`}).join('')||`<tr><td colspan="6" class="empty">${esc(tt(D.log.length?'Sonuç yok. Kelimeyi kısaltmayı ya da bir filtreyi kaldırmayı dene.':'Arşiv boş. Kaydettiğin belgeler burada aranır.'))}</td></tr>`;
   const fc=(fn)=>{const m=new Map;R.forEach(({l})=>{const k=fn(l);if(k)m.set(k,(m.get(k)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1]).slice(0,8)};
   const sect=(title,arr,mk)=>arr.length?`<h5>${esc(tt(title))}</h5>`+arr.map(([k,n])=>`<button type="button" data-addq="${esc(mk(k))}"><span>${esc(k)}</span><b>${n}</b></button>`).join(''):'';
   $('#facets').innerHTML=(sect('Müvekkil',fc(l=>l.c),k=>`müvekkil:"${k}"`)+sect('Tür',fc(l=>l.t),k=>`tür:"${k}"`)+sect('Matter',fc(l=>l.m),k=>`matter:"${k}"`)+sect('Yıl',fc(l=>{const d=dOf(l);return d?String(new Date(d).getFullYear()):''}),k=>k)+sect('Uzantı',fc(l=>(l.name.split('.').pop()||'').toLowerCase()),k=>k))||`<div class="empty">${esc(tt('Filtre yok.'))}</div>`;
@@ -1110,7 +1211,8 @@ function say(t){$('#msg').textContent=tt(t);clearTimeout(say.t);say.t=setTimeout
 
 async function expandMail(list){const out=[];for(const f of list){out.push(f);if(f.demo||!isMail(f.name))continue;
   try{const M=await parseMail(f);M.atts.forEach(a=>out.push({name:a.name,lm:f.lm,file:new File([a.data],a.name),rel:f.rel||f.name,from:f}))}catch(e){f.mailErr=e.message}}return out}
-async function addFiles(list){if(list.some(f=>isMail(f.name)))list=await expandMail(list);files=list;drafts={};if(location.hash&&location.hash!=='#belgeler')location.hash='belgeler';render();
+async function addFiles(list,pre){if(!D.clients.length){if(location.hash!=='#belgeler')location.hash='belgeler';render();$('#fcName').focus();return say(tt('Önce bir müvekkil kaydet. Secretary belgeleri yalnızca kayıtlı müvekkillerle eşleştirir.'))}
+  if(pre)list.forEach(f=>f.pre=pre);if(list.some(f=>isMail(f.name)))list=await expandMail(list);files=list;drafts={};if(location.hash&&location.hash!=='#belgeler')location.hash='belgeler';render();
   if(!list.length)return;
   if(FS&&!list[0].demo&&(!root||!rootOk)){$('#setup').classList.remove('pulse');void $('#setup').offsetWidth;$('#setup').classList.add('pulse');return say(tt`${list.length} belge alındı. Önce kayıt klasörünü seç; onay ekranı sonra açılır.`)}
   prefetch();openRev(pending()[0])}
@@ -1149,7 +1251,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.id==='dupSkip')$('#revSkip').click();
   else if(b.id==='chg')chooseRoot();else if(b.id==='regrant')regrant();
   else if(b.dataset.useclient!==undefined){const d=drafts[cur];d.client=b.dataset.useclient;d.cEdited=true;d.cSrc='';$('#rClient').value=d.client;if(!d.mEdited&&d.type){const x=suggestMatter(d,mtext(files[cur]),files[cur].info?.proj);d.matter=x.m;d.proj=x.p;d.mSrc=x.src;$('#rMatter').value=d.matter;$('#rProj').checked=d.proj}updRev()}
-  else if(b.dataset.party!==undefined){const d=drafts[cur],k=snap(bare(b.dataset.party));d.client=k?k.n:bare(b.dataset.party);d.sugg=k?'':d.client;d.cEdited=true;d.cSrc='';$('#rClient').value=d.client;if(!d.mEdited&&d.type){const x=suggestMatter(d,mtext(files[cur]),files[cur].info?.proj);d.matter=x.m;d.proj=x.p;d.mSrc=x.src;$('#rMatter').value=d.matter;$('#rProj').checked=d.proj}updRev()}
+  else if(b.dataset.regclient!==undefined){const d=drafts[cur];if(d&&d.client&&regClient(d.client)){d.client=regOf(d.client).n;$('#rClient').value=d.client;d.cSrc='';updRev();render()}}
+  else if(b.dataset.party!==undefined){const d=drafts[cur];let k=snap(bare(b.dataset.party));if(!k){if(!regClient(bare(b.dataset.party)))return;k=regOf(bare(b.dataset.party))}d.client=k.n;d.sugg='';d.cEdited=true;d.cSrc='';$('#rClient').value=d.client;if(!d.mEdited&&d.type){const x=suggestMatter(d,mtext(files[cur]),files[cur].info?.proj);d.matter=x.m;d.proj=x.p;d.mSrc=x.src;$('#rMatter').value=d.matter;$('#rProj').checked=d.proj}updRev()}
   else if(b.dataset.open!==undefined){files[+b.dataset.open].skip=false;openRev(+b.dataset.open)}
   else if(b.dataset.delm!==undefined){const m=D.matters[b.dataset.delm];if(m)delMatter(m)}
   else if(b.dataset.deld!==undefined){const l=D.log[+b.dataset.deld];if(l)delDoc(l)}
@@ -1175,8 +1278,9 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.closest
   else if(t.id==='cliQ'||t.id==='sortQ'||t.id==='logQ')return;
   else return;
   persist();render()});
-$('#addClient').onsubmit=e=>{e.preventDefault();const[n,...a]=$('#newClient').value.split(',').map(s=>s.trim()).filter(Boolean);
-  if(n){const ex=snap(n);if(ex&&fold(ex.n)!==fold(n)){if(!confirm(tt`Kayıtlı “${ex.n}” ile aynı olabilir. Yine de yeni müvekkil eklensin mi?`))return}if(!D.clients.some(c=>fold(c.n)===fold(n)))D.clients.push({n,a})}$('#newClient').value='';persist();render()};
+setTimeout(()=>{acAttach($('#newClient'),()=>AC.client().map(x=>({...x,sub:tt('zaten kayıtlı')})));acAttach($('#fcName'),()=>AC.client().map(x=>({...x,sub:tt('zaten kayıtlı')})));acAttach($('#cliQ'),AC.client);});
+$('#addClient').onsubmit=e=>{e.preventDefault();if(regClient($('#newClient').value,true)){$('#newClient').value='';render()}};
+$('#fcForm').onsubmit=e=>{e.preventDefault();if(regClient($('#fcName').value,true)){showFC=true;$('#fcName').value='';render();say(tt('Müvekkil kaydedildi. Şimdi belgeleri bırakabilirsin.'));$('#fcName').focus()}};
 
 /* ---------- dil ---------- */
 const EN={
@@ -1206,6 +1310,46 @@ const EN={
 "Son kaydedilenler": "Recently filed",
 "Belgeyi sil": "Delete document",
 "Yükle ve dosyala": "Upload and file",
+"Kayıtlı müvekkillerden seç": "Choose a registered client",
+"Kayıtlı değil": "Not registered",
+"Müvekkil olarak kaydet": "Register as client",
+"İçerikten eşleşti · kayıtlı, {} belge": "Matched from content · registered, {} documents",
+"Addan eşleşti · kayıtlı, {} belge": "Matched from name · registered, {} documents",
+"Seçili klasörden · {} belge": "From the chosen folder · {} documents",
+"Kayıtlı müvekkil adı": "Registered client name",
+"Bu müvekkil kayıtlı değil. Önce “Müvekkil olarak kaydet”e bas ya da kayıtlı bir müvekkil seç.": "This client is not registered. Press “Register as client” first, or choose a registered client.",
+"Önce bir müvekkil kaydet. Secretary belgeleri yalnızca kayıtlı müvekkillerle eşleştirir.": "Register a client first. Secretary only matches documents to registered clients.",
+"Önce müvekkil kaydı": "Register clients first",
+"Secretary belgeleri yalnızca kayıtlı müvekkillerle eşleştirir; kendiliğinden yeni müvekkil üretmez. Önce müvekkillerini kaydet, sonra belgeleri bırak: belge hangi kayıtlı müvekkilden söz ediyorsa ona bağlanır.": "Secretary only matches documents to registered clients; it never invents a new client. Register your clients first, then drop documents: each document is linked to the registered client it mentions.",
+"Müvekkil adı, diğer adı, kısaltma": "Client name, other name, abbreviation",
+"Müvekkili kaydet": "Register client",
+"{} kayıtlı müvekkil:": "{} registered clients:",
+"Kayıtlı “{}” ile aynı olabilir. Yine de yeni müvekkil olarak kaydedilsin mi?": "This may be the registered “{}”. Register it as a new client anyway?",
+"“{}” yeni müvekkil olarak kaydedilsin mi?": "Register “{}” as a new client?",
+"Müvekkil kaydedildi. Şimdi belgeleri bırakabilirsin.": "Client registered. You can now drop documents.",
+"Seç": "Select",
+"Tümünü seç": "Select all",
+"{} belge seçili": "{} documents selected",
+"Taşı…": "Move…",
+"İndir (zip)": "Download (zip)",
+"Seçimi temizle": "Clear selection",
+"İpucu: seçili belgeleri soldaki bir matter'ın üstüne sürükleyerek de taşıyabilirsin.": "Tip: you can also drag the selected documents onto a matter on the left to move them.",
+"Hedef müvekkil kayıtlı değil.": "The target client is not registered.",
+"{} belge taşındı → {} › {}": "{} documents moved → {} › {}",
+"Taşınamadı: ": "Could not move: ",
+"{} belge silinsin mi?": "Delete {} documents?",
+"{} belge silindi": "{} documents deleted",
+"Seçili belgelerin diskte dosyası yok.": "The selected documents have no files on disk.",
+"İndirilemedi: ": "Could not download: ",
+"Dosyalar “{}” matter'ına dosyalanacak.": "The files will be filed under the matter “{}”.",
+"Dosyalar “{}” müvekkiline dosyalanacak.": "The files will be filed under the client “{}”.",
+"zaten kayıtlı": "already registered",
+"{} belgeyi taşı": "Move {} documents",
+"Seçili belgeler yeni müvekkil ve matter'a taşınır; dosyalar diskte de yeni klasörlerine geçer ve adları güncellenir.": "The selected documents move to the new client and matter; the files on disk move to their new folders and are renamed.",
+"Kayıtlı müvekkil": "Registered client",
+"{} belge → {}\\{}": "{} documents → {}\\{}",
+"Kayıtlı bir müvekkil seç.": "Choose a registered client.",
+"Bu müvekkil kayıtlı değil. Önce Müvekkiller sayfasından kaydet.": "This client is not registered. Register it on the Clients page first.",
 "Uygulamayı yükle": "Install app",
 "Secretary şu an başka bir uygulamanın (ör. orangegoat) penceresinde açık. Bu adresi normal bir Chrome/Edge sekmesinde açıp oradan yükle.": "Secretary is open inside another app's window (e.g. orangegoat). Open this address in a normal Chrome/Edge tab and install it from there.",
 "Secretary başka bir uygulamanın penceresinde açıldı. Kendi uygulaması için Ayarlar › Uygulama olarak kullan bölümüne bak.": "Secretary opened inside another app's window. See Settings › Use as an app to get its own app.",
@@ -1309,7 +1453,7 @@ const EN={
 "matter": "matters",
 "son kayıt": "last filed",
 "Eşleşen müvekkil yok.": "No matching client.",
-"Henüz müvekkil yok; ilk belgede sorulur ya da buradan eklenir.": "No clients yet; you are asked on the first document, or add one here.",
+"Henüz müvekkil yok. Belge dosyalamadan önce müvekkilleri buradan kaydet.": "No clients yet. Register your clients here before filing documents.",
 "Bu müvekkil bulunamadı.": "Client not found.",
 "Diğer adları": "Other names",
 "kısaltma, eski unvan, yazım biçimi": "abbreviation, former name, spelling",

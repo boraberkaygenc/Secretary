@@ -11,6 +11,17 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 ## Uygulama olarak yükleme
 Chrome ya da Edge'de sağ üstteki **Uygulamayı yükle** düğmesi (veya Ayarlar › Uygulama olarak kullan) Secretary'yi ayrı bir uygulama olarak yükler. Açılan pencerenin görev çubuğundaki simgesine sağ tıklayıp **Görev çubuğuna sabitle** seçilir (Mac'te Dock › Seçenekler › Dock'ta Tut). Sayfa çevrimdışıyken de açılır.
 
+## Müvekkil önce gelir
+Secretary belgeleri yalnızca **kayıtlı müvekkillerle** eşleştirir; dosya adından ya da içerikten kendiliğinden yeni müvekkil üretmez. Önce müvekkilleri kaydet (Yükle ve dosyala ekranındaki "Önce müvekkil kaydı" ya da Müvekkiller sayfası), sonra belgeleri bırak: belge adında ya da içeriğinde geçen kayıtlı müvekkil (diğer adları dahil) otomatik seçilir. Kayıtlı olmayan bir ad yazılırsa kaydetmeden önce "Müvekkil olarak kaydet" onayı istenir.
+
+## Otomatik tamamlama ve rozetler
+Müvekkil, matter, belge tipi ve belge adı alanlarında yazmaya başlayınca kayıtlı değerler önerilir (↑/↓ ile seç, Enter ya da Tab ile tamamla). Her müvekkilin baş harflerinden renkli bir rozeti, her matter'ın aynı renkte bir etiketi vardır; listelerde, aramada ve inceleme ekranında görünür.
+
+## Dosya yönetimi
+- Belge listelerinde kutucukla seçip **Taşı…**, **İndir (zip)** ve **Sil** toplu işlemleri yapılır.
+- Bir belgeyi (ya da seçili belgeleri) müvekkil sayfasında soldaki bir matter'ın üstüne sürüklemek onları o matter'a taşır; dosyalar diskte de taşınır ve yeniden adlandırılır.
+- Bilgisayardan dosyaları bir matter'ın üstüne bırakmak, o müvekkil ve matter seçili olarak dosyalamayı başlatır.
+
 ## Kullanım
 1. Sayfayı Chrome veya Edge'de açın: https://boraberkaygenc.github.io/Secretary/
 2. İlk açılışta büro adı sorulur; boş bırakılabilir, Ayarlar'dan değişir.
