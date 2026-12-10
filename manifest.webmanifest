@@ -11,7 +11,7 @@
   ],
   "background_color": "#0b1220",
   "theme_color": "#0b1220",
-  "lang": "tr",
+  "lang": "en",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -37,7 +37,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Yükle ve dosyala",
+      "name": "Upload and file",
       "url": "./?app=secretary#belgeler",
       "icons": [
         {
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "Müvekkiller",
+      "name": "Clients",
       "url": "./?app=secretary#muvekkiller",
       "icons": [
         {
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "Arşiv",
+      "name": "Archive",
       "url": "./?app=secretary#defter",
       "icons": [
         {

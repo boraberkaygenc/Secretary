@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -421,9 +421,10 @@ const DEC=[
  ['mode','Orijinal dosya',[['copy','Yerinde kalsın'],['move','Silinsin (taşı)']]]];
 
 const HAD=load('s',null);
-let S=Object.assign({lang:'tr',firm:'',date:'MDY',dsrc:'today',type:'no',ver:'party',mode:'copy',look:'exec',fBody:'IBM Plex Sans',fHead:'Source Serif 4',fMono:'IBM Plex Mono',fs:'m',splash:'on'},load('s',{}));
+let S=Object.assign({lang:'en',firm:'',date:'MDY',dsrc:'today',type:'no',ver:'party',mode:'copy',look:'exec',fBody:'IBM Plex Sans',fHead:'Source Serif 4',fMono:'IBM Plex Mono',fs:'m',splash:'on'},load('s',{}));
 if(!S.v3){S.date='MDY';S.v3=1}
 if(!S.v5){S.dsrc='today';S.v5=1}
+if(!S.v6){S.lang='en';S.v6=1}
 if(!S.v4){if(HAD){S.firm='';S.firmAsked=1}S.v4=1}
 const LANG=S.lang==='en'?'en':'tr',LOC=LANG==='en'?'en-GB':'tr-TR';document.documentElement.lang=LANG;
 const dateLabel=()=>(LANG==='en'?{MDY:'MMDDYY',DMY:'DDMMYY',YMD:'YYMMDD'}:{MDY:'AAGGYY',DMY:'GGAAYY',YMD:'YYAAGG'})[S.date];
