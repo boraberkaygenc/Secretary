@@ -63,7 +63,7 @@ Müvekkil, matter, belge tipi ve belge adı alanlarında yazmaya başlayınca ka
 5. "Onayla ve kaydet" belgeyi yeni adıyla doğru klasöre kopyalar.
 
 ## Numara mantığı
-Her belgeye büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#78954`). Numarada müvekkil ya da matter parçası yoktur. Başlangıç numarası Ayarlar'dan verilir.
+Her **belgeye** büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#78954`); numarada müvekkil ya da matter parçası yoktur. **Aynı belgenin bütün sürümleri aynı UDN'i taşır**, sürümü yalnızca `[v.x.y.]` ayırır: `#78954 [v.1.0.] …`, `#78954 [v.1.1.] …`, `#78954 [v.2.0.] …`. Aynı müvekkil ve matter'da aynı tipte (karşı taraf da aynıysa) bir belge varsa yeni dosya onun sonraki sürümü sayılır ve numarası korunur. Gerçekten ayrı bir belgeyse onay ekranında **Ayrı belge (yeni UDN)** işaretlenir. Aynı numara ve sürüm iki kez kaydedilemez. Önceden farklı numaralarla kaydedilmiş sürümler Klasör › **Sağlık kontrolü**'nde listelenir; **Düzelt** ile ilk sürümün numarasında birleştirilir, eski numaralar aramada bulunmaya devam eder. Başlangıç numarası Ayarlar'dan verilir.
 
 ## Müvekkil kartı ve arama
 - **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler, matter listesi ve belgeler. Matter'a basınca o matter'ın belgeleri listelenir; kayıtlı belge "İndir" ile, kaydedildiği adla indirilir (Chrome/Edge kaydetme penceresini o adla açar). Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
