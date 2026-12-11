@@ -10,7 +10,7 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 
 **Sürüm:** yeni belge eklendiğinde sürüm kendiliğinden bir ilerler (v.1.0 → v.2.0). Onay ekranındaki **sürüm listesinden** sonraki sürüm, ara sürüm (v.1.1) ya da daha ileri bir sürüm seçilebilir; **Elle yaz…** ile istenen sürüm yazılır.
 
-**Yön (isteğe bağlı):** sürümün yanına `[RVC]` (müvekkilden ya da karşı taraftan geldi) veya `[SNT]` (bürodan gönderildi) eklenir: `#78974 [v.2.0.] [RVC] Örnek Holding-…`. Seçilmezse adda hiç görünmez. Dosya adında RVC/SNT geçiyorsa ya da belge karşı tarafın markup'ıysa kendiliğinden önerilir; kayıtlı belgede Düzenle'den değiştirilir. Şablonda `{Yön}` yoksa sürümün hemen yanına eklenir.
+**Yön (isteğe bağlı):** adın sonuna `[RCV]` (müvekkilden ya da karşı taraftan geldi), `[SNT]` (bürodan gönderildi) veya `[SBM]` (resmi makama / mahkemeye sunuldu) eklenir: `#78974 [v.2.0.] Örnek Holding-Attorney's Letter-121126 [RCV].docx`. Seçilmezse adda hiç görünmez. Dosya adında RCV/SNT/SBM geçiyorsa, belge karşı tarafın markup'ıysa (RCV) ya da sunum nüshasıysa (SBM) kendiliğinden önerilir; kayıtlı belgede Düzenle'den değiştirilir. Şablonda `{Yön}` yoksa adın sonuna eklenir; başka bir yere koymak için şablona `{Yön}` yazılır. Eski `[RVC]` etiketli kayıtlar açılışta `[RCV]` olarak yeniden adlandırılır.
 
 **Sunum nüshası:** "submission copy" / "sunum nüshası" geçen belgeler ayrı bir belge değil, aynı belgenin (aynı UDN) bir sürümü olarak kaydedilir; durum olarak "Sunum nüshası" yazılır.
 
@@ -42,6 +42,16 @@ Outlook'tan otomatik akış (Power Automate):
 5. Giden e-postalar için akışı kopyala, tetikleyici klasörünü **Gönderilmiş Öğeler** yap, dosya adının başına `giden-` ekle.
 6. Secretary'de **Klasör seç** ile bilgisayardaki Secretary Gelen klasörünü seç.
 
+## Word eklentisi
+Secretary, Word'ün içinde görev bölmesi olarak da çalışır: Giriş sekmesindeki **Secretary › Dosyala** düğmesi bölmeyi açar, **Bu belgeyi dosyala** açık belgeyi Word'den alır ve normal onay ekranına gönderir (müvekkil, matter, tip, sürüm ve yön tanıma; UDN; ad kuralı aynıdır). Onaydan sonra belge kayıt klasöründe `Müvekkil\Matter\` altına yeni adıyla yazılır. İstenirse **UDN'i açık belgeye yaz** ile numara açık belgenin alt bilgisine eklenir, **Yeni adı kopyala** ile ad panoya alınır.
+
+**Kurulum (bir kez):** eklenti tanımı [`office/manifest.xml`](office/manifest.xml) dosyasıdır.
+- *Büro geneli (önerilen):* Microsoft 365 yönetim merkezi › Ayarlar › Tümleşik uygulamalar › **Özel uygulama yükle** › `manifest.xml`. Eklenti, seçilen kullanıcıların Word'ünde kendiliğinden görünür.
+- *Tek bilgisayar, Windows:* `manifest.xml` dosyasını bir ağ paylaşım klasörüne koyun; Word › Dosya › Seçenekler › Güven Merkezi › Güven Merkezi Ayarları › **Güvenilen Eklenti Katalogları**'na bu klasörün yolunu ekleyip "Menüde göster"i işaretleyin; Word'ü yeniden başlatın; Ekle › Eklentilerim › **Paylaşılan Klasör** › Secretary.
+- *Mac:* `manifest.xml` dosyasını `~/Library/Containers/com.microsoft.Word/Data/Documents/wef/` klasörüne kopyalayıp Word'ü yeniden başlatın; Ekle › Eklentilerim.
+
+**Sınırlar:** Eklentide kayıt klasörü bir kez seçilir (Word, tarayıcıdan ayrı bir depolama kullanır). Klasöre doğrudan yazma Windows'taki masaüstü Word'de çalışır; Mac'te ve Word Online'da tarayıcı motoru klasöre yazmaya izin vermediğinden kayıt oluşturulur, belge Dosya › Farklı Kaydet ile kopyalanan yeni adla kaydedilir. Kaydedilen dosya bir kopyadır; düzenlemeye devam edilecekse kayıt klasöründeki dosya açılır.
+
 ## Uygulama olarak yükleme
 Chrome ya da Edge'de sağ üstteki **Uygulamayı yükle** düğmesi (veya Ayarlar › Uygulama olarak kullan) Secretary'yi ayrı bir uygulama olarak yükler. Açılan pencerenin görev çubuğundaki simgesine sağ tıklayıp **Görev çubuğuna sabitle** seçilir (Mac'te Dock › Seçenekler › Dock'ta Tut). Sayfa çevrimdışıyken de açılır.
 
@@ -65,6 +75,11 @@ Müvekkil, matter, belge tipi ve belge adı alanlarında yazmaya başlayınca ka
    taraflardan müvekkili, metinden tarihi bulur. Bulamazsa türü sizin yazmanızı ister.
    Her belge için onay ekranı açılır: müvekkil, belge tipi, matter adı.
 5. "Onayla ve kaydet" belgeyi yeni adıyla doğru klasöre kopyalar.
+
+## Matter tipi ve matter kodu
+- Her matter'a bir kez, değişmeyen sistematik bir **matter kodu** verilir: `MÜVEKKİL KODU-YIL-SIRA`, ör. `OH-26-001` (Örnek Holding'in 2026'da açılan ilk matter'ı). Müvekkil kodu Kayıtlar'daki rozet kodundan (yoksa baş harflerden) alınır. Eski matter'lara ilk açılışta, açılış sırasına göre kod verilir. Kod matter kartlarında, matter sayfasında ve Kayıtlar'da görünür; aramada ve Ctrl+K'da kodla bulunur.
+- **Matter tipleri:** Acquisition, Divestment / Sale, Merger, Joint Venture, Private Equity / Venture Capital, Corporate Restructuring, Merger Control Filing, Competition Investigation, Competition Compliance / Advisory, Retainer, Corporate Advisory / Governance, Capital Markets (IPO / Bonds), Bank Loan, Acquisition Finance, Refinancing, Project Finance, Debt Restructuring, Insolvency / Concordat, Government Investigation, Anti-Bribery / AML Compliance, Regulatory / Licensing, Foreign Investment, Data Protection (KVKK / GDPR), Employment, Real Estate, Energy / Infrastructure, Litigation, Arbitration, Due Diligence, Other. Tip, matter adından ve belge türlerinden tahmin edilir; matter düzenleme penceresinden ya da Kayıtlar'dan değiştirilir. Aramada "Matter tipi" filtresi vardır.
+- **Özet** sekmesinin üstünde **+ Yeni müvekkil** ve **+ Yeni matter** sekmeleri vardır: müvekkil (ad, diğer adları, kod) ve matter (müvekkil, ad, tip, karşı taraflar, proje) belge yüklemeden oluşturulur.
 
 ## Numara mantığı
 Her **belgeye** büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#78954`); numarada müvekkil ya da matter parçası yoktur. **Aynı belgenin bütün sürümleri aynı UDN'i taşır**, sürümü yalnızca `[v.x.y.]` ayırır: `#78954 [v.1.0.] …`, `#78954 [v.1.1.] …`, `#78954 [v.2.0.] …`. Aynı müvekkil ve matter'da aynı tipte (karşı taraf da aynıysa) bir belge varsa yeni dosya onun sonraki sürümü sayılır ve numarası korunur. Gerçekten ayrı bir belgeyse onay ekranında **Ayrı belge (yeni UDN)** işaretlenir. Aynı numara ve sürüm iki kez kaydedilemez. Önceden farklı numaralarla kaydedilmiş sürümler Klasör › **Sağlık kontrolü**'nde listelenir; **Düzelt** ile ilk sürümün numarasında birleştirilir, eski numaralar aramada bulunmaya devam eder. Başlangıç numarası Ayarlar'dan verilir.

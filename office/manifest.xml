@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Secretary · Word eklentisi. Kurulum: README › "Word eklentisi". -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+  <Id>d7a4b61e-ad71-4458-9bc8-99a7613fdb3b</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Secretary</ProviderName>
+  <DefaultLocale>tr-TR</DefaultLocale>
+  <DisplayName DefaultValue="Secretary">
+    <Override Locale="en-US" Value="Secretary"/>
+  </DisplayName>
+  <Description DefaultValue="Açık Word belgesini büro kuralına göre adlandırır, numaralar ve müvekkil/matter klasörüne kaydeder.">
+    <Override Locale="en-US" Value="Names, numbers and files the open Word document into the client/matter folder."/>
+  </Description>
+  <IconUrl DefaultValue="https://boraberkaygenc.github.io/Secretary/icons/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://boraberkaygenc.github.io/Secretary/icons/icon-64.png"/>
+  <SupportUrl DefaultValue="https://github.com/boraberkaygenc/Secretary"/>
+  <AppDomains>
+    <AppDomain>https://boraberkaygenc.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://boraberkaygenc.github.io/Secretary/?office=1#belgeler"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="T.Title"/>
+            <Description resid="T.Desc"/>
+            <LearnMoreUrl resid="U.Help"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Secretary.Group">
+                <Label resid="T.Group"/>
+                <Icon>
+                  <bt:Image size="16" resid="I.16"/>
+                  <bt:Image size="32" resid="I.32"/>
+                  <bt:Image size="80" resid="I.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Secretary.Open">
+                  <Label resid="T.Button"/>
+                  <Supertip>
+                    <Title resid="T.Button"/>
+                    <Description resid="T.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="I.16"/>
+                    <bt:Image size="32" resid="I.32"/>
+                    <bt:Image size="80" resid="I.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>SecretaryPane</TaskpaneId>
+                    <SourceLocation resid="U.Pane"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="I.16" DefaultValue="https://boraberkaygenc.github.io/Secretary/icons/icon-16.png"/>
+        <bt:Image id="I.32" DefaultValue="https://boraberkaygenc.github.io/Secretary/icons/icon-32.png"/>
+        <bt:Image id="I.80" DefaultValue="https://boraberkaygenc.github.io/Secretary/icons/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="U.Pane" DefaultValue="https://boraberkaygenc.github.io/Secretary/?office=1#belgeler"/>
+        <bt:Url id="U.Help" DefaultValue="https://github.com/boraberkaygenc/Secretary#word-eklentisi"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="T.Title" DefaultValue="Secretary hazır">
+          <bt:Override Locale="en-US" Value="Secretary is ready"/>
+        </bt:String>
+        <bt:String id="T.Group" DefaultValue="Secretary"/>
+        <bt:String id="T.Button" DefaultValue="Dosyala">
+          <bt:Override Locale="en-US" Value="File document"/>
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="T.Desc" DefaultValue="Giriş sekmesindeki Dosyala düğmesiyle açık belgeyi kaydedin.">
+          <bt:Override Locale="en-US" Value="Use File document on the Home tab to file the open document."/>
+        </bt:String>
+        <bt:String id="T.Tip" DefaultValue="Açık belgeyi büro kuralına göre adlandırır, UDN verir ve müvekkil/matter klasörüne kaydeder.">
+          <bt:Override Locale="en-US" Value="Names the open document by the firm rule, gives it a UDN and saves it to the client/matter folder."/>
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
