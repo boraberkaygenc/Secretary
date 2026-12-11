@@ -622,12 +622,14 @@ const MTYRE=[['mcf',/ (merger control|birlesme ve devralma izni|rekabet kurumu (
 const mtyL=k=>{const t=MTY.find(x=>x[0]===k);return t?(LANG==='en'?t[1]:`${t[1]} (${t[2]})`):''};
 const mtyOpts=cur=>`<option value="">${esc(tt('Matter tipi seç'))}</option>`+MTY.map(([k])=>`<option value="${k}"${cur===k?' selected':''}>${esc(mtyL(k))}</option>`).join('');
 const mtyGuess=t=>{const f=' '+fold(t||'')+' ';return (MTYRE.find(([,re])=>re.test(f))||[''])[0]};
+// açılışta (ini tanımlanmadan önce) de çalışabilsin diye ayrı baş harf işlevi
+const ini0=n=>{const w=String(n||'').split(/[\s\-–.,&]+/).filter(x=>/^[\p{L}\d]/u.test(x)&&!/^(a\.?s|as|ltd|sti|şti|inc|llc|gmbh|holding)$/i.test(x));return (w.length>=2?w[0][0]+w[1][0]:(w[0]||'').slice(0,2))};
 const ascU=v=>fold(v||'').replace(/[^a-z0-9]/g,'').toUpperCase();
 // her matter'a sistematik kod: MÜVEKKİL KODU-YIL-SIRA (ör. OH-26-001); bir kez verilir, değişmez
 function assignMno(X){const ms=Object.values(X.matters||{}),used=new Set(ms.map(m=>m.mno).filter(Boolean)),first=new Map,typs=new Map;
   for(const l of X.log||[]){const k=fold(l.c)+'|'+fold(l.m);if(l.ts&&(!first.has(k)||l.ts<first.get(k)))first.set(k,l.ts);if(!typs.has(k))typs.set(k,new Set);typs.get(k).add(l.t||'')}
   const todo=Object.entries(X.matters||{}).filter(([,m])=>!m.mno).map(([k,m])=>({k,m,t:(m.open&&Date.parse(m.open))||first.get(k)||Date.now()})).sort((a,b)=>a.t-b.t);
-  for(const {k,m,t} of todo){const c=(X.clients||[]).find(x=>fold(x.n)===fold(m.c)),pre=(ascU(c?.code)||ascU(ini(m.c))||'MT').slice(0,4),yy=String(new Date(t).getFullYear()).slice(2);
+  for(const {k,m,t} of todo){const c=(X.clients||[]).find(x=>fold(x.n)===fold(m.c)),pre=(ascU(c?.code)||ascU(ini0(m.c))||'MT').slice(0,4),yy=String(new Date(t).getFullYear()).slice(2);
     let n=ms.filter(x=>x.mno&&fold(x.c)===fold(m.c)).length+1,code;do{code=`${pre}-${yy}-${String(n).padStart(3,'0')}`;n++}while(used.has(code));m.mno=code;used.add(code);
     if(m.kind===undefined)m.kind=mtyGuess(m.n)||mtyGuess([...(typs.get(k)||[])].join(' '))}}
 function norm(x){x.learned=x.learned||[];if(!x.tax){x.tax=taxDefault();const oth=x.tax.find(c=>c.k==='oth');for(const t of x.learned){const all=x.tax.flatMap(c=>c.types),ex=all.find(y=>y.k===t.k||fold(y.tr)===fold(t.l)||fold(y.en)===fold(t.l));if(ex){t.m.forEach(w=>{if(w&&!ex.m.includes(w))ex.m.push(w)})}else oth.types.push({k:t.k,tr:t.l,en:t.l,m:t.m||[],p:t.p,subs:[],roles:[]})}x.learned=[]}x.tax.forEach(c=>c.types.forEach(t=>{t.subs=t.subs||[];t.roles=t.roles||[];t.m=t.m||[]}));x.log=x.log||[];x.clients=(x.clients||[]).map(c=>({...c,n:c.n,a:c.a||[]}));x.typeMatter=x.typeMatter||{};x.rules=x.rules||{};
