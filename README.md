@@ -2,7 +2,9 @@
 
 Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen tek sayfalık araç.
 
-**Kural:** `[Büro-]#UDN-[v.x.y.]-Müvekkil-Belge adı-AAGGYY` (tireler arasında boşluk yok). UDN (unique document number) büro genelinde tek, sıralı numaradır ve `#` ile yazılır. Tarih, belgenin yüklendiği gündür (ay gün yıl: 121026 = 10 Aralık 2026); Ayarlar'dan değiştirilebilir. Örnek: `#78954-[v.1.0.]-Örnek Holding-Hisse Devir Sözleşmesi-121026.docx`. Eski biçimdeki dosyalar klasör açılınca kendiliğinden yeni biçime çevrilir.
+**Kural (varsayılan):** `[Büro] #UDN [v.x.y.] Müvekkil-Belge adı-AAGGYY`. Örnek: `Örnek Hukuk #78974 [v.2.0.] Örnek Holding-Attorney's Letter on Status of Investigation-121126.docx`. UDN (unique document number) büro genelinde tek, sıralı numaradır ve `#` ile yazılır. Tarih, belgenin yüklendiği gündür (ay gün yıl: 121126 = 11 Aralık 2026); Ayarlar'dan değiştirilebilir.
+
+**Biçimi değiştirme:** Ayarlar › Genel › **Dosya adı biçimi**. Hazır biçimler (boşluklu, hep tire, matter ile) seçilebilir ya da şablon elle yazılır. Alanlar: `{Büro}` `{No}` `{Sürüm}` `{Müvekkil}` `{Matter}` `{Belge}` `{Tarih}`; boş kalan alan (ör. büro adı yoksa) ayırıcısıyla birlikte düşer, `{No}` zorunludur. **Uygula** dendiğinde kayıtlı bütün belgeler yeni biçime göre yeniden adlandırılır; numaralar değişmez.
 
 **Belge adı:** varsayılan olarak tür (alt tür) - karşı taraf - durum (Taslak / Markup / Son hali / İmzalı) birleşimidir: `Hisse Devir Sözleşmesi-Yeni Yatırım-Taslak`. Ayarlar'dan yalnızca türe çevrilebilir. E-postalarda tür ve konu yazılır.
 
