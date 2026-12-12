@@ -1,5 +1,5 @@
 // Secretary: çevrimdışı çalışma. Sayfa önce ağdan alınır (güncellemeler hemen gelir), ağ yoksa önbellekten açılır.
-const C='secretary-v17';
+const C='secretary-v18';
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon.svg','./lib/pdf.min.js','./lib/jszip.min.js','./lib/msgreader.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
