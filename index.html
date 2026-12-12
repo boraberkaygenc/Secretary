@@ -261,6 +261,20 @@ kbd{font:500 10.5px var(--mono);border:1px solid var(--rule);border-bottom-width
 #facets .fx:hover{background:var(--sel)}#facets .fx input{width:auto;min-height:0;margin:0}#facets .fx span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#facets .fx b{font:500 11.5px var(--mono);color:var(--muted)}
 #facets .fdr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 12px}#facets .fdr input{min-height:30px;font-size:12px;padding:2px 6px}
 #facets .fq{display:flex;gap:4px;flex-wrap:wrap;padding:2px 12px 6px}#facets .fq button,#facets .more{min-height:22px;font-size:11.5px;padding:0 7px;width:auto;display:inline-block}
+#facets .fx .fxn{flex:none;width:18px;min-height:18px;height:18px;padding:0;border:1px solid transparent;background:none;color:var(--muted);font-size:13px;line-height:1;opacity:0;justify-content:center}#facets .fx:hover .fxn,#facets .fx .fxn:focus{opacity:1;border-color:var(--rule)}#facets .fx .fxn:hover{color:var(--down)}
+#facets .fx.ex{color:var(--muted)}#facets .fx.ex s{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#facets .fx.ex .fxn{opacity:1}#facets .fx small{color:var(--muted)}
+#facets .fdr1{padding:2px 12px 4px}#facets .fdr1 input{min-height:26px;font-size:12px;padding:2px 6px;width:100%}
+.bkb{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:8px 14px 0;font-size:12px;color:var(--muted)}.bkb label{display:inline-flex;gap:6px;align-items:center}.bkb select{min-height:28px;font-size:12.5px;padding:2px 6px;width:auto}
+#fxChips{padding:6px 14px 0}.qc.ex s{color:var(--muted)}
+#bkD{padding:8px 14px 4px}.bkd{display:grid;gap:2px}.bkr{display:grid;grid-template-columns:minmax(120px,28%) 1fr 48px 40px;gap:8px;align-items:center;border:0;background:none;padding:3px 4px;min-height:24px;text-align:left;font-size:12.5px;color:var(--fg2);width:100%}
+.bkr:hover:not([disabled]){background:var(--sel)}.bkr span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bkr b{font:500 12px var(--mono);text-align:right}.bkr small{color:var(--muted);font:11px var(--mono)}
+.bkbar{display:block;height:8px;background:var(--rule2);border-radius:1px;overflow:hidden}.bkbar i{display:block;height:100%;background:var(--accent)}
+table.xt{border-collapse:collapse;font-size:12px;width:auto;min-width:50%}table.xt th,table.xt td{border:1px solid var(--rule2);padding:3px 8px;text-align:right;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}table.xt thead th{font-weight:500;color:var(--muted)}
+table.xt tbody th{text-align:left;font-weight:500}table.xt td.z{color:var(--rule)}table.xt tr.tot td,table.xt tr.tot th{background:var(--panel2)}
+.xc{border:0;min-height:0;padding:1px 6px;width:100%;text-align:right;font:500 12px var(--mono);background:color-mix(in srgb,var(--accent) calc(var(--a)*45%),transparent);color:var(--fg)}.xc:hover{outline:1px solid var(--accent)}
+tr.bkh td{background:var(--panel2);padding:5px 8px;font-size:12.5px}tr.bkh td>*{vertical-align:middle}tr.bkh button[data-bkt]{min-height:0;padding:0 6px;width:auto}tr.bkh .bkn{font:500 11.5px var(--mono);color:var(--muted);margin:0 8px}tr.bkh .bkbar{display:inline-block;width:120px;vertical-align:middle}
+tr.bkh.l2 td{background:none;padding-left:26px;border-top:1px dashed var(--rule2)}tr.bkh .more{min-height:0;font-size:11px;padding:0 6px;margin-left:8px;width:auto}tr.bkh .cbg{margin-right:6px}
+.res .why{font-size:11px;color:var(--muted);margin-top:2px}
 #facets .fhd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 2px}#facets .fhd b{font:600 11px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--fg2)}
 .dym{padding:8px 12px;border-bottom:1px solid var(--rule);font-size:13px;background:color-mix(in srgb,var(--gold) 10%,transparent)}.dym a{color:var(--accent);font-weight:600;cursor:pointer}
 .kh{font-size:11.5px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--rule2);display:flex;gap:12px;flex-wrap:wrap}
@@ -412,11 +426,14 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
       <div><b>Serbest yazı</b><span>Kelimeler ad, müvekkil, matter, tür, taraf ve belge içeriğinde aranır. Türkçe karakter ve ek fark etmez: <code>sozlesmesi</code> = <code>sözleşmesinin</code>. Küçük yazım hataları tolere edilir.</span></div>
       <div><b>Kendiliğinden anlaşılanlar</b><span>Kayıtlı müvekkil adı, belge türü (<code>spa</code>, <code>nda</code>, <code>kira</code>), belge no (<code>78954</code>), sürüm (<code>v2</code>, <code>v.1.B</code>), uzantı (<code>pdf</code>), ay ve yıl (<code>kasım 2026</code>), göreli tarih (<code>bu ay</code>, <code>geçen hafta</code>, <code>son 30 gün</code>).</span></div>
       <div><b>Alanlar</b><span><code>müvekkil:</code> <code>matter:</code> <code>tür:</code> <code>taraf:</code> <code>no:</code> <code>v:</code> <code>tarih:2026-11</code> <code>önce:01.12.2026</code> <code>sonra:2026</code></span></div>
+      <div><b>Veya ve önek</b><span><code>fesih|termination</code> ikisinden birini içerenler; <code>kira*</code> kira ile başlayan kelimeler (kiralayan, kiracı…).</span></div>
+      <div><b>Eş anlamlılar</b><span>Türkçe ve İngilizce hukuk terimleri birlikte aranır: <code>spa</code> = <code>share purchase agreement</code> = <code>hisse devir sözleşmesi</code>, <code>teminat</code> = <code>security</code>. Belge türlerinin adları da eş anlamlı sayılır.</span></div>
+      <div><b>Kırılım ve filtreler</b><span>Sonuçları müvekkil, matter, tür, karşı taraf, yıl, ay, yön gibi bir ya da iki boyutta grupla; iki boyutta çapraz tablo çıkar, hücreye tıklayınca o kesişim süzülür. Filtrede <code>−</code> o değeri hariç tutar. Sayılar belge başınadır; sürümler tek sayılır.</span></div>
       <div><b>Tam ifade ve hariç</b><span><code>"hisse devir"</code> tam ifade arar; <code>-taslak</code> o kelimeyi içerenleri çıkarır.</span></div>
     </div></details>
   </div></div>
   <div class="srch"><aside class="panel" id="facets"></aside>
-    <div class="panel"><h2><span id="resT">Sonuçlar</span><small><label class="cb" style="display:inline-flex;margin-right:10px"><input type="checkbox" id="clV">Madde görünümü</label><button type="button" class="quiet" id="copyLog">CSV kopyala</button></small></h2><div id="dym"></div><div class="scroll"><div id="bulkS"></div><table class="stack res"><thead><tr><th class="ck"><input type="checkbox" data-selall="srch" aria-label="Tümünü seç"></th><th>No</th><th>Belge</th><th>Tür · sürüm</th><th>Tarih</th><th></th></tr></thead><tbody id="logB"></tbody></table></div><div class="kh"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> önizle</span><span><kbd>D</kbd> indir</span><span><kbd>E</kbd> düzenle</span><span><kbd>X</kbd> seç</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> hızlı arama</span><span id="ftStat"></span></div></div></div>
+    <div class="panel"><h2><span id="resT">Sonuçlar</span><small><label class="cb" style="display:inline-flex;margin-right:10px"><input type="checkbox" id="clV">Madde görünümü</label><button type="button" class="quiet" id="copyLog">CSV kopyala</button></small></h2><div class="bkb"><label>Kırılım <select id="bk1" aria-label="Kırılım"></select></label><label><span aria-hidden="true">›</span> <select id="bk2" aria-label="İkinci kırılım"></select></label></div><div id="fxChips" class="qchips" hidden></div><div id="bkD" hidden></div><div id="dym"></div><div class="scroll"><div id="bulkS"></div><table class="stack res"><thead><tr><th class="ck"><input type="checkbox" data-selall="srch" aria-label="Tümünü seç"></th><th>No</th><th>Belge</th><th>Tür · sürüm</th><th>Tarih</th><th></th></tr></thead><tbody id="logB"></tbody></table></div><div class="kh"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> önizle</span><span><kbd>D</kbd> indir</span><span><kbd>E</kbd> düzenle</span><span><kbd>X</kbd> seç</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> hızlı arama</span><span id="ftStat"></span></div></div></div>
 </section>
 
 <section class="view" id="v-kayitlar">
@@ -669,7 +686,7 @@ const idb=(op,val,key='root')=>new Promise(res=>{try{const r=indexedDB.open('sec
   r.onsuccess=()=>{try{const s=r.result.transaction('kv',op==='get'?'readonly':'readwrite').objectStore('kv');const q=op==='get'?s.get(key):s.put(val,key);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}};r.onerror=()=>res(null)}catch(e){res(null)}});
 async function perm(h,ask){if(!h.queryPermission)return true;if(await h.queryPermission({mode:'readwrite'})==='granted')return true;return ask?(await h.requestPermission({mode:'readwrite'}))==='granted':false}
 async function readData(h){try{const f=await (await h.getFileHandle(DATAFILE)).getFile();return JSON.parse(await f.text())}catch(e){return null}}
-async function persist(){assignMno(D);save('d',D);save('s',S);if(root&&rootOk){try{const w=await (await root.getFileHandle(DATAFILE,{create:true})).createWritable();await w.write(JSON.stringify(D,null,1));await w.close()}catch(e){say(tt('Kayıt defteri klasöre yazılamadı: ')+e.message)}}}
+async function persist(){DREV++;assignMno(D);save('d',D);save('s',S);if(root&&rootOk){try{const w=await (await root.getFileHandle(DATAFILE,{create:true})).createWritable();await w.write(JSON.stringify(D,null,1));await w.close()}catch(e){say(tt('Kayıt defteri klasöre yazılamadı: ')+e.message)}}}
 
 async function chooseRoot(){
   if(!FS)return say('Bu tarayıcı klasöre yazamıyor. Chrome veya Edge ile aç.');
@@ -1377,7 +1394,7 @@ function relRange(q){const now=new Date(),D0=new Date(now.getFullYear(),now.getM
   return null}
 const typeFromWord=w=>{const fw=fold(w);if(!fw)return null;return allTypes().find(t=>fold(t.tr)===fw||fold(t.en)===fw||t.m.includes(fw))||null};
 function parseQ(raw){
-  const Q={traw:[],terms:[],neg:[],phr:[],c:[],mt:[],t:[],p:[],no:[],v:[],ext:[],from:0,to:0,chips:[]};
+  const Q={traw:[],cc:[],terms:[],neg:[],phr:[],c:[],mt:[],t:[],p:[],no:[],v:[],ext:[],from:0,to:0,chips:[]};
   const chip=(k,label,val,rawPart)=>Q.chips.push({k,label,val,raw:rawPart});
   let q=' '+lf(raw)+' ';
   const fieldVal=(f,v,rp,neg)=>{const k=FLD[f];if(!k)return false;
@@ -1397,8 +1414,8 @@ function parseQ(raw){
   // ay (+yıl), tam tarih, yıl
   q=q.replace(/(?:^| )([a-z]+)(?: (\d{4}))?(?= )/g,(m,w,y)=>{const i=monIdx(w);if(i<0||(w.length<4&&!y))return m;const yy=y?+y:new Date().getFullYear();Q.from=new Date(yy,i,1).getTime();Q.to=new Date(yy,i+1,1).getTime();chip('date',tt('Tarih'),m.trim(),m.trim());return ' '});
   q=q.replace(/(?:^| )(\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d{4}-\d{1,2}(?:-\d{1,2})?|\d{1,2}[./]\d{4})(?= )/g,(m,v)=>{const r=dateRange(v);if(!r)return m;Q.from=r[0];Q.to=r[1];chip('date',tt('Tarih'),v,v);return ' '});
-  const toks=q.trim().split(/\s+/).filter(Boolean),rest=[];
-  for(const w of toks){
+  const qws=q.trim().split(/\s+/).filter(Boolean),rest=[];
+  for(const w of qws){
     if(w.startsWith('-')&&w.length>1){Q.neg.push(fold(w.slice(1)));chip('neg',tt('Hariç'),w.slice(1),w);continue}
     if(/^#\d+$/.test(w)){Q.no.push(w.slice(1));chip('no',tt('No'),w,w);continue}
     if(/^\d{4,}$/.test(w)&&!/^(19|20)\d{2}$/.test(w)||/^\d+\.\d+(\.\d+)?$/.test(w)){Q.no.push(w);chip('no',tt('No'),w,w);continue}
@@ -1409,37 +1426,119 @@ function parseQ(raw){
     rest.push(w)}
   // müvekkil, tür ve matter ifadeleri (en uzun eşleşme)
   for(let i=0;i<rest.length;){let done=false;
+    if(/[|*]/.test(rest[i])){Q.terms.push(fold(rest[i])||rest[i]);Q.traw.push(rest[i]);chip('term',tt('Metin'),rest[i],rest[i]);i++;continue}
     for(let n=Math.min(5,rest.length-i);n>=1&&!done;n--){const ph=rest.slice(i,i+n).join(' '),fp=fold(ph);if(fp.length<2)continue;
       let c=D.clients.find(c=>[c.n,...c.a].some(a=>fold(a)===fp)||(fp.length>=4&&sigOf(c.n).join(' ')===fp));
       if(!c&&n>=2){const cs=D.clients.filter(c=>(fold(c.n)+' ').startsWith(fp+' '));if(cs.length===1)c=cs[0]}
-      if(c){Q.c.push(c.n);chip('c',tt('Müvekkil'),c.n,ph);i+=n;done=true;break}
+      if(c){Q.cc.push({lab:toks(ph).join(' '),alts:[c.n,...c.a].map(a=>({ws:toks(a),v:1})).filter(a=>a.ws.length)});chip('c',tt('Müvekkil'),c.n,ph);i+=n;done=true;break}
       const t=fp.length>=2?typeFromWord(ph):null;
-      if(t&&(n>1||fp.length>=3)){Q.t.push(t.l);chip('t',tt('Tür'),t.l,ph);i+=n;done=true;break}
-      const m=n>1&&Object.values(D.matters).find(m=>fold(m.n)===fp);if(m){Q.mt.push(fold(m.n));chip('mt',tt('Matter'),m.n,ph);i+=n;done=true;break}}
+      if(t&&(n>1||fp.length>=3)){Q.cc.push({lab:toks(ph).join(' '),alts:[...new Set([ph,t.tr,t.en,...(t.m||[])].map(a=>toks(a||'').join(' ')).filter(Boolean))].map((a,j)=>({ws:a.split(' '),v:j?.9:1,syn:j?a:''}))});chip('t',tt('Tür'),t.l,ph);i+=n;done=true;break}
+      const m=n>1&&Object.values(D.matters).find(m=>fold(m.n)===fp);if(m){Q.cc.push({lab:toks(ph).join(' '),alts:[{ws:toks(m.n),v:1}]});chip('mt',tt('Matter'),m.n,ph);i+=n;done=true;break}}
     if(!done){const w=fold(rest[i]);if(w){Q.terms.push(w);Q.traw.push(rest[i]);chip('term',tt('Metin'),rest[i],rest[i])}i++}}
   return Q}
 const IX=new WeakMap();
 function ixOf(l){let x=IX.get(l);if(!x){x={no:String(l.no)+(l.ono?' '+l.ono:''),c:fold(l.c||''),m:fold(l.m||''),t:fold((l.t||'')+' '+(l.dn||'')),name:fold(l.name||''),old:fold(l.old||''),p:fold((l.p||[]).join(' ')),x:fold(FT[fk(l)]||l.x||''),ext:lf((l.name||'').split('.').pop()||''),v:vD(verOf(l)).slice(2)};IX.set(l,x)}return x}
-const W={no:10,c:8,m:7,t:6,name:5,p:4,old:3,x:2};
-function hitField(txt,w){if(!txt)return 0;const T=' '+txt;if(T.includes(' '+w+' ')||T.endsWith(' '+w))return 1;if(T.includes(' '+w))return .85;if(w.length>=4&&T.includes(w))return .5;
-  if(w.length>=4&&txt.length<20000){for(const x of txt.split(' '))if(Math.abs(x.length-w.length)<=1&&lev(x,w)<=1)return .4;for(const x of txt.split(' '))if(x.length>w.length&&lev(x.slice(0,w.length),w)<=1)return .3}return 0}
-function search(Q){const out=[];
-  for(const l of D.log){const x=ixOf(l),d=dOf(l);
-    if(Q.c.length&&!Q.c.some(c=>x.c===fold(c)||x.c.includes(fold(c))))continue;
-    if(Q.mt.length&&!Q.mt.some(m=>x.m.includes(fold(m))))continue;
-    if(Q.t.length&&!Q.t.some(t=>x.t===fold(t)||x.t.includes(fold(t))))continue;
-    if(Q.p.length&&!Q.p.every(p=>x.p.includes(fold(p))||x.x.includes(fold(p))))continue;
-    if(Q.no.length&&!Q.no.some(n=>x.no.startsWith(n)||x.no.includes(n)))continue;
-    if(Q.v.length&&!Q.v.some(v=>v.startsWith('.')?x.v.endsWith(v):x.v.startsWith(v)))continue;
-    if(Q.ext.length&&!Q.ext.includes(x.ext))continue;
-    if(Q.from&&d<Q.from)continue;if(Q.to&&d>=Q.to)continue;
-    const all=Object.keys(W).map(k=>x[k]).join(' ');
-    if(Q.neg.some(n=>(' '+all).includes(' '+n)))continue;
-    if(!Q.phr.every(ph=>all.includes(ph)))continue;
-    let sc=Q.phr.length*6,ok=true,where=new Set;
-    for(const w of Q.terms){let b=0,bk='';for(const k in W){const h=hitField(x[k],w)*W[k];if(h>b){b=h;bk=k}}if(!b){ok=false;break}sc+=b;where.add(bk)}
-    if(!ok)continue;out.push({l,sc,where})}
+/* ---------- arama motoru: kelime dizini, Türkçe kök, BM25, eş anlamlılar, yakınlık ---------- */
+const W={no:10,c:8,m:7,t:6,name:5,p:4,old:3,x:2,cp:4};
+const FB={c:1,m:2,t:4,name:8,p:16,old:32,x:64,cp:128},FBK=Object.keys(FB),FW={c:8,m:7,t:6,name:5.5,p:4,old:3,x:1.6,cp:4.5};
+const toks=s=>lf(s).replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+const SFX='lerinden larindan lerinin larinin lerinde larinda lerine larina lerini larini leriyle lariyla sinden sindan sinin sunun sinde sinda sine sina sini siyle lerin larin leri lari ndan nden nin nun nde nda den dan ten tan ler lar yla yle dir dur tir tur si su in un de da te ta ye ya yi yu ne na ni nu la le ki i u e a'.split(' ');
+const STEMC=new Map;
+function stem(w){let s=STEMC.get(w);if(s!==undefined)return s;s=w;
+  if(!/^\d+$/.test(w)){if(/[a-z]{3}ies$/.test(s))s=s.slice(0,-3)+'y';else if(/[a-z]{4}ings?$/.test(s))s=s.replace(/ings?$/,'');else if(/[a-z]{3}[^s]s$/.test(s))s=s.slice(0,-1);
+    for(let k=0;k<3;k++){const f=SFX.find(x=>s.endsWith(x)&&s.length-x.length>=(x.length===1?4:3));if(!f)break;s=s.slice(0,-f.length)}
+    s=s.replace(/b$/,'p').replace(/d$/,'t').replace(/g$/,'k')}
+  if(STEMC.size>200000)STEMC.clear();STEMC.set(w,s);return s}
+// hukuk eş anlamlıları (TR ⇄ EN). Kullanıcı türleri ve taksonomi de ayrıca eklenir.
+const SYN0=[['spa','share purchase agreement','hisse devir sozlesmesi','pay devir sozlesmesi','hisse satis sozlesmesi','pay alim sozlesmesi'],['sha','shareholders agreement','pay sahipleri sozlesmesi','hissedarlar sozlesmesi','hissedarlar anlasmasi'],
+  ['nda','gizlilik sozlesmesi','non disclosure agreement','confidentiality agreement','gizlilik taahhutnamesi'],['vekaletname','power of attorney','poa'],['ihtarname','ihtar','notice','notification letter'],
+  ['kira','lease','rent','kiralama'],['kredi','loan','credit','facility','finansman','financing'],['teminat','security','collateral'],['garanti','guarantee','kefalet','suretyship'],['rehin','pledge'],['ipotek','mortgage'],
+  ['birlesme','merger'],['devralma','acquisition','satin alma','iktisap'],['rekabet','competition','antitrust'],['yonetim kurulu karari','board resolution','yk karari'],['genel kurul','general assembly','shareholders meeting'],
+  ['dava','lawsuit','litigation'],['dilekce','petition'],['tahkim','arbitration'],['istinaf','appeal'],['temyiz','cassation'],['sozlesme','agreement','contract'],['protokol','protocol'],['mutabakat','mou','memorandum of understanding'],
+  ['taslak','draft'],['imzali','signed','executed'],['fatura','invoice'],['hizmet sozlesmesi','service agreement','services agreement'],['is sozlesmesi','employment agreement','employment contract'],
+  ['esas sozlesme','ana sozlesme','articles of association'],['tadil','amendment','degisiklik'],['fesih','termination'],['tazminat','indemnity','compensation','damages'],['sorumluluk','liability'],['gizlilik','confidentiality'],
+  ['mucbir sebep','force majeure'],['cezai sart','penalty','liquidated damages'],['yetkili mahkeme','jurisdiction'],['uygulanacak hukuk','governing law'],['durum tespiti','due diligence'],['sermaye artirimi','capital increase'],
+  ['bolunme','demerger','spin off'],['bilirkisi','expert'],['karar','decision','judgment','resolution'],['mektup','letter'],['beyan','representation','declaration'],['tekeffül','warranty'],['ortaklik','partnership','joint venture']];
+let SYNC=null;
+function synGroups(){const key=allTypes().length;if(SYNC&&SYNC.k===key)return SYNC.g;const g=SYN0.map(a=>a.map(x=>toks(x).join(' ')));
+  for(const t of allTypes()){const a=[t.tr,t.en,...(t.m||[])].map(x=>toks(x||'').join(' ')).filter(x=>x&&x.length>=2);if(new Set(a).size>1)g.push([...new Set(a)])}
+  SYNC={k:key,g};return g}
+// dizin: kelime → belgeler (alan bitleri + metinde geçiş sayısı); değişen kayıt yeniden eklenir
+var DREV=DREV||0;let SIX=null,IXS=new WeakMap;
+const rsig=l=>[l.no,l.v,l.c,l.m,l.t,l.dn,l.name,l.old,(l.p||[]).join(','),l.cp||'',(FT[fk(l)]||l.x||'').length].join('\u0001');
+function ixAdd(l){const S=SIX,id=S.docs.length,mk=new Map,tf=new Map;
+  const F={c:l.c,m:l.m,t:(l.t||'')+' '+(l.dn||''),name:String(l.name||'').replace(/\.[a-z0-9]{1,5}$/i,''),p:(l.p||[]).join(' '),old:l.old,cp:l.cp};
+  for(const f in F){const b=FB[f];for(const w of toks(F[f]||''))mk.set(w,(mk.get(w)||0)|b)}
+  let len=0;for(const w of toks(String(FT[fk(l)]||l.x||'').slice(0,250000))){if(w.length>30)continue;len++;tf.set(w,(tf.get(w)||0)+1)}
+  for(const w of tf.keys())mk.set(w,(mk.get(w)||0)|64);
+  for(const [w,m] of mk){let p=S.post.get(w);if(!p){p={d:[],m:[],f:[]};S.post.set(w,p);const s=stem(w);let a=S.st.get(s);if(!a)S.st.set(s,a=[]);a.push(w)}p.d.push(id);p.m.push(m);p.f.push(tf.get(w)||0)}
+  S.docs.push({l,len,sig:rsig(l),live:true});S.tot+=len;S.live++;IXS.set(l,id)}
+function ixSync(){if(SIX&&SIX.rev===DREV&&SIX.log===D.log&&SIX.n===D.log.length&&Date.now()-SIX.at<8000)return SIX;
+  if(!SIX){SIX={docs:[],post:new Map,st:new Map,tot:0,live:0,dead:0};IXS=new WeakMap}const S=SIX,seen=new Uint8Array(S.docs.length+D.log.length);let n=0;
+  for(const l of D.log){const id=IXS.get(l),d=id!=null?S.docs[id]:null;
+    if(d&&d.live){if(d.sig===rsig(l)){seen[id]=1;n++;continue}d.live=false;S.dead++;S.live--;S.tot-=d.len}
+    ixAdd(l);seen[S.docs.length-1]=1;n++}
+  if(n!==S.live)S.docs.forEach((d,i)=>{if(d.live&&!seen[i]){d.live=false;S.dead++;S.live--;S.tot-=d.len}});
+  if(S.dead>Math.max(400,S.docs.length*.3)){SIX=null;return ixSync()}
+  S.avg=S.tot/Math.max(1,S.live);S.rev=DREV;S.log=D.log;S.n=D.log.length;S.at=Date.now();return S}
+const idfOf=(S,t)=>{const p=S.post.get(t);const df=p?p.d.length:0;return Math.log(1+(S.live-df+.5)/(df+.5))};
+// bir sorgu kelimesinin dizindeki karşılıkları: aynı kelime 1, aynı kök .95, önek .8, yazım hatası .55
+function expandW(S,w,pre){const out=new Map,add=(t,v,k)=>{const o=out.get(t);if(!o||o.v<v)out.set(t,{v,k})};
+  if(S.post.has(w))add(w,1,'');
+  if(!pre)for(const t of S.st.get(stem(w))||[])add(t,.95,'');
+  if(w.length>=3||pre){const v=pre?1:w.length>=4?.8:.45;for(const t of S.post.keys())if(t.length>w.length&&t.startsWith(w))add(t,v,'')}
+  if(!pre&&w.length>=5&&!/\d/.test(w)&&![...out.values()].some(o=>o.v>=.95)){const k=w.length>=8?2:1;for(const t of S.post.keys()){if(out.has(t)||t[0]!==w[0]||Math.abs(t.length-w.length)>k)continue;if(lev(t,w)<=k)add(t,.55,'fz')}}
   return out}
+// bir kelime için belge → {s: puan, f: en iyi alan, k: eşleşme türü}
+function wordHits(S,w,pre,wt,kind){const E=expandW(S,w,pre),H=new Map,k1=1.2,b=.75;
+  for(const [t,{v,k}] of E){const p=S.post.get(t),idf=idfOf(S,t);
+    for(let i=0;i<p.d.length;i++){const id=p.d[i],d=S.docs[id];if(!d.live)continue;const m=p.m[i];let best=0,bf='';
+      for(const f of FBK)if(f!=='x'&&(m&FB[f])&&FW[f]>best){best=FW[f];bf=f}
+      let xs=0;if(m&64){const tf=p.f[i];xs=FW.x*tf*(k1+1)/(tf+k1*(1-b+b*d.len/(S.avg||1)))}
+      const s=v*wt*idf*(Math.max(best,xs)+.25*Math.min(best,xs)),o=H.get(id);
+      if(!o||o.s<s)H.set(id,{s,f:best>=xs?bf:'x',k:kind||k})}}
+  return H}
+// sorgu kavramları: ardışık kelimeler eş anlamlı bir ifadeyse tek kavram olur; a|b veya; kira* önek
+function concepts(Q){const G=synGroups(),raw=Q.traw.flatMap(r=>{if(r.includes('|'))return [r];const t=toks(r);if(/\*$/.test(r)&&t.length)t[t.length-1]+='*';return t}),out=[];
+  for(let i=0;i<raw.length;){let hit=null;
+    for(let n=Math.min(4,raw.length-i);n>=1&&!hit;n--){const ph=raw.slice(i,i+n).map(x=>x.replace(/\*$/,'')).join(' ');if(/\|/.test(ph))continue;
+      const sp=ph.split(' ').map(stem).join(' ');const g=G.find(a=>a.some(x=>x===ph||x.split(' ').map(stem).join(' ')===sp));if(g&&(n>1||ph.length>=2)){hit={n,ph,g}}}
+    if(hit){out.push({lab:hit.ph,alts:[{ws:hit.ph.split(' '),v:1},...hit.g.filter(x=>x!==hit.ph).map(x=>({ws:x.split(' '),v:.85,syn:x}))]});i+=hit.n;continue}
+    const r=raw[i];if(/\|/.test(r)){const parts=r.split('|').flatMap(x=>toks(x).length?[toks(x)]:[]);if(parts.length)out.push({lab:r,alts:parts.map(ws=>({ws,v:1}))});i++;continue}
+    const pre=/\*$/.test(r),w=r.replace(/\*$/,'');if(w)out.push({lab:w,alts:[{ws:[w],v:1,pre}]});i++}
+  return out}
+function conceptHits(S,c,cache){const H=new Map;
+  for(const a of c.alts){let A=null;
+    for(const w of a.ws){const key=w+(a.pre?'*':'')+'|'+a.v+'|'+(a.syn||'');let h=cache.get(key);if(!h){h=wordHits(S,w,a.pre,a.v,a.syn?'syn':'');cache.set(key,h)}
+      if(!A){A=new Map;for(const [id,o] of h)A.set(id,{...o,syn:a.syn})}else{for(const id of [...A.keys()]){const o=h.get(id);if(!o)A.delete(id);else{const x=A.get(id);x.s+=o.s}}}}
+    if(A&&a.ws.length>1){const re=new RegExp('(?:^| )'+a.ws.map(w=>reEsc(w.length>=5?stem(w):w)+'[a-z0-9]*').join(' '));
+      for(const [id,x] of A){const ix=ixOf(S.docs[id].l);if(![ix.c,ix.m,ix.t,ix.name,ix.p,ix.old,ix.x].some(t=>t&&re.test(t))){A.delete(id);continue}x.s=x.s/a.ws.length*1.3}}
+    if(A)for(const [id,o] of A){const x=H.get(id);if(!x||x.s<o.s)H.set(id,o)}}
+  return H}
+function search(Q){const out=[],S=ixSync(),CS=[...(Q.cc||[]).map(c=>{const g=synGroups().filter(a=>a.includes(c.lab)).flat(),have=new Set(c.alts.map(a=>a.ws.join(' ')));return {...c,alts:[...c.alts,...[...new Set(g)].filter(x=>!have.has(x)).map(x=>({ws:x.split(' '),v:.85,syn:x}))]}}),...concepts(Q)];Q.hw=[...new Set(CS.flatMap(c=>c.alts.flatMap(a=>a.ws.map(w=>w.length>=5?stem(w):w))))].filter(w=>w.length>=2).slice(0,40);
+  const filt=l=>{const x=ixOf(l),d=dOf(l);
+    if(Q.c.length&&!Q.c.some(c=>x.c===fold(c)||x.c.includes(fold(c))))return false;
+    if(Q.mt.length&&!Q.mt.some(m=>x.m.includes(fold(m))))return false;
+    if(Q.t.length&&!Q.t.some(t=>x.t===fold(t)||x.t.includes(fold(t))))return false;
+    if(Q.p.length&&!Q.p.every(p=>x.p.includes(fold(p))||x.x.includes(fold(p))||fold(l.cp||'').includes(fold(p))))return false;
+    if(Q.no.length&&!Q.no.some(n=>x.no.startsWith(n)||x.no.includes(n)))return false;
+    if(Q.v.length&&!Q.v.some(v=>v.startsWith('.')?x.v.endsWith(v):x.v.startsWith(v)))return false;
+    if(Q.ext.length&&!Q.ext.includes(x.ext))return false;
+    if(Q.from&&d<Q.from)return false;if(Q.to&&d>=Q.to)return false;
+    if(Q.neg.length||Q.phr.length){const all=' '+Object.keys(W).map(k=>x[k]||'').join(' ');if(Q.neg.some(n=>all.includes(' '+n)))return false;if(!Q.phr.every(ph=>all.includes(ph)))return false}
+    return true};
+  if(!CS.length){for(const l of D.log)if(filt(l))out.push({l,sc:Q.phr.length*6,where:new Set(Q.phr.length?['x']:[])});return out}
+  const cache=new Map,HS=CS.map(c=>conceptHits(S,c,cache)),n=CS.length;
+  const tally=new Map;HS.forEach((H,ci)=>{for(const [id,o] of H){let t=tally.get(id);if(!t)tally.set(id,t={k:0,s:0,where:new Set,syn:new Set,fz:0});t.k++;t.s+=o.s;t.where.add(o.f);if(o.syn)t.syn.add(o.syn);if(o.k==='fz')t.fz++}});
+  const pack=(need,part)=>{const R=[];for(const [id,t] of tally){if(t.k<need)continue;const l=S.docs[id].l;if(!filt(l))continue;
+      let sc=t.s*(part?t.k/n:1)+Q.phr.length*6;const x=ixOf(l);
+      if(n>1){const ph=CS.map(c=>c.lab).join(' ');if(x.t.includes(ph)||x.name.includes(ph))sc+=8;else if(x.x.includes(ph))sc+=5;
+        else{let adj=0;for(let i=0;i+1<n;i++)if(x.x.includes(CS[i].lab+' '+CS[i+1].lab))adj++;sc+=adj*1.5}
+        if(t.where.size===1&&!t.where.has('x'))sc+=3}
+      sc+=Math.max(0,3-(Date.now()-dOf(l))/(365*864e5))*.15;
+      const where=new Set(t.where);if(Q.phr.length)where.add('x');R.push({l,sc,where,syn:t.syn,fz:t.fz,part:part?t.k+'/'+n:''})}return R};
+  let R=pack(n,false);if(!R.length&&n>=2)R=pack(n>=3?n-1:1,true);
+  return R}
 const TRC={i:'iıİI',s:'sşSŞ',g:'gğGĞ',u:'uüUÜ',o:'oöOÖ',c:'cçCÇ'};
 function hlRe(words){const ws=words.filter(w=>w&&w.length>=2);if(!ws.length)return null;
   return new RegExp('('+ws.map(w=>[...w].map(ch=>TRC[ch]?'['+TRC[ch]+']':/[a-z]/.test(ch)?'['+ch+ch.toUpperCase()+']':reEsc(ch)).join('').replace(/ /g,'[^\\p{L}\\p{N}]+')).join('|')+')','gu')}
@@ -1607,15 +1706,15 @@ function learnFrom(d,f){const o=d.orig;if(!o||f.demo)return;D.rules=D.rules||{};
 
 /* ---------- tam metin deposu ---------- */
 let FT={},ftDirty=false,ftBusy=false;
-function ftPut(no,t){FT[no]=t;ftDirty=true}
-function ftDel(no){if(FT[no]!=null){delete FT[no];ftDirty=true}}
+function ftPut(no,t){FT[no]=t;ftDirty=true;DREV++}
+function ftDel(no){if(FT[no]!=null){delete FT[no];ftDirty=true;DREV++}}
 async function ftLoad(){FT={};if(root&&rootOk){try{const f=await (await root.getFileHandle(FTFILE)).getFile();FT=JSON.parse(await f.text())||{}}catch(e){}
   for(const l of D.log){const k=fk(l);if(FT[k]==null&&FT[l.no]!=null&&!String(l.no).includes('|')){FT[k]=FT[l.no];ftDirty=true}}for(const k of Object.keys(FT))if(!k.includes('|')){delete FT[k];ftDirty=true}}D.log.forEach(l=>IX.delete(l));if(RT.v==='defter'&&typeof renderSearch==='function')renderSearch()}
 async function ftSave(){if(!ftDirty||!root||!rootOk)return;ftDirty=false;try{const w=await (await root.getFileHandle(FTFILE,{create:true})).createWritable();await w.write(JSON.stringify(FT));await w.close()}catch(e){ftDirty=true}}
 function ftStat(k,n){const el=$('#ftStat');if(el)el.textContent=n?tt`Tam metin dizini: ${k}/${n}`:''}
 async function ftIndex(){if(ftBusy||!root||!rootOk)return;ftBusy=true;const todo=D.log.filter(l=>l.ok&&FT[fk(l)]==null);let k=0;
   try{for(const l of todo){try{const file=await (await (await dirAt(l.dir,false)).getFileHandle(l.name)).getFile();const t=await readText({name:l.name,file,noOcr:true});FT[fk(l)]=(t||'').slice(0,FTMAX)}catch(e){FT[fk(l)]=''}
-      ftDirty=true;IX.delete(l);k++;ftStat(k,todo.length);if(k%15===0)await ftSave()}
+      ftDirty=true;IX.delete(l);DREV++;k++;ftStat(k,todo.length);if(k%15===0)await ftSave()}
     await ftSave()}finally{ftBusy=false;ftStat()}
   if(todo.length&&RT.v==='defter')renderSearch()}
 
@@ -1728,13 +1827,24 @@ async function burnUdn(blob,text){if(!window.JSZip){zipReady=zipReady||loadScrip
   return await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
 
 /* ---------- arama: filtre paneli, gruplama, madde görünümü, öneri ---------- */
-const FL={c:new Set,m:new Set,ck:new Set,t:new Set,rk:new Set,st:new Set,v:new Set,rs:new Set,mk:new Set,ext:new Set,from:'',to:''},FMORE=new Set,GOPEN=new Set;
 const catKeyOf=l=>l.ck||typeByLabel(l.t)?.cat||'';
-const FX=[['c','Müvekkil',l=>l.c],['m','Matter',l=>l.m],['ck','Kategori',l=>LBL(catBy(catKeyOf(l)))],['t','Tür',l=>l.t],['rk','Rol',l=>LBL(roleBy(l.rk))],['st','Durum',l=>l.st],['mk','Matter tipi',l=>mtyL(D.matters[fold(l.c)+'|'+fold(l.m)]?.kind)],['v','Sürüm',l=>vD(verOf(l))],['rs','Yön',l=>rsTag(l.rs)],['ext','Uzantı',l=>(String(l.name||'').split('.').pop()||'').toLowerCase()]];
+const mOf=l=>D.matters[fold(l.c)+'|'+fold(l.m)];
+const MONS=()=>LANG==='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+// filtre ve kırılım boyutları: [anahtar, başlık, değer(ler), görünen ad, sıralama]
+const FX=[['c','Müvekkil',l=>l.c],['m','Matter',l=>l.m?l.c+' › '+l.m:''],['mk','Matter tipi',l=>mtyL(mOf(l)?.kind)],['ms','Matter durumu',l=>{const m=mOf(l);return m?mstL((MST.find(x=>x[0]===(m.st||'acik'))||MST[0])[1]):''}],
+  ['ck','Kategori',l=>LBL(catBy(catKeyOf(l)))],['t','Tür',l=>l.t],['rk','Rol',l=>LBL(roleBy(l.rk))],['cp','Karşı taraf',l=>l.cp],['p','Taraflar',l=>(l.p||[]).map(x=>String(x).trim()).filter(Boolean)],
+  ['rs','Yön',l=>rsTag(l.rs)],['st','Durum',l=>l.st],['v','Sürüm',l=>vD(verOf(l))],['y','Yıl',l=>{const d=dOf(l);return d?String(new Date(d).getFullYear()):''}],
+  ['ay','Ay',l=>{const d=dOf(l);if(!d)return '';const x=new Date(d);return x.getFullYear()+'-'+pad(x.getMonth()+1,2)}],['ext','Uzantı',l=>(String(l.name||'').split('.').pop()||'').toLowerCase()]];
+const FXK=Object.fromEntries(FX.map(x=>[x[0],x]));
+let FVC=null;const fxVals=(k,l)=>{let o;if(FVC){o=FVC.get(l);if(!o)FVC.set(l,o={});if(o[k])return o[k]}const v=FXK[k][2](l),r=Array.isArray(v)?v:v?[v]:[];if(o)o[k]=r;return r};
+const fxLab=(k,v)=>k==='m'?String(v).split(' › ').slice(1).join(' › '):k==='ay'?(()=>{const [y,m]=String(v).split('-');return MONS()[+m-1]+' '+y})():v;
+const fxOrd=k=>k==='y'||k==='ay'||k==='v';
+const FL={from:'',to:''},FLX={},FQ={},FMORE=new Set,GOPEN=new Set,BKC=new Set;for(const [k] of FX){FL[k]=new Set;FLX[k]=new Set}
 const dayMs=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],m[2]-1,+m[3]).getTime():0};
-function passes(l,skip){for(const [k,,fn] of FX)if(k!==skip&&FL[k].size&&!FL[k].has(fn(l)||''))return false;
+function passes(l,skip){for(const [k] of FX){if(k===skip)continue;const a=FL[k],x=FLX[k];if(!a.size&&!x.size)continue;const vs=fxVals(k,l);
+    if(a.size&&!vs.some(v=>a.has(v)))return false;if(x.size&&vs.some(v=>x.has(v)))return false}
   if(skip!=='date'){const d=dOf(l),a=dayMs(FL.from),b=dayMs(FL.to);if(a&&d<a)return false;if(b&&d>=b+864e5)return false}return true}
-const fxActive=()=>FX.some(([k])=>FL[k].size)||FL.from||FL.to;
+const fxActive=()=>FX.some(([k])=>FL[k].size||FLX[k].size)||FL.from||FL.to;
 const vKey=l=>{const[a,b]=(verOf(l)||'1.A').split('.');return (+a||0)*100+((b||'A').charCodeAt(0)-65)};
 const famKey=l=>'#'+l.no;
 const famOf=l=>D.log.filter(x=>famKey(x)===famKey(l)).sort((a,b)=>vKey(b)-vKey(a)||dOf(b)-dOf(a));
@@ -1748,60 +1858,118 @@ function hitsIn(t,ws,max=4){const out=[];if(!t||!ws.length)return out;const L=lf
       while(a>0&&at-a<220&&!/[.!?;\n]/.test(t[a-1]))a--;while(b<t.length&&b-at<260&&!/[.!?;\n]/.test(t[b]))b++;
       const k=a+':'+b;if(seen.has(k))continue;seen.add(k);out.push({s:t.slice(a,b+1).replace(/\s+/g,' ').trim(),c:clauseAt(t,Math.min(t.length,b+1)),at})}}
   return out.sort((x,y)=>x.at-y.at)}
-function vocab(){const V=new Map,add=(s,w=1)=>fold(s||'').split(' ').forEach(x=>{if(x.length>=3&&!/^\d+$/.test(x))V.set(x,(V.get(x)||0)+w)});
-  D.clients.forEach(c=>[c.n,...c.a].forEach(a=>add(a,5)));Object.values(D.matters).forEach(m=>add(m.n,4));allTypes().forEach(t=>{add(t.tr,3);add(t.en,3);t.m.forEach(x=>add(x,2))});
-  D.log.forEach(l=>{add(l.dn,2);add(l.name);add((l.p||[]).join(' '));add(l.x)});return V}
-function didYouMean(raw,Q,n){if(!Q.terms.length)return null;const V=vocab();let q=lf(raw),changed=false;
-  Q.traw.forEach((tr,i)=>{const w=Q.terms[i];if(V.has(w))return;let best=null,bd=9;for(const [x,f] of V){if(Math.abs(x.length-w.length)>2)continue;const d=lev(x,w);if(d<=(w.length>=7?2:1)&&(d<bd||d===bd&&f>(V.get(best)||0))){best=x;bd=d}}
-    if(best){q=q.replace(new RegExp('(^|\\s)'+reEsc(tr)+'(?=\\s|$)'),'$1'+best);changed=true}});
-  if(!changed)return null;const R=search(parseQ(q)).filter(x=>passes(x.l));return R.length>n?{q,n:R.length}:null}
+function didYouMean(raw,Q,n){if(!Q.terms.length)return null;const S=ixSync();let q=lf(raw),changed=false;
+  Q.traw.forEach(tr=>{if(/[|*]/.test(tr))return;for(const w of toks(tr)){if(w.length<3||/\d/.test(w)||S.post.has(w)||S.st.get(stem(w))?.length)continue;let best=null,bd=9,bf=0;const k=w.length>=7?2:1;
+      for(const [x,p] of S.post){if(Math.abs(x.length-w.length)>k||x.length<3)continue;const d=lev(x,w);if(d<=k&&(d<bd||d===bd&&p.d.length>bf)){best=x;bd=d;bf=p.d.length}}
+      if(best){q=q.replace(new RegExp('(^|\\s)'+reEsc(w)+'(?=\\s|$)'),'$1'+best);changed=true}}});
+  if(!changed)return null;const R=search(parseQ(q)).filter(x=>passes(x.l)&&!x.part);return R.length>n?{q,n:new Set(R.map(x=>famKey(x.l))).size}:null}
 let VROWS=[],KF=null;
-function resRow(l,Q,re,where,cls,grp){const i=D.log.indexOf(l);const sn=where&&where.has('x')?(hitsIn(ftext(l),[...Q.terms,...Q.phr].map(lf),1)[0]):null;
+function resRow(l,Q,re,where,cls,grp,r){const i=D.log.indexOf(l);const sn=where&&where.has('x')?(hitsIn(ftext(l),[...Q.terms,...Q.phr].map(lf),1)[0]):null;
   return `<tr draggable="true" data-drag="${i}" data-row="${i}" class="${cls||''}${KF===l?' kf':''}${D.matters[fold(l.c)+'|'+fold(l.m)]?.st==='kapali'?' dim':''}"><td class="ck"><input type="checkbox" data-sel="${i}"${SEL.has(l)?' checked':''} aria-label="${esc(tt('Seç'))}"></td><td class="no">${hl(udn(l.no),Q.no.length?hlRe(Q.no):null)}</td><td class="new"><div class="hier"><a href="${esc(cHref(l.c))}">${cBadge(l.c)}${hl(l.c,re)}</a><i>›</i><a href="${esc(cHref(l.c,l.m))}">${mBadge(l.c,l.m)}${hl(l.m,re)}</a><i>›</i><b>${hl(docN(l),re)}</b>${grp||''}</div><div class="path fn">${fileIco(l.name)}${hl(l.name,re)}</div>
-    <div class="sub">${where?.has('p')&&l.p?.length?' · '+hl(l.p.join(', '),re):''}${where?.has('old')?' · '+esc(tt('eski ad: '))+hl(l.old,re):''}</div>${sn?`<div class="snip">${sn.c?`<span class="cl">${esc(sn.c)}</span> `:''}${hl(sn.s,re)}</div>`:''}</td>
+    <div class="sub">${where?.has('p')&&l.p?.length?' · '+hl(l.p.join(', '),re):''}${where?.has('old')?' · '+esc(tt('eski ad: '))+hl(l.old,re):''}</div>${whyOf(r)}${sn?`<div class="snip">${sn.c?`<span class="cl">${esc(sn.c)}</span> `:''}${hl(sn.s,re)}</div>`:''}</td>
     <td>${hl(l.t||'',re)}<div class="sub">${esc(vD(verOf(l)))}${l.rs?` <span class="rs">${rsTag(l.rs)}</span>`:''}${l.st?' · '+esc(l.st):''}${l.rk?' · '+esc(LBL(roleBy(l.rk))):''}</div></td><td class="sm mut" style="white-space:nowrap">${esc(fdate(dOf(l)))}</td>
     <td style="text-align:right;white-space:nowrap">${l.ok&&root?`<button type="button" data-opendoc="${i}">${esc(tt('İndir'))}</button> `:''}<button type="button" class="quiet" data-editd="${i}">${esc(tt('Düzenle'))}</button> <button type="button" class="quiet del" data-deld="${i}">${esc(tt('Sil'))}</button></td></tr>`}
 let SLIM=200;const moreRow=n=>`<tr><td colspan="6" class="empty"><button type="button" data-smore="1">${esc(tt`${n} sonuç daha · göster`)}</button></td></tr>`;
 document.addEventListener('click',e=>{if(e.target.closest('[data-smore]')){SLIM+=400;renderSearch()}});
-function renderSearch(){
-  const raw=$('#logQ').value||'',Q=parseQ(raw),R0=search(Q),srt=$('#sortQ').value;LASTQ=[...Q.terms,...Q.phr];
-  const R=R0.filter(x=>passes(x.l));
+const FLBL={c:'müvekkil',m:'matter',t:'tür/başlık',name:'dosya adı',p:'taraf',old:'eski ad',x:'metin',cp:'karşı taraf'};
+function whyOf(r){if(!r||!r.where)return '';const a=[...r.where].filter(k=>FLBL[k]).map(k=>tt(FLBL[k]));let s=a.length?tt('Eşleşme: ')+a.join(', '):'';
+  if(r.syn?.size)s+=(s?' · ':'')+tt('eş anlamlı: ')+[...r.syn].slice(0,2).join(', ');if(r.fz)s+=(s?' · ':'')+tt('yazım toleransı');if(r.part)s+=(s?' · ':'')+tt`kısmi eşleşme: ${r.part} kelime`;
+  return s?`<div class="why">${esc(s)}</div>`:''}
+const bkOpts=(sel,none)=>`<option value="">${esc(tt(none))}</option>`+FX.filter(([k])=>k!=='p'&&k!=='v').map(([k,t])=>`<option value="${k}"${sel===k?' selected':''}>${esc(tt(t))}</option>`).join('');
+const bkVal=(k,l)=>fxVals(k,l)[0]||'';
+function bkSort(k,M){return [...M].sort((a,b)=>(!a[0])-(!b[0])||(fxOrd(k)?String(b[0]).localeCompare(String(a[0])):(b[1].length??b[1])-(a[1].length??a[1]))||String(a[0]).localeCompare(String(b[0]),LOC))}
+const bkLab=(k,v)=>v?fxLab(k,v):tt('(boş)');
+function bkHead(k,v,n,tot,id,lvl){const open=!BKC.has(id),pct=tot?Math.max(2,Math.round(n/tot*100)):0;
+  return `<tr class="bkh${lvl?' l2':''}"><td colspan="6"><button type="button" class="quiet" data-bkt="${esc(id)}" aria-expanded="${open}">${open?'▾':'▸'}</button>${k==='c'&&v?cBadge(v):k==='m'&&v?mBadge(...String(v).split(' › ')):''}<b>${esc(bkLab(k,v))}</b><span class="bkn">${n}</span><span class="bkbar"><i style="width:${pct}%"></i></span>${v?`<button type="button" class="quiet more" data-bkf="${esc(k)}" data-v="${esc(v)}">${esc(tt('yalnız bunlar'))}</button>`:''}</td></tr>`}
+function renderSearch(){FVC=new Map;try{renderSearch0()}finally{FVC=null}}
+function renderSearch0(){
+  const raw=$('#logQ').value||'',Q=parseQ(raw),R0=search(Q),srt=$('#sortQ').value;LASTQ=Q.hw?.length?Q.hw:[...Q.terms,...Q.phr];
+  const fa=dayMs(FL.from),fb=dayMs(FL.to),actK=FX.filter(([k])=>FL[k].size||FLX[k].size).map(x=>x[0]);
+  const failsOf=l=>{let f=0,n=0;for(const k of actK){const a=FL[k],x=FLX[k],vs=fxVals(k,l);if(a.size&&!vs.some(v=>a.has(v))||x.size&&vs.some(v=>x.has(v))){if(++n>1)return 2;f=k}}
+    if(fa||fb){const d=dOf(l);if(fa&&d<fa||fb&&d>=fb+864e5){if(++n>1)return 2;f='date'}}return f};
+  const FA=R0.map(x=>failsOf(x.l)),R=R0.filter((x,i)=>FA[i]===0);
   R.sort(srt==='new'?(a,b)=>dOf(b.l)-dOf(a.l)||tsOf(b.l)-tsOf(a.l):srt==='old'?(a,b)=>dOf(a.l)-dOf(b.l):srt==='no'?(a,b)=>String(b.l.no).localeCompare(String(a.l.no),undefined,{numeric:true}):(a,b)=>b.sc-a.sc||tsOf(b.l)-tsOf(a.l));
-  $('#logn').textContent=tt`${D.log.length} belge`;$('#clV').checked=S.clv==='on';
-  $('#resT').textContent=raw.trim()||fxActive()?tt`${R.length} sonuç`:tt`Tüm belgeler · ${R.length}`;
+  const G=new Map;for(const x of R){const k=famKey(x.l);if(!G.has(k))G.set(k,[]);G.get(k).push(x)}
+  for(const arr of G.values())arr.sort((a,b)=>vKey(b.l)-vKey(a.l)||dOf(b.l)-dOf(a.l));
+  const part=R.some(x=>x.part);
+  $('#logn').textContent=tt`${new Set(D.log.map(famKey)).size} belge`;$('#clV').checked=S.clv==='on';
+  $('#resT').textContent=(raw.trim()||fxActive()?'':tt('Tümü')+' · ')+tt`${G.size} belge`+(R.length>G.size?tt` · ${R.length} sürüm`:'');
   $('#qChips').innerHTML=Q.chips.map((c,i)=>`<span class="qc"><i>${esc(c.label)}:</i> ${esc(c.val)}<button type="button" data-rmq="${i}" aria-label="${esc(tt('Kaldır'))}">×</button></span>`).join('');
   $('#qChips').dataset.raw=JSON.stringify(Q.chips.map(c=>c.raw));
-  const re=hlRe([...Q.terms,...Q.phr]);let html='';VROWS=[];
-  const dym=R.length<=2?didYouMean(raw,Q,R.length):null;
-  $('#dym').innerHTML=dym?`${esc(tt('Bunu mu demek istedin:'))} <a data-dym="${esc(dym.q)}">${esc(dym.q)}</a> <span class="mut">(${esc(tt`${dym.n} sonuç`)})</span>`:!R.length&&R0.length&&fxActive()?`${esc(tt`Filtreler ${R0.length} sonucu gizliyor.`)} <a data-fxclear="1">${esc(tt('Filtreleri temizle'))}</a>`:'';
+  // etkin filtreler
+  let fc='';for(const [k,title] of FX){FL[k].forEach(v=>fc+=`<span class="qc"><i>${esc(tt(title))}:</i> ${esc(fxLab(k,v))}<button type="button" data-fxrm="${esc(k)}" data-v="${esc(v)}" aria-label="${esc(tt('Kaldır'))}">×</button></span>`);
+    FLX[k].forEach(v=>fc+=`<span class="qc ex"><i>${esc(tt(title))} ${esc(tt('hariç'))}:</i> <s>${esc(fxLab(k,v))}</s><button type="button" data-fxrm="${esc(k)}" data-x="1" data-v="${esc(v)}" aria-label="${esc(tt('Kaldır'))}">×</button></span>`)}
+  if(FL.from||FL.to)fc+=`<span class="qc"><i>${esc(tt('Tarih'))}:</i> ${esc(FL.from||'…')} – ${esc(FL.to||'…')}<button type="button" data-fxrm="date" aria-label="${esc(tt('Kaldır'))}">×</button></span>`;
+  $('#fxChips').innerHTML=fc;$('#fxChips').hidden=!fc;
+  const re=hlRe(LASTQ);let html='';VROWS=[];
+  const dym=G.size<=2&&!part?didYouMean(raw,Q,G.size):null;
+  $('#dym').innerHTML=dym?`${esc(tt('Bunu mu demek istedin:'))} <a data-dym="${esc(dym.q)}">${esc(dym.q)}</a> <span class="mut">(${esc(tt`${dym.n} belge`)})</span>`
+    :part&&R.length?esc(tt('Bütün kelimeleri içeren belge yok; en çok kelimeyi içerenler gösteriliyor.'))
+    :!R.length&&R0.length&&fxActive()?`${esc(tt`Filtreler ${new Set(R0.map(x=>famKey(x.l))).size} belgeyi gizliyor.`)} <a data-fxclear="1">${esc(tt('Filtreleri temizle'))}</a>`:'';
   $('#dym').hidden=!$('#dym').innerHTML;
-  if(S.clv==='on'&&(Q.terms.length||Q.phr.length)){const ws=[...Q.terms,...Q.phr].map(lf);let k=0;
-    for(const {l} of R){if(k>400)break;const H=hitsIn(ftext(l),ws,3);if(!H.length)continue;VROWS.push(l);const i=D.log.indexOf(l);
+  const bk1=FXK[S.bk1]?S.bk1:'',bk2=bk1&&FXK[S.bk2]&&S.bk2!==bk1?S.bk2:'';
+  $('#bk1').innerHTML=bkOpts(bk1,'Yok');$('#bk2').innerHTML=bkOpts(bk2,'—');$('#bk2').disabled=!bk1;
+  const fams=[...G.values()];
+  if(S.clv==='on'&&(Q.terms.length||Q.phr.length)){const ws=[...Q.terms.flatMap(t=>toks(t)),...Q.phr].map(lf);let k=0;
+    for(const arr of fams){const l=arr[0].l;if(k>400)break;const H=hitsIn(ftext(l),ws,3);if(!H.length)continue;VROWS.push(l);const i=D.log.indexOf(l);
       html+=H.map((h,j)=>`<tr data-row="${i}" class="clrow${KF===l&&!j?' kf':''}"><td class="ck">${j?'':`<input type="checkbox" data-sel="${i}"${SEL.has(l)?' checked':''} aria-label="${esc(tt('Seç'))}">`}</td><td class="no">${j?'':esc(udn(l.no))}</td><td class="new" colspan="3">${j?'':`<div class="hier">${cBadge(l.c)}${esc(l.c)}<i>›</i>${esc(l.m)}<i>›</i><b>${esc(docN(l))}</b></div>`}<div class="snip"><span class="cl">${esc(h.c||tt('Madde bilinmiyor'))}</span> ${hl(h.s,re)}</div></td><td></td></tr>`).join('');k+=H.length}}
-  else{const G=new Map;for(const x of R){const k=famKey(x.l);if(!G.has(k))G.set(k,[]);G.get(k).push(x)}
-    let n=0;for(const [k,arr] of G){if(n++>=SLIM){html+=moreRow(G.size-SLIM);break}arr.sort((a,b)=>vKey(b.l)-vKey(a.l)||dOf(b.l)-dOf(a.l));const h=arr[0],open=GOPEN.has(k);
-      VROWS.push(h.l);html+=resRow(h.l,Q,re,h.where,'',arr.length>1?`<button type="button" class="vg quiet" data-vg="${esc(k)}">${esc(open?tt('sürümleri gizle'):tt`+${arr.length-1} sürüm`)}</button>`:'');
-      if(open)for(const x of arr.slice(1)){VROWS.push(x.l);html+=resRow(x.l,Q,re,x.where,'vsub')}}}
-    VIS.srch=VROWS.slice();$('#bulkS').innerHTML=bulkBar();$('[data-selall=srch]').checked=!!VIS.srch.length&&VIS.srch.every(l=>SEL.has(l));
+  else{let shown=0,cut=0;
+    const famRows=arr=>{if(shown>=SLIM){cut++;return ''}shown++;const k=famKey(arr[0].l),h=arr[0],open=GOPEN.has(k);VROWS.push(h.l);
+      let o=resRow(h.l,Q,re,h.where,'',arr.length>1?`<button type="button" class="vg quiet" data-vg="${esc(k)}">${esc(open?tt('sürümleri gizle'):tt`+${arr.length-1} sürüm`)}</button>`:'',h);
+      if(open)for(const x of arr.slice(1)){VROWS.push(x.l);o+=resRow(x.l,Q,re,x.where,'vsub','',x)}return o};
+    if(!bk1)for(const arr of fams)html+=famRows(arr);
+    else{const B=new Map;for(const arr of fams){const v=bkVal(bk1,arr[0].l);if(!B.has(v))B.set(v,[]);B.get(v).push(arr)}
+      for(const [v,list] of bkSort(bk1,B)){const id=bk1+'\u0001'+v;html+=bkHead(bk1,v,list.length,fams.length,id,0);if(BKC.has(id))continue;
+        if(!bk2){for(const arr of list)html+=famRows(arr);continue}
+        const B2=new Map;for(const arr of list){const w=bkVal(bk2,arr[0].l);if(!B2.has(w))B2.set(w,[]);B2.get(w).push(arr)}
+        for(const [w,l2] of bkSort(bk2,B2)){const id2=id+'\u0002'+w;html+=bkHead(bk2,w,l2.length,list.length,id2,1);if(BKC.has(id2))continue;for(const arr of l2)html+=famRows(arr)}}}
+    if(cut)html+=moreRow(cut)}
+  VIS.srch=VROWS.slice();$('#bulkS').innerHTML=bulkBar();$('[data-selall=srch]').checked=!!VIS.srch.length&&VIS.srch.every(l=>SEL.has(l));
   $('#logB').innerHTML=html||`<tr><td colspan="6" class="empty">${esc(tt(D.log.length?'Sonuç yok. Kelimeyi kısaltmayı ya da bir filtreyi kaldırmayı dene.':'Arşiv boş. Kaydettiğin belgeler burada aranır.'))}</td></tr>`;
-  // filtre paneli
+  // kırılım özeti: tek boyutta dağılım, iki boyutta çapraz tablo
+  let bd='';if(bk1&&fams.length){const B=new Map;for(const arr of fams){const v=bkVal(bk1,arr[0].l);B.set(v,(B.get(v)||0)+1)}
+    if(!bk2){const arr=bkSort(bk1,[...B].map(([v,n])=>[v,{length:n}])).slice(0,14),mx=Math.max(...arr.map(x=>x[1].length));
+      bd=`<div class="bkd">`+arr.map(([v,{length:n}])=>`<button type="button" class="bkr" ${v?`data-bkf="${esc(bk1)}" data-v="${esc(v)}"`:'disabled'} title="${esc(bkLab(bk1,v))}"><span>${esc(bkLab(bk1,v))}</span><span class="bkbar"><i style="width:${Math.max(2,Math.round(n/mx*100))}%"></i></span><b>${n}</b><small>%${Math.round(n/fams.length*100)}</small></button>`).join('')+(B.size>14?`<div class="sm mut">${esc(tt`+${B.size-14} değer daha`)}</div>`:'')+`</div>`}
+    else{const C=new Map,X=new Map;for(const arr of fams){const a=bkVal(bk1,arr[0].l),b=bkVal(bk2,arr[0].l);C.set(b,(C.get(b)||0)+1);const k=a+'\u0001'+b;X.set(k,(X.get(k)||0)+1)}
+      const rows=bkSort(bk1,[...B].map(([v,n])=>[v,{length:n}])).slice(0,15),cols=bkSort(bk2,[...C].map(([v,n])=>[v,{length:n}])),cs=cols.slice(0,8),rest=cols.slice(8),mx=Math.max(1,...X.values());
+      const cell=(a,b,n)=>n?`<td><button type="button" class="xc" style="--a:${(.12+.88*n/mx).toFixed(2)}" ${a&&b?`data-bkf="${esc(bk1)}" data-v="${esc(a)}" data-bkf2="${esc(bk2)}" data-v2="${esc(b)}"`:''}>${n}</button></td>`:'<td class="z">·</td>';
+      bd=`<div class="scroll"><table class="xt"><thead><tr><th>${esc(tt(FXK[bk1][1]))} \\ ${esc(tt(FXK[bk2][1]))}</th>${cs.map(([v])=>`<th title="${esc(bkLab(bk2,v))}">${esc(bkLab(bk2,v))}</th>`).join('')}${rest.length?`<th>${esc(tt('Diğer'))}</th>`:''}<th>${esc(tt('Toplam'))}</th></tr></thead><tbody>`+
+        rows.map(([a,{length:n}])=>`<tr><th title="${esc(bkLab(bk1,a))}">${esc(bkLab(bk1,a))}</th>${cs.map(([b])=>cell(a,b,X.get(a+'\u0001'+b)||0)).join('')}${rest.length?`<td class="mut">${rest.reduce((s,[b])=>s+(X.get(a+'\u0001'+b)||0),0)||'·'}</td>`:''}<td><b>${n}</b></td></tr>`).join('')+
+        `<tr class="tot"><th>${esc(tt('Toplam'))}</th>${cs.map(([,{length:n}])=>`<td><b>${n}</b></td>`).join('')}${rest.length?`<td><b>${rest.reduce((s,[,{length:n}])=>s+n,0)}</b></td>`:''}<td><b>${fams.length}</b></td></tr></tbody></table></div>`+(B.size>15?`<div class="sm mut">${esc(tt`İlk 15 satır gösteriliyor (${B.size} değer).`)}</div>`:'')}}
+  $('#bkD').innerHTML=bd;$('#bkD').hidden=!bd;
+  // filtre paneli: sayılar belge (UDN) başına, sürümler tek sayılır
   let f=`<div class="fhd"><b>${esc(tt('Filtreler'))}</b>${fxActive()?`<button type="button" class="quiet more" data-fxclear="1">${esc(tt('Temizle'))}</button>`:''}</div>`;
   f+=`<h5>${esc(tt('Tarih'))}</h5><div class="fdr"><input type="date" id="fxFrom" value="${esc(FL.from)}" aria-label="${esc(tt('Başlangıç'))}"><input type="date" id="fxTo" value="${esc(FL.to)}" aria-label="${esc(tt('Bitiş'))}"></div><div class="fq">${[['7','Son 7 gün'],['m','Bu ay'],['y','Bu yıl'],['ly','Geçen yıl']].map(([k,l])=>`<button type="button" data-fxd="${k}">${esc(tt(l))}</button>`).join('')}</div>`;
-  for(const [k,title,fn] of FX){const m=new Map;for(const x of R0)if(passes(x.l,k)){const v=fn(x.l);if(v)m.set(v,(m.get(v)||0)+1)}
-    FL[k].forEach(v=>{if(!m.has(v))m.set(v,0)});if(!m.size)continue;const arr=[...m].sort((a,b)=>(FL[k].has(b[0])-FL[k].has(a[0]))||b[1]-a[1]||String(a[0]).localeCompare(b[0],LOC));const more=FMORE.has(k),sh=more?arr:arr.slice(0,6);
-    f+=`<h5>${esc(tt(title))}</h5>`+sh.map(([v,n])=>`<label class="fx"><input type="checkbox" data-fx="${k}" value="${esc(v)}"${FL[k].has(v)?' checked':''}>${k==='c'?cBadge(v):''}<span title="${esc(v)}">${esc(v)}</span><b>${n}</b></label>`).join('')+(arr.length>6?`<div class="fq"><button type="button" class="more" data-fxmore="${k}">${esc(more?tt('daha az'):tt`+${arr.length-6} daha`)}</button></div>`:'')}
+  const oneC=FL.c.size===1;
+  const FC={},FID=new Map;for(const [k] of FX)FC[k]=new Map;
+  R0.forEach((x,i)=>{const f=FA[i];if(f===2||f==='date')return;let fam=FID.get(x.l.no);if(fam===undefined)FID.set(x.l.no,fam=FID.size);
+    for(const [k] of FX){if(k==='ay'||f!==0&&f!==k)continue;const M=FC[k];for(const v of fxVals(k,x.l)){let s=M.get(v);if(!s)M.set(v,s=new Set);s.add(fam)}}});
+  for(const [k,title] of FX){if(k==='ay')continue;const m=new Map([...FC[k]].map(([v,st])=>[v,st.size]));
+    FL[k].forEach(v=>{if(!m.has(v))m.set(v,0)});FLX[k].forEach(v=>m.delete(v));if(!m.size&&!FLX[k].size)continue;
+    const arr=[...m].sort((a,b)=>(FL[k].has(b[0])-FL[k].has(a[0]))||(fxOrd(k)?String(b[0]).localeCompare(String(a[0])):b[1]-a[1])||String(a[0]).localeCompare(b[0],LOC)).slice(0,300),more=FMORE.has(k),q=FQ[k]||'';
+    f+=`<h5>${esc(tt(title))}</h5>`+(arr.length>8?`<div class="fdr1"><input class="fxq" data-fxq="${k}" value="${esc(q)}" placeholder="${esc(tt('Bu listede ara…'))}" aria-label="${esc(tt(title))}"></div>`:'')+`<div data-fxs="${k}">`+
+      [...FLX[k]].map(v=>`<div class="fx ex"><s title="${esc(fxLab(k,v))}">${esc(fxLab(k,v))}</s><button type="button" class="fxn" data-fxrm="${k}" data-x="1" data-v="${esc(v)}" title="${esc(tt('Hariç tutmayı kaldır'))}">×</button></div>`).join('')+
+      arr.map(([v,n],i)=>{const lab=fxLab(k,v),hid=!more&&!q&&i>=6&&!FL[k].has(v)||q&&!fold(lab).includes(fold(q));
+        return `<label class="fx" data-fxl="${esc(fold(lab))}"${hid?' hidden':''}><input type="checkbox" data-fx="${k}" value="${esc(v)}"${FL[k].has(v)?' checked':''}>${k==='c'?cBadge(v):''}<span title="${esc(k==='m'?v:lab)}">${esc(lab)}${k==='m'&&!oneC?`<small> · ${esc(String(v).split(' › ')[0])}</small>`:''}</span><b>${n}</b><button type="button" class="fxn" data-fxn="${k}" data-v="${esc(v)}" title="${esc(tt('Hariç tut'))}" aria-label="${esc(tt('Hariç tut'))}">−</button></label>`}).join('')+`</div>`+
+      (arr.length>6&&!q?`<div class="fq"><button type="button" class="more" data-fxmore="${k}">${esc(more?tt('daha az'):tt`+${arr.length-6} daha`)}</button></div>`:'')}
   $('#facets').innerHTML=f;
   if(PVL&&!$('#pv').hidden)renderPv()}
 let LASTQ=[];
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset?.fx){const s=FL[t.dataset.fx];t.checked?s.add(t.value):s.delete(t.value);renderSearch()}
   else if(t.id==='fxFrom'||t.id==='fxTo'){FL[t.id==='fxFrom'?'from':'to']=t.value;renderSearch()}
-  
+  else if(t.id==='bk1'||t.id==='bk2'){S[t.id]=t.value;if(t.id==='bk1'&&(!t.value||S.bk2===t.value))S.bk2='';BKC.clear();save('s',S);renderSearch()}
   else if(t.id==='clV'){S.clv=t.checked?'on':'off';save('s',S);renderSearch()}});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-dym],[data-fxclear],[data-fxmore],[data-fxd],[data-vg],[data-vgc]');if(!a)return;const x=a.dataset;
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset?.fxq)return;const k=t.dataset.fxq,q=fold(t.value);FQ[k]=t.value;
+  const box=document.querySelector(`[data-fxs="${k}"]`);if(!box)return;let i=0;box.querySelectorAll('label.fx').forEach(el=>{const ok=q?el.dataset.fxl.includes(q):(i<6||FMORE.has(k)||el.querySelector('input').checked);el.hidden=!ok;i++})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dym],[data-fxclear],[data-fxmore],[data-fxd],[data-vg],[data-vgc],[data-fxn],[data-fxrm],[data-bkt],[data-bkf]');if(!a)return;const x=a.dataset;
   if(x.dym!==undefined){$('#logQ').value=x.dym;history.replaceState(null,'',qHref(x.dym));renderSearch()}
-  else if(x.fxclear){FX.forEach(([k])=>FL[k].clear());FL.from=FL.to='';renderSearch()}
+  else if(x.fxclear){FX.forEach(([k])=>{FL[k].clear();FLX[k].clear()});FL.from=FL.to='';renderSearch()}
   else if(x.fxmore){FMORE.has(x.fxmore)?FMORE.delete(x.fxmore):FMORE.add(x.fxmore);renderSearch()}
+  else if(x.fxn){e.preventDefault();FL[x.fxn].delete(x.v);FLX[x.fxn].add(x.v);renderSearch()}
+  else if(x.fxrm){e.preventDefault();if(x.fxrm==='date'){FL.from=FL.to=''}else (x.x?FLX:FL)[x.fxrm].delete(x.v);renderSearch()}
+  else if(x.bkt!==undefined){BKC.has(x.bkt)?BKC.delete(x.bkt):BKC.add(x.bkt);renderSearch()}
+  else if(x.bkf){FLX[x.bkf].delete(x.v);FL[x.bkf].clear();FL[x.bkf].add(x.v);if(x.bkf2){FLX[x.bkf2].delete(x.v2);FL[x.bkf2].clear();FL[x.bkf2].add(x.v2)}renderSearch()}
   else if(x.fxd){const n=new Date(),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1,2)}-${pad(d.getDate(),2)}`,y=n.getFullYear();
     const r={'7':[new Date(n-6*864e5),n],m:[new Date(y,n.getMonth(),1),n],y:[new Date(y,0,1),n],ly:[new Date(y-1,0,1),new Date(y-1,11,31)]}[x.fxd];FL.from=iso(r[0]);FL.to=iso(r[1]);renderSearch()}
   else if(x.vg!==undefined){GOPEN.has(x.vg)?GOPEN.delete(x.vg):GOPEN.add(x.vg);renderSearch()}
@@ -2565,6 +2733,7 @@ const EN={
 "Önce kayıt klasörünü seç; ardından inceleme kaldığı yerden sürer.": "Choose the filing folder first; the review then continues where it left off.",
 "Bu numara mevcut bir müvekkille çakışıyor.": "This number clashes with an existing client."
 ,"Zümrüt": "Emerald", "Kâğıt": "Paper", "Grafit": "Graphite", "Bordo": "Burgundy", "{} · {} belge · {} müvekkil": "{} · {} documents · {} clients", "müvekkil:": "client:", "tür:": "type:", "taraf:": "party:", "tarih:2026-11": "date:2026-11", "önce:01.12.2026": "before:01.12.2026", "sonra:2026": "after:2026", "kasım 2026": "november 2026", "bu ay": "this month", "geçen hafta": "last week", "son 30 gün": "last 30 days", "kira": "kira", "Hisse Devri": "Hisse Devri","Düzenle": "Edit", "Müvekkili düzenle": "Edit client", "Matter'ı düzenle": "Edit matter", "Belgeyi düzenle": "Edit document", "Vazgeç": "Cancel", "Kaydet ve uygula": "Save and apply", "eski no ": "old no ", "ilk adı: ": "original name: ", "Müvekkil adı": "Client name", "Ad değişirse müvekkilin bütün belgeleri yeniden adlandırılır ve klasörü taşınır. Eski ad, diğer adlara eklenir. Kayıtlı başka bir müvekkilin adını yazarsan ikisi birleşir.": "If the name changes, all of the client’s documents are renamed and its folder is moved. The old name is added to the other names. Typing another known client’s name merges the two.", "Matter'daki bütün belgeler yeni ada ve klasöre taşınır. Başka bir müvekkile de aktarılabilir.": "All documents in the matter move to the new name and folder. It can also be moved to another client.", "“{}” ile birleştirilecek · {} belge taşınacak": "Will be merged into “{}” · {} documents move", "Yalnızca diğer adlar değişecek": "Only the other names change", "{} belge yeniden adlandırılacak · klasör: {}": "{} documents will be renamed · folder: {}", "{} belge → {}\\{}": "{} documents → {}\\{}", "Müvekkil ve matter boş olamaz.": "Client and matter cannot be empty.", "Tür boş olamaz, tarih 6 hane olmalı.": "Type cannot be empty; date must be 6 digits.", "Ad boş olamaz.": "Name cannot be empty.", "Değişiklik uygulandı.": "Change applied.", " {} dosya diskte bulunamadı; yalnızca kaydı güncellendi.": " {} files were not found on disk; only their records were updated.", "Uygulanamadı: ": "Could not apply: ", "{} eski kayıt yeni biçime çevriliyor…": "Converting {} old records to the new format…", "{} eski kayıt yeni biçime çevrildi (numara, ad ve klasör).": "{} old records converted to the new format (number, name and folder).", "Dönüştürme yarıda kaldı: ": "Conversion stopped: ","İndir":"Download","İndirildi: {}":"Downloaded: {}"};
+for(const [k,v] of Object.entries({"Matter durumu": "Matter status", "Karşı taraf": "Counterparty", "Ay": "Month", "Tümü": "All", " · {} sürüm": " · {} versions", "Kırılım": "Breakdown", "İkinci kırılım": "Second breakdown", "Yok": "None", "yalnız bunlar": "only these", "(boş)": "(empty)", "Diğer": "Other", "+{} değer daha": "+{} more values", "İlk 15 satır gösteriliyor ({} değer).": "Showing the first 15 rows ({} values).", "hariç": "excluded", "Hariç tut": "Exclude", "Hariç tutmayı kaldır": "Remove exclusion", "Bu listede ara…": "Search this list…", "Eşleşme: ": "Matched: ", "eş anlamlı: ": "synonym: ", "yazım toleransı": "typo tolerance", "kısmi eşleşme: {} kelime": "partial match: {} words", "müvekkil": "client", "matter": "matter", "tür/başlık": "type/title", "dosya adı": "file name", "taraf": "party", "eski ad": "old name", "metin": "text", "karşı taraf": "counterparty", "Bütün kelimeleri içeren belge yok; en çok kelimeyi içerenler gösteriliyor.": "No document contains every word; showing those with the most words.", "Filtreler {} belgeyi gizliyor.": "Filters are hiding {} documents.", "Veya ve önek": "Or and prefix", "Eş anlamlılar": "Synonyms", "Kırılım ve filtreler": "Breakdown and filters", "ikisinden birini içerenler;": "either of the two;", "kira ile başlayan kelimeler (kiralayan, kiracı…).": "words starting with kira (kiralayan, kiracı…).", "Türkçe ve İngilizce hukuk terimleri birlikte aranır:": "Turkish and English legal terms are searched together:", ". Belge türlerinin adları da eş anlamlı sayılır.": ". Document type names also count as synonyms.", "Belge türlerinin adları da eş anlamlı sayılır.": "Document type names also count as synonyms.", "Sonuçları müvekkil, matter, tür, karşı taraf, yıl, ay, yön gibi bir ya da iki boyutta grupla; iki boyutta çapraz tablo çıkar, hücreye tıklayınca o kesişim süzülür. Filtrede": "Group results by one or two dimensions such as client, matter, type, counterparty, year, month or direction; with two you get a cross table, and clicking a cell filters to that intersection. In the filters,", "o değeri hariç tutar. Sayılar belge başınadır; sürümler tek sayılır.": "excludes that value. Counts are per document; versions count once."}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"UDN belgeye yazılamadı; dosya olduğu gibi kaydedildi.": "Could not write the UDN into the document; the file was saved as is.", "E-posta açılamadı": "E-mail could not be opened", "Hazır": "Ready", "Kayıt kartı": "Record card", "başlık": "title", "kısaltma": "abbreviation", "dosya adı": "file name", "seçili klasörden": "from the selected folder", "dosya adında geçiyor": "appears in the file name", "MERSİS / vergi no eşleşti": "MERSİS / tax no matched", "e-postanın müvekkili": "client of the e-mail", "belge başlığında": "in the document title", "e-posta dosyası": "e-mail file", "seçili matter": "selected matter", "aynı tipteki son belge bu matter'da": "last document of this type is in this matter", "müvekkilin en son matter'ı": "client's most recent matter", "yeni matter önerisi": "new matter suggestion", "tür + karşı taraf + durum": "type + counterparty + status", "yalnızca tür": "type only", "tür + karşı taraf": "type + counterparty", "tür + durum": "type + status", "belge başlığından": "from the document title", "bu matter'da daha önce kullanıldı": "used before in this matter", "· diğer:": "· other:", "Öneriler:": "Suggestions:", "içerik okunuyor": "reading content", "müvekkil seçilmeli": "client needed", "müvekkil kesin değil": "client uncertain", "iki müvekkil arasında kararsız": "undecided between two clients", "tür bulunamadı": "type not found", "tür tahmini zayıf": "weak type guess", "yeni matter açılacak": "a new matter will be opened", "belge adı yok": "no document name", "tarih hatalı": "invalid date", "mükerrer": "duplicate", "Güven: yüksek": "Confidence: high", "Hazır belge yok.": "No documents are ready.", "sürümleri gizle": "hide versions", "Başlangıç": "From", "Bitiş": "To", "Görüntü": "Image", "aynı tip": "same type", "Taşı": "Move", "Klasörde göster": "Show in folder", "Eşleşen yerler": "Matches", "İçerik": "Content", "yalnızca ilk kısım": "first part only", "Yol kopyalandı. Windows Gezgini'nin adres çubuğuna yapıştır.": "Path copied. Paste it into the Windows Explorer address bar.", "UDN yazılamadı: ": "Could not write the UDN: ", "Sonuç yok.": "No results.", "Alt türler (TR/EN; ile ayır)": "Subtypes (TR/EN; separate with ;)", "Birleştir": "Merge", "İngilizce adı": "English name", "Soldan bir müvekkil seç ya da yeni müvekkil ekle.": "Pick a client on the left or add a new one.", "Kısa ad değişirse bütün belgeleri yeniden adlandırılır ve klasörü taşınır. MERSİS / vergi no belgede geçerse müvekkil kesin eşleşir.": "If the short name changes, all its documents are renamed and its folder is moved. If the MERSİS / tax no appears in a document, the client is matched for certain.", "Müvekkili sil": "Delete client", "Açılış": "Opened", "Karşı taraflar": "Counterparties", "ör. Yeni Yatırım": "e.g. Yeni Yatırım", "Adı / müvekkili": "Name / client", "Belgeleri müvekkil klasöründeki _Kapananlar altına taşır": "Moves the documents under _Kapananlar in the client folder", "Arşive taşı": "Move to archive", "_Kapananlar içinde": "in _Kapananlar", "Henüz matter yok.": "No matters yet.", "Yeni matter adı, ör. Proje Atlas": "New matter name, e.g. Project Atlas", "Karşı taraflar (virgülle)": "Counterparties (comma separated)", "Kısa ad boş olamaz.": "Short name cannot be empty.", "Değişen": "Changed", "Çıkarılan": "Removed", "Aynı": "Same", "Önceki sürümün metni okunamadı.": "Could not read the previous version's text.", "Paragraf düzeyinde fark bulunamadı.": "No paragraph-level differences found.", "Bu klasör diskte yok: ": "This folder is not on disk: ", "Klasörler": "Folders", "Kayıtlı": "Registered", "Kayıtsız": "Unregistered", "Kaydı sil": "Delete record", "Klasör boş.": "Folder is empty.", "Kontrol ediliyor…": "Checking…", "Düzelt": "Fix", "Klasörde aç": "Open in folder", "Zaman tüneli": "Timeline", "Bırak, dosyalansın": "Drop to file", "Dosya, klasör ya da Outlook e-postası bırakabilirsin": "You can drop files, folders or Outlook e-mails", "Bir müvekkil ya da matter satırının üstüne bırakırsan oraya dosyalanır.": "Drop onto a client or matter row to file it there.", "Ekran görüntüsü": "Screenshot", "Okuma durduruldu; okunanlar hazır, kalanları tek tek açabilirsin.": "Reading stopped; what was read is ready, open the rest one by one.", "üstten": "from parent", "üstten / içerikten": "from parent / content", "içerikten": "from content", "Aşağı kopyalamak için en az iki satır seç; ilk seçilinin değeri diğerlerine yazılır.": "Select at least two rows to fill down; the first selected row's value is copied to the others.", "Seçilmedi": "Not selected", "Gelen klasörüne erişim izni gerekli.": "Access to the inbox folder is needed.", "İzin ver": "Allow", "Getir ve dosyala": "Fetch and file", "metinden otomatik çıkarıldı, kontrol et": "extracted from the text automatically, please check", "Önce kayıt klasörüne erişim ver.": "Allow access to the records folder first.", "Bu matter'da taşınacak dosya yok.": "No files to move in this matter.", "önceki: {} {}": "previous: {} {}", "{} ile karşılaştır": "compare with {}", "Klasör adından · {} belge": "From folder name · {} documents", "Düzeltmenden öğrenildi · {} belge": "Learned from your correction · {} documents", "Hazırları onayla ({})": "Approve ready ({})", "{} tekrar eden ek atlandı": "{} duplicate attachments skipped", "{} belge okunuyor. Hazır olanları tek seferde onaylayabilir, ya da tabloda düzeltebilirsin.": "Reading {} documents. Approve the ready ones at once, or correct them in the table.", "Öğrenildi: {} ({} kez)": "Learned: {} ({} times)", "grup şirketi “{}” geçiyor": "group company “{}” appears", "içerikte {} kez geçiyor": "appears {} times in content", "dosya adında “{}”": "“{}” in file name", "geçiyor: {}": "mentions: {}", "{} hazır belge kaydedildi. {} belge kontrol bekliyor.": "{} ready documents saved. {} documents need checking.", "{} sonuç daha · göster": "{} more results · show", "+{} sürüm": "+{} versions", "içerik %{} benzer": "content {}% similar", "Sürümler ({})": "Versions ({})", "UDN yazıldı: {}": "UDN written: {}", "Arşivde tüm sonuçlar: “{}”": "All archive results: “{}”", "{} belge dosyalandı": "{} documents filed", "Geri alındı: {} belge. Dosyalar tekrar incelemede.": "Undone: {} documents. The files are back in review.", "“{}” tipi “{}” ile birleştirilsin mi? Belgeleri yeniden adlandırılır.": "Merge type “{}” into “{}”? Its documents will be renamed.", "{} belge · {} matter": "{} documents · {} matters", "Bu kimlik numarası “{}” müvekkilinde kayıtlı. Yine de kaydedilsin mi?": "This ID number is registered to client “{}”. Save anyway?", "“{}” zaten kayıtlı.": "“{}” is already registered.", "Matter açıldı: {}": "Matter opened: {}", "{} ile karşılaştırma": "Comparison with {}", "{} kayıt silinsin mi? Dosyaları zaten diskte yok.": "Delete {} records? Their files are already gone from disk.", "{} › {} matter'ına dosyalanır": "Files into matter {} › {}", "{} müvekkiline dosyalanır": "Files into client {}", "“{}” müvekkil olarak kaydet": "Register “{}” as client", "{} hazır": "{} ready", "{} kontrol": "{} to check", "{} okunuyor": "{} reading", "Seçilileri onayla ({})": "Approve selected ({})", "{} belge kaydedildi.": "{} documents saved.", " {} belge eksik bilgi nedeniyle kaydedilmedi.": " {} documents were not saved because of missing information.", "“{}” · erişim izni gerekli": "“{}” · access needed", "“{}” izleniyor · {} bekleyen": "Watching “{}” · {} waiting", "Gelen klasöründe {} yeni belge": "{} new documents in the inbox folder", "Gelen klasörü: {}": "Inbox folder: {}", "{} belge “{}\\_Kapananlar\\{}” altına taşınacak. Numaralar ve adlar değişmez.": "{} documents will be moved under “{}\\_Kapananlar\\{}”. Numbers and names stay the same.", "{} belge arşiv klasörüne taşındı.": "{} documents moved to the archive folder.", "Kayıtlar": "Records", "Klasör": "Folder", "Klasör tasnifi": "Folder classification", "Her klasöre bir kez müvekkil ve matter ver; altındaki tüm belgeler onu alır.": "Give each folder a client and matter once; every document under it takes them.", "Hazırları onayla": "Approve ready", "Aşağı kopyala (ilk seçilinin değeri):": "Fill down (first selected value):", "Seçilileri onayla": "Approve selected", "Dosya": "File", "Sürümleri grupla": "Group versions", "Madde görünümü": "Clause view", "önizle": "preview", "düzenle": "edit", "seç": "select", "hızlı arama": "quick search", "Sağlık kontrolü": "Health check", "Diskte olmayan kayıtları, Secretary dışından eklenmiş dosyaları, kurala uymayan adları, aynı numaralı kayıtları, boş matter'ları ve aynı içerikli dosyaları bulur.": "Finds records missing from disk, files added outside Secretary, names that break the rule, records sharing a number, empty matters and files with identical content.", "Gelen klasörü ve Outlook": "Inbox folder and Outlook", "İzlenen gelen klasörü": "Watched inbox folder", "Klasör seç": "Choose folder", "Bu klasöre düşen her belge (e-posta dahil) Secretary açıkken iki dakikada bir kontrol edilir; Belgeler sayfasında \"Getir ve dosyala\" çıkar. Dosyalanan özgün dosya klasördeki": "While Secretary is open, this folder is checked every two minutes for new documents (e-mails included); \"Fetch and file\" appears on the Documents page. After filing, the original file is moved into the folder's", "alt klasörüne taşınır.": "subfolder.", "Klasör adından müvekkil": "Client from folder name", "Açık": "On", "Kapalı": "Off", "Outlook'tan otomatik: Power Automate kurulumu (gelen ve giden)": "Automatic from Outlook: Power Automate setup (incoming and outgoing)", "adlı bir klasör aç ve OneDrive uygulamasıyla bilgisayarına eşitle.": "folder and sync it to your computer with the OneDrive app.", "Oluştur": "Create", "Otomatik bulut akışı": "Automated cloud flow", "Yeni bir e-posta geldiğinde (V3)": "When a new email arrives (V3)", "(Office 365 Outlook). Klasör: Gelen Kutusu. İsteğe bağlı:": "(Office 365 Outlook). Folder: Inbox. Optional:", "ile yalnızca müvekkil e-postalarını al.": "to take only client e-mails.", "Adım ekle:": "Add a step:", "E-postayı dışa aktar (V2)": "Export email (V2)", "(Export email). İleti Kimliği: tetikleyiciden": "(Export email). Message Id: from the trigger,", "İleti Kimliği": "Message Id", "Dosya oluştur": "Create file", "(OneDrive for Business). Klasör yolu:": "(OneDrive for Business). Folder path:", ". Dosya adı:": ". File name:", "ve sonuna": "followed by", ". Dosya içeriği: dışa aktarma adımının": ". File content: the export step's", "çıktısı. Ekler .eml dosyasının içinde gelir; Secretary onları kendisi ayırır.": "output. Attachments travel inside the .eml file; Secretary separates them itself.", "Giden e-postalar için akışı kopyala; tetikleyici klasörünü": "For outgoing e-mails, copy the flow; set the trigger folder to", "Gönderilmiş Öğeler": "Sent Items", "yap ve dosya adının başına": "and put this at the start of the file name:", "Secretary'de yukarıdaki": "In Secretary, use", "ile bilgisayarındaki": "above to pick the", "klasörünü seç. Bitti.": "folder on your computer. Done.", "Elle de olur: Outlook'tan e-postaları seçip Secretary penceresine sürükle ya da masaüstüne .msg olarak kaydedip bırak. E-posta içindeki e-postalar ve ekleri de açılır; aynı ek birden çok e-postada varsa bir kez alınır, imza görselleri atlanır.": "Manual works too: drag e-mails from Outlook into the Secretary window, or save them as .msg and drop them. E-mails inside e-mails and their attachments are opened too; an attachment found in several e-mails is taken once, signature images are skipped.", "Belge tipleri": "Document types", "Kategori › Tip › Alt tür. Her tipin Türkçe ve İngilizce adı var; arayüz dili hangisiyse dosya adına o yazılır. Anahtar kelime dosya adında ya da başlıkta geçerse tip kendiliğinden gelir. Ad değişince o tipteki belgeler yeniden adlandırılır.": "Category › Type › Subtype. Each type has a Turkish and an English name; the file name uses the interface language. If a keyword appears in the file name or title, the type is filled in automatically. When a name changes, documents of that type are renamed.", "Düzeltmelerden öğrenilenler": "Learned from corrections", "Onay ekranında bir öneriyi düzelttiğinde Secretary dosya adındaki kalıbı, içerikteki başlığı ya da kısaltmayı senin seçiminle eşleştirir. Aynı kalıp gelince doğrudan bu seçim önerilir.": "When you correct a suggestion on the review screen, Secretary links the file-name pattern, content title or abbreviation to your choice. The next time the same pattern appears, your choice is suggested directly.", "[Büro]-#78954-[v.1.0.]-Müvekkil-Belge adı-AAGGYY": "[Firm]-#78954-[v.1.0.]-Client-Document name-YYMMDD", "UDN'i Word belgesinin sol altına yaz": "Write the UDN at the bottom left of the Word document", "aç": "open", "arşivde tüm sonuçlar": "all archive results", "Önizleme": "Preview", "Ara…  Ctrl+K": "Search…  Ctrl+K", "Hızlı arama": "Quick search", "Müvekkil, matter, belge no ya da içerik…": "Client, matter, document no or content…", "Taraflar": "Parties", "Bedel": "Price", "Süre": "Term", "Uygulanacak hukuk": "Governing law", "Yetki / tahkim": "Jurisdiction / arbitration", "Kapanış": "Closing", "Fesih": "Termination", "Tahkim": "Arbitration", "mahkemeleri": "courts", "Okunuyor {}/{}": "Reading {}/{}", "Durdur": "Stop", "Okunuyor": "Reading", "Sırada": "Queued", "Kart": "Card", "Tablo": "Table", "Müvekkil olarak kaydet": "Register as client", "Belge özeti": "Document summary", "taraf: {}": "party: {}", "tip": "types", "+{} tip": "+{} types", "Kısa ad (klasör ve dosya adında)": "Short name (in folder and file names)", "Ticari unvan": "Trade name", "Rozet kodu": "Badge code", "Diğer adları, kısaltmalar": "Other names, abbreviations", "MERSİS no": "MERSİS no", "Vergi no": "Tax no", "Ticaret sicil no": "Trade registry no", "E-posta alan adı": "E-mail domain", "Grup şirketleri ve iştirakler": "Group companies and affiliates", "ör. Örnek Holding": "e.g. Örnek Holding", "ör. Örnek Holding Anonim Şirketi": "e.g. Örnek Holding Anonim Şirketi", "ör. ÖH": "e.g. ÖH", "virgülle ayır": "separate with commas", "belgede geçerse bu müvekkil seçilir": "if it appears in a document, this client is chosen", "16 hane": "16 digits", "10 hane": "10 digits", "Değişiklikleri kaydet": "Save changes", "Tür + karşı taraf + durum": "Type + counterparty + status", "Türkçe": "Turkish", "Yalnızca tür": "Type only", "Kapalı (belgede seçilir)": "Off (choose per document)", "Son 7 gün": "Last 7 days", "Bu ay": "This month", "Bu yıl": "This year", "Geçen yıl": "Last year", "Kapandı": "Closed", "Kayıt": "Saved", "İlk adı": "Original name", "Beklemede": "On hold", "Dosya adlarının başına yazılır:": "Written at the start of file names:", "Boş bırakırsan ad numarayla başlar. Büro adı ve dosya adı biçimi Ayarlar'dan her zaman değişir.": "Leave it empty and names start with the number. The firm name and file name format can always be changed in Settings.", "[Büro] #78954 [v.1.0.] Müvekkil-Belge adı-AAGGYY": "[Firm] #78954 [v.1.0.] Client-Document name-YYMMDD", "Dosya adı biçimi": "File name format", "Dosya adı şablonu": "File name template", "Alanlar:": "Fields:", "Boş kalan alan ayırıcısıyla birlikte düşer. {No} zorunlu.": "An empty field is dropped with its separator. {No} is required.", "Örnek:": "Example:", "Uygula ve eski dosyaları yeniden adlandır": "Apply and rename existing files", "Boşluklu": "With spaces", "Hep tire": "All hyphens", "Matter ile": "With matter", "Özel şablon": "Custom template", "Uygulanmadı": "Not applied", "Şablonda {No} olmalı.": "The template must contain {No}.", "Biçim değişecek ve {} kayıtlı belge yeni biçime göre yeniden adlandırılacak. Numaralar değişmez. Devam edilsin mi?": "The format will change and {} saved documents will be renamed to it. Numbers stay the same. Continue?", "Dosya adı biçimi değişti.": "File name format changed.", "Ayrı belge (yeni UDN)": "Separate document (new UDN)", "Aynı belgenin yeni sürümü: {} korunur": "New version of the same document: {} is kept", "Yeni numara verilecek": "A new number will be given", "{} {} zaten kayıtlı. Sürümü değiştir ya da “Ayrı belge” seç.": "{} {} is already saved. Change the version or choose “Separate document”.", "Aynı numara ve sürümdeki kayıtlar": "Records with the same number and version", "Farklı numaralı sürümler (tek UDN'de birleştirilebilir)": "Versions with different numbers (can be merged under one UDN)", "{} sürüm ilk sürümün numarasını alacak ve yeniden adlandırılacak. Eski numaralar “eski no” olarak aranabilir kalır. Devam edilsin mi?": "{} versions will take the first version's number and be renamed. Old numbers stay searchable as “old no”. Continue?", "aynı belge · yeni sürüm": "same document · new version", ". Boş kalan alan ayırıcısıyla birlikte düşer. {No} zorunlu.": ". An empty field is dropped with its separator. {No} is required.", ". Boş bırakırsan ad numarayla başlar. Büro adı ve dosya adı biçimi Ayarlar'dan her zaman değişir.": ". Leave it empty and names start with the number. The firm name and file name format can always be changed in Settings.", "Arama": "Search", "Belge ara": "Search documents", "Bu müvekkilde ara": "Search this client", "Arama'da aç": "Open in Search", "← tümü": "← all", "Belgeleri görmek için bir matter seç": "Pick a matter to see its documents", "sürüm": "versions", "Bu müvekkilde henüz matter yok. Belge dosyaladığında matter'lar burada görünür.": "No matters for this client yet. They appear here once you file documents.", "sonraki sürüm": "next version", "ara sürüm": "minor revision", "ilk sürüm": "first version", "addan": "from name", "seçili": "selected", "Elle yaz…": "Type manually…", "Seçildi": "Chosen", "Yön": "Direction", "Yön —": "Direction —", "[SNT] Giden": "[SNT] Sent", "Belirtilmedi": "Not set", "[SNT] Giden: bürodan gönderildi": "[SNT] Sent: from the firm", "Sunum nüshası": "Submission copy", ". Boş kalan alan ayırıcısıyla birlikte düşer. {No} zorunlu. {Yön} ([RCV] gelen / [SNT] giden / [SBM] sunulan) şablonda yoksa adın sonuna eklenir; seçilmemişse hiç görünmez.": ". An empty field is dropped with its separator. {No} is required. {Yön} (direction: [RCV] received / [SNT] sent / [SBM] submitted) is added at the end of the name if the template lacks it; it does not appear when not set.", "ör. 2.3": "e.g. 2.3", "Sürüm (elle)": "Version (manual)", "eski sürümleri gizle": "hide older versions", "+{} eski sürüm": "+{} older versions", "{} sürüm": "{} versions", "[RCV] Gelen": "[RCV] Received", "[SBM] Sunulan": "[SBM] Submitted", "[RCV] Gelen: müvekkil / karşı taraf": "[RCV] Received: client / counterparty", "[SBM] Sunulan: resmi makam / mahkeme": "[SBM] Submitted: authority / court", "Yön: [RCV] müvekkilden / karşı taraftan geldi · [SNT] bürodan gönderildi · [SBM] resmi makama / mahkemeye sunuldu": "Direction: [RCV] received from client / counterparty · [SNT] sent from the firm · [SBM] submitted to an authority / court", "Matter tipi": "Matter type", "Matter tipi seç": "Select matter type", "Matter no": "Matter no", "Rozet": "Badge", "+ Yeni müvekkil": "+ New client", "+ Yeni matter": "+ New matter", "@Müvekkil adı, ör. Örnek Holding": "@Client name, e.g. Örnek Holding", "Müvekkil adı, ör. Örnek Holding": "Client name, e.g. Örnek Holding", "Diğer adları (virgülle)": "Other names (comma separated)", "Kod, ör. ÖH": "Code, e.g. ÖH", "Müvekkili oluştur": "Create client", "Matter adı, ör. Proje Atlas": "Matter name, e.g. Project Atlas", "Matter'ı oluştur": "Create matter", "Müvekkil kodu": "Client code", "Aç": "Open", "Müvekkil oluşturuldu: {}": "Client created: {}", "Müvekkil sayfası": "Client page", "Bu müvekkile matter aç": "Open a matter for this client", "Önce kayıtlı bir müvekkil seç (yoksa “Yeni müvekkil” sekmesinden oluştur).": "Pick a registered client first (or create one in the “New client” tab).", "Matter adını yaz.": "Enter the matter name.", "Bu matter zaten var: {}": "This matter already exists: {}", "Matter oluşturuldu: {} · {}": "Matter created: {} · {}", "Matter sayfası": "Matter page", "Word'de açık belge": "Open Word document", "Bu belgeyi dosyala": "File this document", "Yeni belge": "New document", "Belge Word'den alınıyor…": "Getting the document from Word…", "Belge alınamadı: {}. Belgeyi bir kez kaydedip yeniden dene.": "Could not get the document: {}. Save it once and try again.", "Kaydedildi: {}\\{}": "Saved: {}\\{}", "Kayıt oluşturuldu: {}": "Record created: {}", "Yeni adı kopyala": "Copy new name", "UDN'i açık belgeye yaz": "Write UDN into the open document", "Açık belge, kaydedilen kopya değildir. Düzenlemeye devam edeceksen kayıt klasöründeki dosyayı aç.": "The open document is not the saved copy. To keep editing, open the file in the record folder.", "Bu Word sürümü klasöre doğrudan yazamıyor: Dosya › Farklı Kaydet ile müvekkil/matter klasörüne yeni adla kaydet.": "This Word version cannot write to the folder directly: use File › Save As to save it under the new name in the client/matter folder.", "Yeni ad kopyalandı.": "New name copied.", "UDN belgenin alt bilgisine yazıldı.": "UDN written into the document footer.", "UDN yazılamadı: {}": "Could not write the UDN: {}", "Kaldır": "Remove", "+ Klasör ekle": "+ Add folder", "Hepsini içeri al ({} klasör, {} belge)": "Import all ({} folders, {} documents)", "Vazgeç": "Cancel", "Klasör açılamadı: ": "Could not open the folder: ", "“{}” zaten eklendi.": "“{}” is already added.", "“{}” okunuyor…": "Reading “{}”…", "“{}” eklendi ({} belge). Başka klasör ekleyebilir ya da hepsini içeri alabilirsin.": "“{}” added ({} documents). Add another folder or import them all.", "Matter tipleri": "Matter types", "Matter'lara verilen tipler. İngilizce ad her yerde görünür, Türkçe ad Türkçe arayüzde yanına yazılır. Anahtar kelimeler matter adında geçerse tip kendiliğinden önerilir. Ad değişikliği bütün matter'lara yansır; silinen tipteki matter'ların tipi boşalır.": "Types given to matters. The English name is shown everywhere; the Turkish name is added beside it in the Turkish interface. If a keyword appears in a matter's name the type is suggested automatically. Renaming applies to all matters; matters of a deleted type lose their type.", "İngilizce ad": "English name", "Türkçe ad": "Turkish name", "Anahtar kelimeler": "Keywords", "Yukarı": "Up", "Aşağı": "Down", "Hiç matter tipi yok.": "No matter types.", "Yeni tip, ör. Securitisation": "New type, e.g. Securitisation", "Türkçe adı (isteğe bağlı)": "Turkish name (optional)", "Anahtar kelimeler (virgülle)": "Keywords (comma separated)", "Tip ekle": "Add type", "Silinen varsayılan tipleri geri ekle": "Restore deleted default types", "İngilizce ad boş olamaz.": "The English name cannot be empty.", "Bu tip zaten var.": "This type already exists.", "Matter tipi eklendi: {}": "Matter type added: {}", "“{}” silinsin mi? {} matter'ın tipi boşalacak.": "Delete “{}”? {} matters will lose their type.", "“{}” silinsin mi?": "Delete “{}”?", "+ Yeni tip…": "+ New type…", "Yeni matter tipinin adı (ör. Securitisation):": "Name of the new matter type (e.g. Securitisation):"}))if(EN[k]==null)EN[k]=v;
 function tt(s,...v){if(typeof s==='string')return LANG==='en'&&EN[s]!=null?EN[s]:s;
   const key=s.join('{}'),o=LANG==='en'&&EN[key]!=null?EN[key]:key;let i=0;return o.replace(/\{(\d*)\}/g,(m,n)=>String(v[n===''?i++:+n]??''))}
