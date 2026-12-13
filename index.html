@@ -455,15 +455,53 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
       <div class="cmbox"><div><b>Giden</b> <span class="rs">[SNT]</span></div><div class="sm mut" id="cmOutSt">Seçilmedi</div><div class="row" style="gap:6px"><button type="button" data-cm="pick-out">Klasör seç</button><button type="button" class="primary" data-cm="perm-out" id="cmPerm-out" hidden>İzin ver</button><button type="button" class="quiet" data-cm="off-out" id="cmOff-out" hidden>Kaldır</button></div></div>
     </div>
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" data-cm="scan">Şimdi tara</button><button type="button" data-cm="notif" id="cmNotifB" hidden>Masaüstü bildirimlerini aç</button><span class="sm mut" id="cmNotifS"></span></div>
-    <details class="pa" style="margin-top:10px"><summary>Outlook'tan otomatik: Power Automate kurulumu (gelen ve giden)</summary>
+    <details class="pa" style="margin-top:10px"><summary>Outlook'tan otomatik: klasik Outlook makrosu (gelen ve giden)</summary>
+      <p class="sm mut" style="margin:6px 0">Outlook her yeni e-postayı ve gönderdiğin her e-postayı ekleriyle birlikte .msg olarak iki klasöre kaydeder; Secretary buradan çeker. Klasik masaüstü Outlook gerekir (Yeni Outlook'ta makro yok) ve Outlook açıkken çalışır.</p>
       <ol class="sm">
-        <li>OneDrive'da <b>Secretary Gelen</b> adlı bir klasör aç ve OneDrive uygulamasıyla bilgisayarına eşitle.</li>
-        <li><a href="https://make.powerautomate.com" target="_blank" rel="noopener">Power Automate</a> → <b>Oluştur</b> → <b>Otomatik bulut akışı</b>. Tetikleyici: <b>Yeni bir e-posta geldiğinde (V3)</b> (Office 365 Outlook). Klasör: Gelen Kutusu. İsteğe bağlı: <i>Kimden</i> ya da <i>Konu filtresi</i> ile yalnızca müvekkil e-postalarını al.</li>
-        <li>Adım ekle: <b>E-postayı dışa aktar (V2)</b> (Export email). İleti Kimliği: tetikleyiciden <i>İleti Kimliği</i>.</li>
-        <li>Adım ekle: <b>Dosya oluştur</b> (OneDrive for Business). Klasör yolu: <span class="mono">/Secretary Gelen</span>. Dosya adı: <span class="mono">formatDateTime(utcNow(),'yyMMdd-HHmmss')</span> ve sonuna <span class="mono">.eml</span>. Dosya içeriği: dışa aktarma adımının <i>Body</i> çıktısı. Ekler .eml dosyasının içinde gelir; Secretary onları kendisi ayırır.</li>
-        <li>Giden e-postalar için OneDrive'da <b>Secretary Giden</b> klasörü aç. Akışı kopyala; tetikleyici klasörünü <b>Gönderilmiş Öğeler</b>, Dosya oluştur adımındaki klasörü <span class="mono">/Secretary Giden</span> yap.</li>
-        <li>Burada yukarıdan <b>Gelen</b> için <b>Secretary Gelen</b>, <b>Giden</b> için <b>Secretary Giden</b> klasörünü seç. Bitti.</li>
+        <li>Bilgisayarda <span class="mono">C:\Secretary\Gelen</span> ve <span class="mono">C:\Secretary\Giden</span> klasörlerini oluştur.</li>
+        <li>Outlook › <b>Dosya</b> › <b>Seçenekler</b> › <b>Güven Merkezi</b> › <b>Güven Merkezi Ayarları</b> › <b>Makro Ayarları</b> › <b>Tüm makrolar için bildirim</b> › Tamam.</li>
+        <li>Outlook'ta <b>Alt + F11</b>. Solda <b>Project1</b> › <b>Microsoft Outlook Objects</b> › <b>ThisOutlookSession</b>'a çift tıkla.</li>
+        <li>Aşağıdaki kodu <b>Kopyala</b> ile al, açılan boş pencereye yapıştır, <b>Ctrl + S</b> ile kaydet ve pencereyi kapat. Başka klasör kullanacaksan ilk satırlardaki iki yolu değiştir (sonundaki <span class="mono">\</span> kalsın).</li>
+        <li>Outlook'u kapatıp yeniden aç; makro uyarısı çıkarsa <b>Makroları etkinleştir</b>.</li>
+        <li>Kendine bir deneme e-postası at: biri Gelen'e, gönderdiğin kopya Giden'e düşmeli.</li>
+        <li>Burada yukarıdan <b>Gelen</b> için <span class="mono">C:\Secretary\Gelen</span>, <b>Giden</b> için <span class="mono">C:\Secretary\Giden</span> klasörünü seç. Bitti.</li>
       </ol>
+      <div class="row" style="margin:6px 0"><button type="button" id="copyVba">Kopyala</button><span class="sm mut">ThisOutlookSession için makro kodu</span></div>
+      <pre id="vbaCode" class="mono" style="max-height:260px;overflow:auto;font-size:12px;padding:10px;border:1px solid var(--rule);white-space:pre">Private WithEvents Giden As Outlook.Items
+Const GELEN_KLASOR = "C:\Secretary\Gelen\"
+Const GIDEN_KLASOR = "C:\Secretary\Giden\"
+
+Private Sub Application_Startup()
+    Set Giden = Session.GetDefaultFolder(olFolderSentMail).Items
+End Sub
+
+Private Sub Application_NewMailEx(ByVal EntryIDCollection As String)
+    Dim id As Variant, it As Object
+    For Each id In Split(EntryIDCollection, ",")
+        Set it = Session.GetItemFromID(id)
+        If TypeOf it Is Outlook.MailItem Then Kaydet it, GELEN_KLASOR
+    Next
+End Sub
+
+Private Sub Giden_ItemAdd(ByVal Item As Object)
+    If TypeOf Item Is Outlook.MailItem Then Kaydet Item, GIDEN_KLASOR
+End Sub
+
+Private Sub Kaydet(m As Outlook.MailItem, klasor As String)
+    Static n As Long
+    n = n + 1
+    On Error Resume Next
+    m.SaveAs klasor &amp; Format(Now, "yyyymmdd-hhnnss") &amp; "-" &amp; Format(n Mod 1000, "000") &amp; _
+        "-" &amp; Left(Temizle(m.Subject), 60) &amp; ".msg", olMSG
+End Sub
+
+Private Function Temizle(ByVal s As String) As String
+    Dim c As Variant
+    For Each c In Array("\", "/", ":", "*", "?", """", "&lt;", "&gt;", "|", vbTab, vbCr, vbLf)
+        s = Replace(s, c, " ")
+    Next
+    Temizle = Trim(s)
+End Function</pre>
       <p class="sm mut">Elle de olur: Outlook'tan e-postaları seçip Secretary penceresine sürükle ya da masaüstüne .msg olarak kaydedip bırak. E-posta içindeki e-postalar ve ekleri de açılır; aynı ek birden çok e-postada varsa bir kez alınır, imza görselleri atlanır.</p>
     </details>
   </div></div>
@@ -1627,6 +1665,7 @@ document.addEventListener('click',e=>{const t=e.target;
 $('#useNames').onclick=()=>root&&rootOk?say('Kayıt klasörü seçiliyken adla deneme kapalı; gerçek dosya ekle.'):addFiles($('#names').value.split('\n').map(s=>s.trim()).filter(Boolean).map(n=>({name:n,lm:Date.now(),demo:true})));
 $('#chooseRoot').onclick=chooseRoot;
 $('#startRev').onclick=()=>{const p=pending();if(p.length)openRev(p[0])};
+$('#copyVba').onclick=async()=>{say(await copyText($('#vbaCode').textContent)?tt('Makro kodu kopyalandı.'):tt('Kopyalanamadı; elle seç.'))};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#ps').textContent);say('Betik kopyalandı.')}catch(e){say('Kopyalanamadı; elle seç.')}};
 let sT;$('#logQ').oninput=()=>{clearTimeout(sT);SLIM=200;sT=setTimeout(()=>{history.replaceState(null,'',qHref($('#logQ').value));renderSearch()},120)};
 $('#sForm').onsubmit=e=>{e.preventDefault();renderSearch()};$('#sortQ').onchange=renderSearch;
@@ -2853,6 +2892,7 @@ const EN={
 "Önce kayıt klasörünü seç; ardından inceleme kaldığı yerden sürer.": "Choose the filing folder first; the review then continues where it left off.",
 "Bu numara mevcut bir müvekkille çakışıyor.": "This number clashes with an existing client."
 ,"Zümrüt": "Emerald", "Kâğıt": "Paper", "Grafit": "Graphite", "Bordo": "Burgundy", "{} · {} belge · {} müvekkil": "{} · {} documents · {} clients", "müvekkil:": "client:", "tür:": "type:", "taraf:": "party:", "tarih:2026-11": "date:2026-11", "önce:01.12.2026": "before:01.12.2026", "sonra:2026": "after:2026", "kasım 2026": "november 2026", "bu ay": "this month", "geçen hafta": "last week", "son 30 gün": "last 30 days", "kira": "kira", "Hisse Devri": "Hisse Devri","Düzenle": "Edit", "Müvekkili düzenle": "Edit client", "Matter'ı düzenle": "Edit matter", "Belgeyi düzenle": "Edit document", "Vazgeç": "Cancel", "Kaydet ve uygula": "Save and apply", "eski no ": "old no ", "ilk adı: ": "original name: ", "Müvekkil adı": "Client name", "Ad değişirse müvekkilin bütün belgeleri yeniden adlandırılır ve klasörü taşınır. Eski ad, diğer adlara eklenir. Kayıtlı başka bir müvekkilin adını yazarsan ikisi birleşir.": "If the name changes, all of the client’s documents are renamed and its folder is moved. The old name is added to the other names. Typing another known client’s name merges the two.", "Matter'daki bütün belgeler yeni ada ve klasöre taşınır. Başka bir müvekkile de aktarılabilir.": "All documents in the matter move to the new name and folder. It can also be moved to another client.", "“{}” ile birleştirilecek · {} belge taşınacak": "Will be merged into “{}” · {} documents move", "Yalnızca diğer adlar değişecek": "Only the other names change", "{} belge yeniden adlandırılacak · klasör: {}": "{} documents will be renamed · folder: {}", "{} belge → {}\\{}": "{} documents → {}\\{}", "Müvekkil ve matter boş olamaz.": "Client and matter cannot be empty.", "Tür boş olamaz, tarih 6 hane olmalı.": "Type cannot be empty; date must be 6 digits.", "Ad boş olamaz.": "Name cannot be empty.", "Değişiklik uygulandı.": "Change applied.", " {} dosya diskte bulunamadı; yalnızca kaydı güncellendi.": " {} files were not found on disk; only their records were updated.", "Uygulanamadı: ": "Could not apply: ", "{} eski kayıt yeni biçime çevriliyor…": "Converting {} old records to the new format…", "{} eski kayıt yeni biçime çevrildi (numara, ad ve klasör).": "{} old records converted to the new format (number, name and folder).", "Dönüştürme yarıda kaldı: ": "Conversion stopped: ","İndir":"Download","İndirildi: {}":"Downloaded: {}"};
+for(const [k,v] of Object.entries({"Outlook'tan otomatik: klasik Outlook makrosu (gelen ve giden)": "Automatic from Outlook: classic Outlook macro (incoming and outgoing)", "Outlook her yeni e-postayı ve gönderdiğin her e-postayı ekleriyle birlikte .msg olarak iki klasöre kaydeder; Secretary buradan çeker. Klasik masaüstü Outlook gerekir (Yeni Outlook'ta makro yok) ve Outlook açıkken çalışır.": "Outlook saves every new email and every email you send, with attachments, as .msg into two folders; Secretary picks them up from there. Requires classic desktop Outlook (the new Outlook has no macros) and works while Outlook is open.", "Bilgisayarda": "On the computer, create the", "ve": "and", "klasörlerini oluştur.": "folders.", "Outlook ›": "Outlook ›", "Dosya": "File", "Seçenekler": "Options", "Güven Merkezi": "Trust Center", "Güven Merkezi Ayarları": "Trust Center Settings", "Makro Ayarları": "Macro Settings", "Tüm makrolar için bildirim": "Notifications for all macros", "› Tamam.": "› OK.", "Outlook'ta": "In Outlook press", ". Solda": ". On the left double-click", "'a çift tıkla.": ".", "Aşağıdaki kodu": "Take the code below with", "ile al, açılan boş pencereye yapıştır,": ", paste it into the empty window,", "ile kaydet ve pencereyi kapat. Başka klasör kullanacaksan ilk satırlardaki iki yolu değiştir (sonundaki": "to save and close the window. To use other folders, change the two paths in the first lines (keep the trailing", "kalsın).": ").", "Outlook'u kapatıp yeniden aç; makro uyarısı çıkarsa": "Close and reopen Outlook; if a macro warning appears choose", "Makroları etkinleştir": "Enable macros", "Kendine bir deneme e-postası at: biri Gelen'e, gönderdiğin kopya Giden'e düşmeli.": "Send yourself a test email: one should land in Gelen, the sent copy in Giden.", "klasörünü seç. Bitti.": "folder. Done.", "ThisOutlookSession için makro kodu": "Macro code for ThisOutlookSession", "Makro kodu kopyalandı.": "Macro code copied.", "Kopyalanamadı; elle seç.": "Could not copy; select it by hand."}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"Correspondence": "Correspondence", "{} yeni yazışma geldi. Dosyalayalım mı?": "{} new emails arrived. File them?", "{} yeni yazışma": "{} new emails", "{} gelen, {} giden": "{} incoming, {} outgoing", "Dosyalayalım mı?": "File them?", "Hepsini dosyala": "File all", "Göster": "Show", "Sonra": "Later", "Dosyala": "File", "Yoksay": "Ignore", "Yeniden aç": "Reopen", "Yeniye al": "Back to new", "Geri al": "Undo", "{} belge kaydedildi": "{} documents filed", "Gelen": "Incoming", "Giden": "Outgoing", "okunamadı": "unreadable", "onay ekranında": "on the review screen", "Seçilmedi": "Not selected", "“{}” · erişim izni gerekli": "“{}” · permission needed", "“{}” okunamadı": "“{}” could not be read", "“{}” izleniyor · {} yeni": "Watching “{}” · {} new", "Masaüstü bildirimleri açık.": "Desktop notifications are on.", "Masaüstü bildirimleri tarayıcıda engelli.": "Desktop notifications are blocked in the browser.", "Yeni": "New", "Kuyrukta": "Queued", "Dosyalandı": "Filed", "Yoksayıldı": "Ignored", "_islendi klasörüne taşındı": "moved to the _islendi folder", "Önce yukarıdan gelen ve giden klasörlerini seç.": "First choose the incoming and outgoing folders above.", "Yeni yazışma yok. Klasörlere düşen e-postalar burada listelenir.": "No new emails. Emails that land in the folders are listed here.", "Burada bir şey yok.": "Nothing here.", "Seçilenleri dosyala ({})": "File selected ({})", "{} yeni · {} kuyrukta": "{} new · {} queued", "Gelen ve giden için farklı klasörler seç.": "Choose different folders for incoming and outgoing.", "{} klasörü: {}": "{} folder: {}", "{} yeni yazışma.": "{} new emails.", "E-postaların biriktiği iki klasörü tanımla. Secretary açıkken her dakika bakar; yeni e-posta ya da belge düşünce sorar. Gelenler": "Define the two folders where emails collect. While Secretary is open it checks every minute and asks when a new email or document arrives. Incoming items are filed as", ", gidenler": ", outgoing as", "olarak dosyalanır; dosyalanan özgün dosya klasördeki": "; the filed original is moved to the folder's", "alt klasörüne taşınır.": "subfolder.", "Klasör seç": "Choose folder", "İzin ver": "Allow", "Kaldır": "Remove", "Şimdi tara": "Scan now", "Masaüstü bildirimlerini aç": "Turn on desktop notifications", "Seçilenleri dosyala": "File selected", "Seçilenleri yoksay": "Ignore selected", "Yön": "Direction", "Kimden / Kime": "From / To", "Konu ve ekler": "Subject and attachments", "Müvekkil önerisi": "Suggested client", "Gelen, giden ve Outlook": "Incoming, outgoing and Outlook", "Gelen ve giden klasörleri": "Incoming and outgoing folders", "Correspondence Monitor'u aç": "Open Correspondence Monitor", "Giden e-postalar için OneDrive'da": "For outgoing email, create a", "klasörü aç. Akışı kopyala; tetikleyici klasörünü": "folder in OneDrive. Copy the flow; set the trigger folder to", ", Dosya oluştur adımındaki klasörü": "and the folder in the Create file step to", "yap.": ".", "Burada yukarıdan": "Above, choose", "için": "for", "klasörünü seç. Bitti.": "folder. Done."}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"UDN ile bul": "Find by UDN", "UDN sonuçları": "UDN results", "Numarayı yaz; Enter en güncel sürümü açar.": "Type the number; Enter opens the latest version.", "↑↓ seç · Enter aç": "↑↓ select · Enter open", "Bu numarada belge yok. Sıradaki no: {}": "No document with this number. Next no: {}", "{} sürüm": "{} versions"}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"tür": "type", "başlık": "title"}))if(EN[k]==null)EN[k]=v;

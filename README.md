@@ -40,13 +40,12 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 - Dosyalanan özgün dosya o klasörün `_islendi` alt klasörüne taşınır. **Yoksay** listeden düşürür, **Geri al** geri getirir.
 - Sekmeler: Yeni, Kuyrukta, Dosyalandı, Yoksayıldı. Durum tarayıcıda saklanır; yenilemede kaybolmaz.
 
-Outlook'tan otomatik akış (Power Automate):
-1. OneDrive'da **Secretary Gelen** klasörü aç ve OneDrive uygulamasıyla bilgisayarına eşitle.
-2. Power Automate › Oluştur › **Otomatik bulut akışı**. Tetikleyici: **Yeni bir e-posta geldiğinde (V3)** (Office 365 Outlook), klasör Gelen Kutusu. İsteğe bağlı Kimden / Konu filtresi.
-3. **E-postayı dışa aktar (V2)**: İleti Kimliği tetikleyiciden.
-4. **Dosya oluştur** (OneDrive for Business): klasör `/Secretary Gelen`, ad `formatDateTime(utcNow(),'yyMMdd-HHmmss')` + `.eml`, içerik dışa aktarma adımının Body çıktısı. Ekler .eml'in içindedir.
-5. Giden e-postalar için OneDrive'da **Secretary Giden** klasörü aç. Akışı kopyala; tetikleyici klasörünü **Gönderilmiş Öğeler**, Dosya oluştur adımındaki klasörü `/Secretary Giden` yap.
-6. Correspondence sekmesinde **Gelen** için Secretary Gelen, **Giden** için Secretary Giden klasörünü seç.
+Outlook'tan otomatik kayıt (klasik Outlook makrosu): Outlook her yeni e-postayı ve gönderilen her e-postayı ekleriyle birlikte `.msg` olarak iki klasöre kaydeder, Secretary buradan çeker. Klasik masaüstü Outlook gerekir (Yeni Outlook'ta makro yoktur) ve Outlook açıkken çalışır.
+1. `C:\Secretary\Gelen` ve `C:\Secretary\Giden` klasörlerini oluştur.
+2. Outlook › Dosya › Seçenekler › Güven Merkezi › Güven Merkezi Ayarları › Makro Ayarları › **Tüm makrolar için bildirim**.
+3. **Alt + F11** › Project1 › Microsoft Outlook Objects › **ThisOutlookSession**. Correspondence sekmesindeki makro kodunu **Kopyala** ile alıp yapıştır, Ctrl + S.
+4. Outlook'u yeniden aç, makroları etkinleştir, kendine deneme e-postası at.
+5. Correspondence sekmesinde Gelen için `C:\Secretary\Gelen`, Giden için `C:\Secretary\Giden` klasörünü seç.
 
 ## Word eklentisi
 Secretary, Word'ün içinde görev bölmesi olarak da çalışır: Giriş sekmesindeki **Secretary › Dosyala** düğmesi bölmeyi açar, **Bu belgeyi dosyala** açık belgeyi Word'den alır ve normal onay ekranına gönderir (müvekkil, matter, tip, sürüm ve yön tanıma; UDN; ad kuralı aynıdır). Onaydan sonra belge kayıt klasöründe `Müvekkil\Matter\` altına yeni adıyla yazılır. İstenirse **UDN'i açık belgeye yaz** ile numara açık belgenin alt bilgisine eklenir, **Yeni adı kopyala** ile ad panoya alınır.
