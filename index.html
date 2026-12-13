@@ -223,6 +223,12 @@ code{font:12px var(--mono);background:var(--panel2);border:1px solid var(--rule2
 .udnin{display:flex;align-items:center;border:1px solid var(--rule);background:var(--panel2);border-radius:2px}.udnin span{padding:0 4px 0 8px;font:500 14px var(--mono);color:var(--muted)}.udnin input{border:0;background:none;font:500 14px var(--mono);min-height:32px;padding:2px 6px 2px 0;width:100%}
 .udnr{display:grid;gap:1px;margin-top:6px}.udnr:empty{display:none}.udnr button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 6px;min-height:0;font-size:12px;color:var(--fg2);border-radius:2px}.udnr button.on,.udnr button:hover{background:var(--sel);color:var(--fg)}
 .udnr button b{font:500 12.5px var(--mono);color:var(--fg)}.udnr button small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.udnr button .dn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.udnbox #udnH{margin-top:6px}
+a.btn{display:inline-flex;align-items:center;padding:0 12px;min-height:30px;border:1px solid var(--rule);background:var(--panel2);color:var(--fg);text-decoration:none;border-radius:2px;font-size:13px}a.btn:hover{border-color:var(--accent)}
+.cmbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:8px 12px;border:1px solid var(--accent);background:var(--sel);font-size:13px;border-radius:2px}.cmbar>span{flex:1}.cmbar .btn,.cmbar button{min-height:28px}
+.cmboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.cmbox{border:1px solid var(--rule);background:var(--panel2);padding:10px 12px;display:grid;gap:6px;border-radius:2px}
+.cmtabs{display:inline-flex;gap:2px}.cmtabs button{border:0;background:none;padding:4px 10px;min-height:0;font:500 13px var(--sans);color:var(--muted);border-bottom:2px solid transparent;width:auto}.cmtabs button.on{color:var(--fg);border-bottom-color:var(--accent)}.cmtabs button b{font:500 11px var(--mono);margin-left:4px}
+.cmt .cmatt{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}.cmt .att{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--fg2);border:1px solid var(--rule2);padding:0 6px 0 0;border-radius:2px;max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cmt .who{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.cmt tr.sel td{background:var(--sel)}
 .srch{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:10px}.srch .panel{margin:0}
 #facets h5{margin:0;padding:8px 12px 4px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
 #facets button{display:flex;justify-content:space-between;width:100%;border:0;background:none;min-height:26px;padding:2px 12px;text-align:left;color:var(--fg2);font-size:12.5px}
@@ -353,6 +359,7 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
     <a href="#belgeler" data-v="belgeler"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Yükle ve dosyala <span class="badge" id="bDocs">0</span></a>
     <a href="#muvekkiller" data-v="muvekkiller"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-3-1.7-5.3-4-5.9"/></svg>Müvekkiller <span class="badge" id="bCli">0</span></a>
     <a href="#defter" data-v="defter"><svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg>Arama <span class="badge" id="bLog">0</span></a>
+    <a href="#yazisma" data-v="yazisma"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Correspondence <span class="badge" id="bCm" hidden>0</span></a>
     <a href="#kayitlar" data-v="kayitlar"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Kayıtlar</a>
     <a href="#klasor" data-v="klasor"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>Klasör</a>
     <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</a>
@@ -364,6 +371,7 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
 
 <div class="strip" id="strip"></div>
 
+<div class="cmbar" id="cmBar" role="status" hidden></div>
 <section class="view" id="v-ozet">
   <div class="panel" id="oNew"><div class="otabs" role="tablist"><button type="button" class="on" data-ot="c" role="tab">+ Yeni müvekkil</button><button type="button" data-ot="m" role="tab">+ Yeni matter</button></div>
     <div class="pb"><form class="ofm" id="ozC" autocomplete="off"><input id="ozCn" placeholder="Müvekkil adı, ör. Örnek Holding" aria-label="Müvekkil adı"><input id="ozCa" placeholder="Diğer adları (virgülle)" aria-label="Diğer adları"><input id="ozCc" placeholder="Kod, ör. ÖH" style="max-width:110px" aria-label="Müvekkil kodu"><button class="primary" type="submit">Müvekkili oluştur</button></form>
@@ -382,7 +390,6 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
 
 <section class="view" id="v-belgeler">
   <div class="inbar offbar" id="offBar" hidden><span>📄 <span>Word'de açık belge</span>: <b id="offName"></b></span><button type="button" class="primary" id="offGo">Bu belgeyi dosyala</button><span class="sm" id="offRes" style="flex-basis:100%"></span></div>
-  <div class="inbar" id="inboxBar" hidden></div>
   <div class="panel" id="setupP"><h2>Kayıt klasörü</h2><div class="pb setup" id="setup">
     <div><div class="fg2" id="setupTxt">Belgelerin kaydedileceği klasörü seç. Müvekkil ve matter klasörleri bunun içinde açılır; arşiv kaydı da bu klasöre yazılır, böylece numaralar hiç sıfırlanmaz.</div></div>
     <button class="primary" type="button" id="chooseRoot">Kayıt klasörünü seç</button></div></div>
@@ -440,6 +447,30 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
     <div class="panel"><h2><span id="resT">Sonuçlar</span><small><label class="cb" style="display:inline-flex;margin-right:10px" title="Türkçe/İngilizce eş anlamlı terimleri de ara (guarantee, kefalet…)"><input type="checkbox" id="synV">Eş anlamlılar</label><label class="cb" style="display:inline-flex;margin-right:10px"><input type="checkbox" id="clV">Madde görünümü</label><button type="button" class="quiet" id="copyLog">CSV kopyala</button></small></h2><div class="bkb"><label>Kırılım <select id="bk1" aria-label="Kırılım"></select></label><label><span aria-hidden="true">›</span> <select id="bk2" aria-label="İkinci kırılım"></select></label></div><div id="fxChips" class="qchips" hidden></div><div id="bkD" hidden></div><div id="dym"></div><div id="synH" class="synh" hidden></div><div class="scroll"><div id="bulkS"></div><table class="stack res"><thead><tr><th class="ck"><input type="checkbox" data-selall="srch" aria-label="Tümünü seç"></th><th>No</th><th>Belge</th><th>Tür · sürüm</th><th>Tarih</th><th></th></tr></thead><tbody id="logB"></tbody></table></div><div class="kh"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> önizle</span><span><kbd>D</kbd> indir</span><span><kbd>E</kbd> düzenle</span><span><kbd>X</kbd> seç</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> hızlı arama</span><span id="ftStat"></span></div></div></div>
 </section>
 
+<section class="view" id="v-yazisma">
+  <div class="panel"><h2><span>Correspondence Monitor</span><small id="cmSum"></small></h2><div class="pb">
+    <p class="sm mut" style="margin:0 0 10px">E-postaların biriktiği iki klasörü tanımla. Secretary açıkken her dakika bakar; yeni e-posta ya da belge düşünce sorar. Gelenler <span class="rs">[RCV]</span>, gidenler <span class="rs">[SNT]</span> olarak dosyalanır; dosyalanan özgün dosya klasördeki <span class="mono">_islendi</span> alt klasörüne taşınır.</p>
+    <div class="cmboxes">
+      <div class="cmbox"><div><b>Gelen</b> <span class="rs">[RCV]</span></div><div class="sm mut" id="cmInSt">Seçilmedi</div><div class="row" style="gap:6px"><button type="button" data-cm="pick-in">Klasör seç</button><button type="button" class="primary" data-cm="perm-in" id="cmPerm-in" hidden>İzin ver</button><button type="button" class="quiet" data-cm="off-in" id="cmOff-in" hidden>Kaldır</button></div></div>
+      <div class="cmbox"><div><b>Giden</b> <span class="rs">[SNT]</span></div><div class="sm mut" id="cmOutSt">Seçilmedi</div><div class="row" style="gap:6px"><button type="button" data-cm="pick-out">Klasör seç</button><button type="button" class="primary" data-cm="perm-out" id="cmPerm-out" hidden>İzin ver</button><button type="button" class="quiet" data-cm="off-out" id="cmOff-out" hidden>Kaldır</button></div></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" data-cm="scan">Şimdi tara</button><button type="button" data-cm="notif" id="cmNotifB" hidden>Masaüstü bildirimlerini aç</button><span class="sm mut" id="cmNotifS"></span></div>
+    <details class="pa" style="margin-top:10px"><summary>Outlook'tan otomatik: Power Automate kurulumu (gelen ve giden)</summary>
+      <ol class="sm">
+        <li>OneDrive'da <b>Secretary Gelen</b> adlı bir klasör aç ve OneDrive uygulamasıyla bilgisayarına eşitle.</li>
+        <li><a href="https://make.powerautomate.com" target="_blank" rel="noopener">Power Automate</a> → <b>Oluştur</b> → <b>Otomatik bulut akışı</b>. Tetikleyici: <b>Yeni bir e-posta geldiğinde (V3)</b> (Office 365 Outlook). Klasör: Gelen Kutusu. İsteğe bağlı: <i>Kimden</i> ya da <i>Konu filtresi</i> ile yalnızca müvekkil e-postalarını al.</li>
+        <li>Adım ekle: <b>E-postayı dışa aktar (V2)</b> (Export email). İleti Kimliği: tetikleyiciden <i>İleti Kimliği</i>.</li>
+        <li>Adım ekle: <b>Dosya oluştur</b> (OneDrive for Business). Klasör yolu: <span class="mono">/Secretary Gelen</span>. Dosya adı: <span class="mono">formatDateTime(utcNow(),'yyMMdd-HHmmss')</span> ve sonuna <span class="mono">.eml</span>. Dosya içeriği: dışa aktarma adımının <i>Body</i> çıktısı. Ekler .eml dosyasının içinde gelir; Secretary onları kendisi ayırır.</li>
+        <li>Giden e-postalar için OneDrive'da <b>Secretary Giden</b> klasörü aç. Akışı kopyala; tetikleyici klasörünü <b>Gönderilmiş Öğeler</b>, Dosya oluştur adımındaki klasörü <span class="mono">/Secretary Giden</span> yap.</li>
+        <li>Burada yukarıdan <b>Gelen</b> için <b>Secretary Gelen</b>, <b>Giden</b> için <b>Secretary Giden</b> klasörünü seç. Bitti.</li>
+      </ol>
+      <p class="sm mut">Elle de olur: Outlook'tan e-postaları seçip Secretary penceresine sürükle ya da masaüstüne .msg olarak kaydedip bırak. E-posta içindeki e-postalar ve ekleri de açılır; aynı ek birden çok e-postada varsa bir kez alınır, imza görselleri atlanır.</p>
+    </details>
+  </div></div>
+  <div class="panel"><h2><span class="cmtabs" id="cmTabs"></span><small><button type="button" class="primary" id="cmAllF" hidden>Hepsini dosyala</button> <button type="button" id="cmSelF" disabled>Seçilenleri dosyala</button> <button type="button" class="quiet" id="cmSelI" disabled>Seçilenleri yoksay</button></small></h2>
+    <div class="scroll"><table class="stack cmt"><thead><tr><th class="ck"><input type="checkbox" data-cmsa="1" aria-label="Tümünü seç"></th><th>Yön</th><th>Tarih</th><th>Kimden / Kime</th><th>Konu ve ekler</th><th>Müvekkil önerisi</th><th></th></tr></thead><tbody id="cmB"></tbody></table></div></div>
+</section>
+
 <section class="view" id="v-kayitlar">
   <div class="recx"><aside class="panel"><h2><span>Müvekkiller</span></h2><div class="pb" style="padding:8px"><input id="recQ" placeholder="Müvekkil ara…" aria-label="Müvekkil ara"></div><div class="mlist" id="recL"></div></aside>
   <div class="panel"><div class="pb" id="recF"></div></div></div>
@@ -476,21 +507,10 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
   <div class="panel"><h2>Numara mantığı</h2><div class="pb">
     <p class="fg2" style="margin:0 0 10px">Her belgeye büro genelinde tek ve sıralı bir numara verilir, ör. <span class="mono">78954</span>. Numarada müvekkil ya da matter parçası yoktur; klasörler müvekkil ve matter adıyla açılır: <span class="mono">Müvekkil \ Matter adı</span>. Mevcut kayıtlarına uymak için başlangıç numarasını ver.</p>
     <div class="set"><span class="fg2">Sıradaki belge no</span><input id="nextDoc" type="number" min="1" style="max-width:160px"></div></div></div>
-  <div class="panel"><h2>Gelen klasörü ve Outlook</h2><div class="pb">
-    <div class="set"><span class="fg2">İzlenen gelen klasörü</span><span class="row" style="gap:6px"><span class="sm mut" id="inboxSt">Seçilmedi</span><button type="button" data-inbox="pick">Klasör seç</button><button type="button" class="quiet" data-inbox="off">Kapat</button></span></div>
-    <p class="sm mut" style="margin:6px 0">Bu klasöre düşen her belge (e-posta dahil) Secretary açıkken iki dakikada bir kontrol edilir; Belgeler sayfasında "Getir ve dosyala" çıkar. Dosyalanan özgün dosya klasördeki <span class="mono">_islendi</span> alt klasörüne taşınır.</p>
+  <div class="panel"><h2>Gelen, giden ve Outlook</h2><div class="pb">
+    <div class="set"><span class="fg2">Gelen ve giden klasörleri</span><a class="btn" href="#yazisma">Correspondence Monitor'u aç</a></div>
     <div class="set"><span class="fg2">Klasör adından müvekkil</span><div class="seg" id="foldSeg"><label><input type="radio" name="fold" value="on"> Açık</label><label><input type="radio" name="fold" value="off"> Kapalı</label></div></div>
-    <details class="pa"><summary>Outlook'tan otomatik: Power Automate kurulumu (gelen ve giden)</summary>
-      <ol class="sm">
-        <li>OneDrive'da <b>Secretary Gelen</b> adlı bir klasör aç ve OneDrive uygulamasıyla bilgisayarına eşitle.</li>
-        <li><a href="https://make.powerautomate.com" target="_blank" rel="noopener">Power Automate</a> → <b>Oluştur</b> → <b>Otomatik bulut akışı</b>. Tetikleyici: <b>Yeni bir e-posta geldiğinde (V3)</b> (Office 365 Outlook). Klasör: Gelen Kutusu. İsteğe bağlı: <i>Kimden</i> ya da <i>Konu filtresi</i> ile yalnızca müvekkil e-postalarını al.</li>
-        <li>Adım ekle: <b>E-postayı dışa aktar (V2)</b> (Export email). İleti Kimliği: tetikleyiciden <i>İleti Kimliği</i>.</li>
-        <li>Adım ekle: <b>Dosya oluştur</b> (OneDrive for Business). Klasör yolu: <span class="mono">/Secretary Gelen</span>. Dosya adı: <span class="mono">formatDateTime(utcNow(),'yyMMdd-HHmmss')</span> ve sonuna <span class="mono">.eml</span>. Dosya içeriği: dışa aktarma adımının <i>Body</i> çıktısı. Ekler .eml dosyasının içinde gelir; Secretary onları kendisi ayırır.</li>
-        <li>Giden e-postalar için akışı kopyala; tetikleyici klasörünü <b>Gönderilmiş Öğeler</b> yap ve dosya adının başına <span class="mono">giden-</span> ekle.</li>
-        <li>Secretary'de yukarıdaki <b>Klasör seç</b> ile bilgisayarındaki <b>Secretary Gelen</b> klasörünü seç. Bitti.</li>
-      </ol>
-      <p class="sm mut">Elle de olur: Outlook'tan e-postaları seçip Secretary penceresine sürükle ya da masaüstüne .msg olarak kaydedip bırak. E-posta içindeki e-postalar ve ekleri de açılır; aynı ek birden çok e-postada varsa bir kez alınır, imza görselleri atlanır.</p>
-    </details></div></div>
+</div></div>
   <div class="panel"><h2>Belge tipleri</h2><div class="pb"><p class="sm mut" style="margin:0 0 8px">Kategori › Tip › Alt tür. Her tipin Türkçe ve İngilizce adı var; arayüz dili hangisiyse dosya adına o yazılır. Anahtar kelime dosya adında ya da başlıkta geçerse tip kendiliğinden gelir. Ad değişince o tipteki belgeler yeniden adlandırılır.</p><div id="taxEd"></div></div></div>
   <div class="panel"><h2>Matter tipleri</h2><div class="pb"><p class="sm mut" style="margin:0 0 8px">Matter'lara verilen tipler. İngilizce ad her yerde görünür, Türkçe ad Türkçe arayüzde yanına yazılır. Anahtar kelimeler matter adında geçerse tip kendiliğinden önerilir. Ad değişikliği bütün matter'lara yansır; silinen tipteki matter'ların tipi boşalır.</p><div id="mtyEd"></div></div></div>
   <div class="panel"><h2>Düzeltmelerden öğrenilenler</h2><div class="pb"><p class="sm mut" style="margin:0 0 8px">Onay ekranında bir öneriyi düzelttiğinde Secretary dosya adındaki kalıbı, içerikteki başlığı ya da kısaltmayı senin seçiminle eşleştirir. Aynı kalıp gelince doğrudan bu seçim önerilir.</p><div class="list rulel" id="rules"></div></div></div>
@@ -773,7 +793,7 @@ function draftFor(i){
   else if(!r.client||S.fold!=='off'){const g=S.fold==='off'?null:folderGuess(files[i].rel);if(g&&(!r.client||fold(r.client.n)!==fold(g.c))){d.client=g.c;d.cSrc='folder';d.fGuess=g;const mk=D.matters[fold(g.c)+'|'+fold(g.m)];if(g.m&&mk&&mk.st!=='kapali'){d.matter=mk.n;d.mEdited=false;d.mSrc='folder';d.proj=!!mk.proj;d.fM=true}}}
   if(!d.mEdited&&!d.fM){if(d.client&&d.type){const s=suggestMatter(d,mtext(files[i]));d.matter=s.m;d.proj=s.p;d.mSrc=s.src}else{d.matter='';d.proj=!!r.type?.p}}
   const FN0=' '+fold(files[i].name.replace(/\.[^.]*$/,''))+' ';d.cat=r.type?.cat||'';d.sub=subOf(r.type,FN0);d.role='';d.burn=S.udn==='on'&&/\.docx$/i.test(files[i].name);
-  d.st=stOf(FN0)||(r.isB&&S.ver==='party'?stLbl(STS[1]):'');d.rs=rsOf(FN0)||(d.st===stLbl(STS[4])?'SBM':r.isB?'RCV':'');d.cps=[];d.keys=keysOf(files[i]);applyLearn(d,files[i]);snapOrig(d);
+  d.st=stOf(FN0)||(r.isB&&S.ver==='party'?stLbl(STS[1]):'');d.rs=rsOf(FN0)||(d.st===stLbl(STS[4])?'SBM':r.isB?'RCV':'');{const cr=files[i].crs||files[i].from?.crs;if(cr&&!rsOf(FN0)&&d.st!==stLbl(STS[4]))d.rs=cr}d.cps=[];d.keys=keysOf(files[i]);applyLearn(d,files[i]);snapOrig(d);
   return drafts[i]=d;
 }
 
@@ -795,7 +815,9 @@ function decBytes(u8,cs){cs=(cs||'utf-8').toLowerCase().replace(/^(iso-8859-9|la
 const bin=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255);
 const qp=s=>bin(s.replace(/=\r?\n/g,'').replace(/=([0-9A-F]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))));
 const b64=s=>{try{return bin(atob(s.replace(/[^A-Za-z0-9+/=]/g,'')))}catch(e){return new Uint8Array()}};
-const words=v=>(v||'').replace(/\?=\s+=\?/g,'?==?').replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi,(m,cs,e,t)=>decBytes(e.toUpperCase()==='B'?b64(t):qp(t.replace(/_/g,' ')),cs));
+const W1252='€\x81‚ƒ„…†‡ˆ‰Š‹Œ\x8dŽ\x8f\x90‘’“”•–—˜™š›œ\x9džŸ';
+const u8h=v=>{if(!/[^\x00-\x7f]/.test(v))return v;try{return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(v,c=>{let n=c.charCodeAt(0);if(n>255){n=W1252.indexOf(c);if(n<0)throw 0;n+=128}return n}))}catch(e){return v}};
+const words=v=>u8h(v||'').replace(/\?=\s+=\?/g,'?==?').replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi,(m,cs,e,t)=>decBytes(e.toUpperCase()==='B'?b64(t):qp(t.replace(/_/g,' ')),cs));
 function heads(h){const o={};h.replace(/\r?\n[ \t]+/g,' ').split(/\r?\n/).forEach(l=>{const i=l.indexOf(':');if(i>0)o[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim()});return o}
 const param=(v,k)=>{v=v||'';let m=v.match(new RegExp(k+"\\*=([^']*)'[^']*'([^;]+)",'i'));if(m)return decBytes(bin(unescape(m[2].trim())),m[1]);
   m=v.match(new RegExp(k+'\\s*=\\s*("([^"]*)"|[^;\\s]+)','i'));return m?words(m[2]??m[1]):''};
@@ -1027,7 +1049,7 @@ async function confirmRev(batch){
       let blob=await blobOf(f);if(!blob)throw new Error('Dosya içeriği okunamadı');
       if(d.burn&&/\.docx$/i.test(f.name)){try{blob=await burnUdn(blob,udn(n.no));d.burned=true}catch(e){say(tt('UDN belgeye yazılamadı; dosya olduğu gibi kaydedildi.'))}}
       const w=await (await md.getFileHandle(finalName,{create:true})).createWritable();await w.write(blob);await w.close();written=true;
-      if(f.inbox&&INBOX)await inboxDone(f);else if(S.mode==='move'&&f.h&&f.parent)try{await f.parent.removeEntry(f.name)}catch(e){}
+      if(f.cm||f.from?.cm)await cmDone(f);else if(S.mode==='move'&&f.h&&f.parent)try{await f.parent.removeEntry(f.name)}catch(e){}
       if(f.inPlace&&!(fold(f.inPlace.dir)===fold(x.cDir+'\\'+x.mDir)&&f.inPlace.name===finalName))try{await (await dirAt(f.inPlace.dir,false)).removeEntry(f.inPlace.name)}catch(e){}
       KTREE=null;
     }
@@ -1053,7 +1075,7 @@ $('#revBack').onclick=()=>{const prev=files.map((f,i)=>i).filter(i=>i<cur&&!file
 $('#revClose').onclick=()=>rev.close();
 
 /* ---------- views ---------- */
-const VIEWS=['ozet','belgeler','muvekkiller','defter','kayitlar','klasor','ayarlar'];
+const VIEWS=['ozet','belgeler','muvekkiller','defter','yazisma','kayitlar','klasor','ayarlar'];
 let RT={v:'ozet',c:'',m:''};
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v=h.split(/[?/]/)[0];const pv0=RT?.v;RT={v:'ozet',c:'',m:''};
   if(v==='muvekkil'){const [,c,m]=location.hash.slice(1).split('/');RT={v:'muvekkiller',c:decodeURIComponent(c||''),m:decodeURIComponent(m||'')};v='muvekkiller'}
@@ -1098,7 +1120,7 @@ function render(){TBLC=null;
     <td>${f.done?`<div class="new">${esc(f.done.name)}</div><div class="path">${esc(f.done.dir)}</div>`:''}</td></tr>`).join(''):`<tr><td colspan="4" class="mut" style="padding:14px 12px">${esc(tt('Belge eklediğinde burada listelenir.'))}</td></tr>`;
   const un=D.log.filter(l=>!l.ok);$('#psBox').hidden=!un.length||FS;$('#ps').textContent=script(un);
   document.querySelectorAll('[name=qv]').forEach(r=>r.checked=r.value===(S.qv||'card'));document.querySelectorAll('[name=fold]').forEach(r=>r.checked=r.value===(S.fold||'on'));
-  $('#qvSeg').hidden=pending().length<2;renderCls();renderGrid();inboxUI();
+  $('#qvSeg').hidden=pending().length<2;renderCls();renderGrid();
   tick();renderViews();
 }
 const FONTS={fBody:['IBM Plex Sans','Inter','Source Sans 3','Roboto','Lato','Work Sans','Nunito Sans','Montserrat'],fHead:['Source Serif 4','Playfair Display','EB Garamond','Libre Baskerville','Cormorant Garamond','Lora','IBM Plex Sans','Inter'],fMono:['IBM Plex Mono','JetBrains Mono','Roboto Mono','Source Code Pro']};
@@ -1554,6 +1576,8 @@ function renderViews(){TBLC=null;
   if(on('ozet'))renderOzet();
   if(on('muvekkiller'))renderClients();
   if(on('defter'))renderSearch();
+  if(on('yazisma'))cmUI();
+  if(typeof cmNotify==='function')try{cmNotify()}catch(e){}
   if(on('kayitlar'))renderRecs();
   if(on('klasor'))renderKlasor();
   if(PVL&&!$('#pv').hidden){if(D.log.includes(PVL))renderPv();else closePv()}
@@ -2353,19 +2377,88 @@ async function expandMail(list){const out=[],seen=new Set;const add=async(f,dept
   for(const f of list)await add(f,0);return out}
 function domClient(M){const ds=String((M.from||'')+' '+(M.to||'')).toLowerCase().match(/@([a-z0-9.-]+\.[a-z]{2,})/g)||[];for(const d of ds){const dom=d.slice(1);const c=D.clients.find(c=>c.dom&&(dom===c.dom||dom.endsWith('.'+c.dom)));if(c)return c}return null}
 
-/* ---------- izlenen gelen klasörü ---------- */
-let INBOX=null,inboxN=0;
-async function inboxScan(){if(!INBOX)return;try{if(await INBOX.queryPermission({mode:'readwrite'})!=='granted'){inboxN=-1;return inboxUI()}const L=(await walk(INBOX)).filter(x=>!/^_islendi\\/.test(x.rel));inboxN=L.length;inboxScan.L=L}catch(e){inboxN=-1}inboxUI()}
-function inboxUI(){const t=$('#inboxBar'),st=$('#inboxSt');if(st)st.textContent=INBOX?(inboxN<0?tt`“${INBOX.name}” · erişim izni gerekli`:tt`“${INBOX.name}” izleniyor · ${inboxN} bekleyen`):tt('Seçilmedi');
-  if(!t)return;t.hidden=!INBOX||!inboxN;t.innerHTML=inboxN<0?`${esc(tt('Gelen klasörüne erişim izni gerekli.'))} <button type="button" data-inbox="perm">${esc(tt('İzin ver'))}</button>`:`📥 ${esc(tt`Gelen klasöründe ${inboxN} yeni belge`)} <button type="button" class="primary" data-inbox="get">${esc(tt('Getir ve dosyala'))}</button>`}
-async function inboxPick(){try{const h=await showDirectoryPicker({id:'secretary-inbox',mode:'readwrite'});INBOX=h;await idb('put',h,'inbox');await inboxScan();say(tt`Gelen klasörü: ${h.name}`)}catch(e){if(e.name!=='AbortError')say(tt('Klasör seçilemedi: ')+e.message)}}
-async function inboxDone(f){try{const dst=await INBOX.getDirectoryHandle('_islendi',{create:true}),blob=await blobOf(f);const w=await (await dst.getFileHandle(f.name,{create:true})).createWritable();await w.write(blob);await w.close();await f.parent.removeEntry(f.name)}catch(e){}}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-inbox]');if(!b)return;const k=b.dataset.inbox;
-  if(k==='pick')return inboxPick();if(k==='off'){INBOX=null;await idb('put',null,'inbox');inboxN=0;return inboxUI()}
-  if(k==='perm'){if(await INBOX.requestPermission({mode:'readwrite'})==='granted')inboxScan();return}
-  if(k==='get'){await inboxScan();const L=(inboxScan.L||[]).map(x=>({...x,inbox:true}));if(L.length)addFiles(L)}});
-setInterval(()=>{if(INBOX&&document.visibilityState==='visible')inboxScan()},120000);
-(async()=>{if(!FS)return;const h=await idb('get',null,'inbox');if(h){INBOX=h;inboxScan()}})();
+/* ---------- Correspondence Monitor: gelen [RCV] ve giden [SNT] klasörleri ---------- */
+const CMB={in:null,out:null},CMST={in:'',out:''},CMM=new Map,CMSEL=new Set;let CMI=[],CMTAB='new',CMBUSY=false,CMLAST=-1,CMSEEN=false;
+let INBOX=null;
+const cmL=()=>S.cmL||(S.cmL={});
+const cmKey=(box,f)=>box+'|'+f.rel+'|'+f.lm;
+const cmSt=f=>cmL()[f.cm]?.st||'new';
+const cmNew=()=>CMI.filter(f=>cmSt(f)==='new');
+function cmMark(key,st,extra){if(!key)return;const L=cmL(),o=L[key]||{};L[key]={...o,...extra,st,at:Date.now()};
+  const ks=Object.keys(L);if(ks.length>3000)ks.sort((a,b)=>(L[a].at||0)-(L[b].at||0)).slice(0,ks.length-3000).forEach(k=>delete L[k]);save('s',S)}
+function cmGuess(M){const T=' '+fold(M.subject+' '+String(M.body||'').slice(0,4000))+' ';
+  for(const c of D.clients)for(const a of [c.n,...(c.a||[])]){const f=fold(a);if(f.length>=3&&T.includes(' '+f+' '))return c.n}return ''}
+async function cmScan(){if(CMBUSY)return;CMBUSY=true;const out=[];
+  try{for(const box of ['in','out']){const h=CMB[box];if(!h){CMST[box]='';continue}
+      try{if(await h.queryPermission({mode:'readwrite'})!=='granted'){CMST[box]='perm';continue}
+        for(const f of await walk(h)){if(/^_islendi\\/.test(f.rel))continue;f.box=box;f.cm=cmKey(box,f);f.crs=box==='in'?'RCV':'SNT';out.push(f)}CMST[box]='ok'}catch(e){CMST[box]='err'}}
+    for(const f of out){if(CMM.has(f.cm))continue;let o={};
+      if(isMail(f.name)){try{const M=await parseMail(f);o={subject:M.subject,from:M.from,to:M.to,d:M.d?.getTime()||0,atts:M.atts.map(a=>a.name),cli:domClient(M)?.n||cmGuess(M)}}catch(e){o={err:1}}delete f.mail}
+      else{o={subject:f.name.replace(/\.[^.]*$/,''),atts:[],cli:cmGuess({subject:f.name.replace(/\.[^.]*$/,' '),body:''})}}
+      CMM.set(f.cm,o)}
+    CMI=out.sort((a,b)=>(CMM.get(b.cm)?.d||b.lm)-(CMM.get(a.cm)?.d||a.lm))}
+  finally{CMBUSY=false}
+  cmUI();cmNotify()}
+function cmNotify(){const N=cmNew(),n=N.length,nin=N.filter(f=>f.box==='in').length;
+  $('#bCm').textContent=n;$('#bCm').hidden=!n;document.title=(n?`(${n}) `:'')+document.title.replace(/^\(\d+\) /,'');try{n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.()}catch(e){}
+  if(CMLAST>=0&&n>CMLAST){S.cmSnz=0;if(document.hidden&&window.Notification&&Notification.permission==='granted'){try{const no=new Notification('Secretary · Correspondence Monitor',{body:tt`${n-CMLAST} yeni yazışma geldi. Dosyalayalım mı?`,tag:'sec-cm'});no.onclick=()=>{focus();location.hash='yazisma';no.close()}}catch(e){}}}
+  CMLAST=n;const bar=$('#cmBar');const show=n&&RT?.v!=='yazisma'&&n>(S.cmSnz||0);bar.hidden=!show;
+  if(show)bar.innerHTML=`<span>📨 ${esc(tt`${n} yeni yazışma`)} <span class="mut">(${esc(tt`${nin} gelen, ${n-nin} giden`)})</span> · ${esc(tt('Dosyalayalım mı?'))}</span><button type="button" class="primary" data-cm="all">${esc(tt('Hepsini dosyala'))}</button><a class="btn" href="#yazisma">${esc(tt('Göster'))}</a><button type="button" class="quiet" data-cm="snooze">${esc(tt('Sonra'))}</button>`}
+const cmWho=(f,o)=>f.box==='in'?o.from:o.to;
+function cmRow(f){const o=CMM.get(f.cm)||{},st=cmSt(f),k=esc(f.cm),d=o.d||f.lm;
+  const act=st==='new'?`<button type="button" class="primary" data-cmf="${k}">${esc(tt('Dosyala'))}</button> <button type="button" class="quiet" data-cmi="${k}">${esc(tt('Yoksay'))}</button>`
+    :st==='queued'?`<button type="button" data-cmf="${k}">${esc(tt('Yeniden aç'))}</button> <button type="button" class="quiet" data-cmu="${k}">${esc(tt('Yeniye al'))}</button>`
+    :st==='ignored'?`<button type="button" class="quiet" data-cmu="${k}">${esc(tt('Geri al'))}</button>`:`<span class="sm mut">${esc(tt`${cmL()[f.cm]?.n||1} belge kaydedildi`)}</span>`;
+  return `<tr class="${CMSEL.has(f.cm)?'sel':''}"><td class="ck">${st==='new'||st==='queued'?`<input type="checkbox" data-cms="${k}"${CMSEL.has(f.cm)?' checked':''} aria-label="${esc(tt('Seç'))}">`:''}</td>
+    <td><span class="rs">${f.box==='in'?'[RCV]':'[SNT]'}</span><div class="sub">${esc(tt(f.box==='in'?'Gelen':'Giden'))}</div></td><td class="sm" style="white-space:nowrap">${esc(fdate(d))}</td>
+    <td class="sm"><span class="who">${esc(cmWho(f,o)||'—')}</span></td>
+    <td><b>${esc(o.subject||f.name)}</b>${o.err?` <span class="st w">${esc(tt('okunamadı'))}</span>`:''}<div class="cmatt">${fileIco(f.name)}${(o.atts||[]).slice(0,6).map(a=>`<span class="att">${fileIco(a)}${esc(a)}</span>`).join('')}${(o.atts||[]).length>6?`<span class="sm mut">+${o.atts.length-6}</span>`:''}</div></td>
+    <td>${o.cli?`${cBadge(o.cli)}${esc(o.cli)}`:`<span class="sm mut">${esc(tt('onay ekranında'))}</span>`}</td><td style="text-align:right;white-space:nowrap">${act}</td></tr>`}
+function cmUI(){const cnt={new:0,queued:0,filed:0,ignored:0};for(const f of CMI)cnt[cmSt(f)]++;
+  const L=cmL(),gone=Object.entries(L).filter(([k,v])=>v.st==='filed'&&!CMI.some(f=>f.cm===k));cnt.filed+=gone.length;
+  const stTxt=b=>!CMB[b]?tt('Seçilmedi'):CMST[b]==='perm'?tt`“${CMB[b].name}” · erişim izni gerekli`:CMST[b]==='err'?tt`“${CMB[b].name}” okunamadı`:tt`“${CMB[b].name}” izleniyor · ${CMI.filter(f=>f.box===b&&cmSt(f)==='new').length} yeni`;
+  if(!$('#cmInSt'))return;$('#cmInSt').textContent=stTxt('in');$('#cmOutSt').textContent=stTxt('out');
+  ['in','out'].forEach(b=>{$('#cmPerm-'+b).hidden=CMST[b]!=='perm';$('#cmOff-'+b).hidden=!CMB[b]});
+  const np=window.Notification?Notification.permission:'denied';$('#cmNotifB').hidden=np!=='default';$('#cmNotifS').textContent=np==='granted'?tt('Masaüstü bildirimleri açık.'):np==='denied'&&window.Notification?tt('Masaüstü bildirimleri tarayıcıda engelli.'):'';
+  $('#cmTabs').innerHTML=[['new','Yeni'],['queued','Kuyrukta'],['filed','Dosyalandı'],['ignored','Yoksayıldı']].map(([k,l])=>`<button type="button" class="${CMTAB===k?'on':''}" data-cmt="${k}">${esc(tt(l))} <b>${cnt[k]}</b></button>`).join('');
+  const rows=CMI.filter(f=>cmSt(f)===CMTAB);for(const k of [...CMSEL])if(!rows.some(f=>f.cm===k))CMSEL.delete(k);
+  let h=rows.map(cmRow).join('');
+  if(CMTAB==='filed')h+=gone.sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,100).map(([k,v])=>`<tr class="dim"><td></td><td><span class="rs">${k.startsWith('in|')?'[RCV]':'[SNT]'}</span></td><td class="sm">${esc(fdate(v.at))}</td><td class="sm">${esc(v.who||'')}</td><td><b>${esc(v.s||k.split('|')[1])}</b><div class="sub">${esc(tt('_islendi klasörüne taşındı'))}</div></td><td>${v.cli?cBadge(v.cli)+esc(v.cli):''}</td><td class="sm mut" style="text-align:right">${esc(tt`${v.n||1} belge kaydedildi`)}</td></tr>`).join('');
+  $('#cmB').innerHTML=h||`<tr><td colspan="7" class="empty">${esc(tt(!CMB.in&&!CMB.out?'Önce yukarıdan gelen ve giden klasörlerini seç.':CMTAB==='new'?'Yeni yazışma yok. Klasörlere düşen e-postalar burada listelenir.':'Burada bir şey yok.'))}</td></tr>`;
+  const sel=CMSEL.size;$('#cmSelF').disabled=!sel;$('#cmSelI').disabled=!sel||CMTAB!=='new';$('#cmSelF').textContent=tt`Seçilenleri dosyala (${sel})`;$('#cmAllF').hidden=CMTAB!=='new'||!cnt.new;
+  $('[data-cmsa]').checked=!!rows.length&&rows.every(f=>CMSEL.has(f.cm));
+  $('#cmSum').textContent=tt`${cnt.new} yeni · ${cnt.queued} kuyrukta`}
+function cmFile(keys){const L=CMI.filter(f=>keys.includes(f.cm));if(!L.length)return;
+  if(!D.clients.length)return addFiles([]);
+  for(const f of L){const o=CMM.get(f.cm)||{};cmMark(f.cm,'queued',{s:o.subject||f.name,who:cmWho(f,o)||'',cli:o.cli||''})}
+  CMSEL.clear();cmUI();cmNotify();addFiles(L.map(f=>({name:f.name,lm:f.lm,rel:f.rel,h:f.h,parent:f.parent,box:f.box,cm:f.cm,crs:f.crs})))}
+async function cmDone(f){const key=f.cm||f.from?.cm;if(!key)return;const o=cmL()[key]||{};cmMark(key,'filed',{n:(o.st==='filed'?o.n||0:0)+1});
+  if(!f.cm||!f.parent)return;const h=CMB[f.box];if(!h)return;
+  try{const dst=await h.getDirectoryHandle('_islendi',{create:true}),blob=await blobOf(f);const w=await (await dst.getFileHandle(f.name,{create:true})).createWritable();await w.write(blob);await w.close();await f.parent.removeEntry(f.name)}catch(e){}}
+async function cmPick(box){try{const h=await showDirectoryPicker({id:'secretary-'+box+'box',mode:'readwrite'});
+    for(const b of ['in','out'])if(b!==box&&CMB[b]&&await CMB[b].isSameEntry(h))return say(tt('Gelen ve giden için farklı klasörler seç.'));
+    CMB[box]=h;if(box==='in')INBOX=h;await idb('put',h,box==='in'?'inbox':'outbox');say(tt`${box==='in'?tt('Gelen'):tt('Giden')} klasörü: ${h.name}`);await cmScan()}
+  catch(e){if(e.name!=='AbortError')say(tt('Klasör seçilemedi: ')+e.message)}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-cm],[data-cmf],[data-cmi],[data-cmu],[data-cmt],#cmSelF,#cmSelI,#cmAllF');if(!b)return;const x=b.dataset;
+  if(b.id==='cmSelF')return cmFile([...CMSEL]);
+  if(b.id==='cmSelI'){[...CMSEL].forEach(k=>cmMark(k,'ignored'));CMSEL.clear();return cmScan()}
+  if(b.id==='cmAllF'||x.cm==='all')return cmFile(cmNew().map(f=>f.cm));
+  if(x.cmf)return cmFile([x.cmf]);
+  if(x.cmi){cmMark(x.cmi,'ignored');return cmUI(),cmNotify()}
+  if(x.cmu){delete cmL()[x.cmu];save('s',S);return cmUI(),cmNotify()}
+  if(x.cmt){CMTAB=x.cmt;CMSEL.clear();return cmUI()}
+  const k=x.cm;if(!k)return;
+  if(k==='pick-in'||k==='pick-out')return cmPick(k.slice(5));
+  if(k==='off-in'||k==='off-out'){const bx=k.slice(4);CMB[bx]=null;if(bx==='in')INBOX=null;await idb('put',null,bx==='in'?'inbox':'outbox');return cmScan()}
+  if(k==='perm-in'||k==='perm-out'){const bx=k.slice(5);if(await CMB[bx].requestPermission({mode:'readwrite'})==='granted')cmScan();return}
+  if(k==='scan'){await cmScan();return say(tt`${cmNew().length} yeni yazışma.`)}
+  if(k==='notif'){try{await Notification.requestPermission()}catch(e){}return cmUI()}
+  if(k==='snooze'){S.cmSnz=cmNew().length;save('s',S);return cmNotify()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.cms){t.checked?CMSEL.add(t.dataset.cms):CMSEL.delete(t.dataset.cms);cmUI()}
+  else if(t.dataset?.cmsa!==undefined){const rows=CMI.filter(f=>cmSt(f)===CMTAB&&(CMTAB==='new'||CMTAB==='queued'));rows.forEach(f=>t.checked?CMSEL.add(f.cm):CMSEL.delete(f.cm));cmUI()}});
+setInterval(()=>{if(CMB.in||CMB.out)cmScan()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(CMB.in||CMB.out))cmScan()});
+(async()=>{if(!FS)return;const a=await idb('get',null,'inbox'),b=await idb('get',null,'outbox');if(a){CMB.in=a;INBOX=a}if(b)CMB.out=b;if(a||b)cmScan();else cmUI()})();
 
 /* ---------- belge özet kartı (kural tabanlı, ağ yok) ---------- */
 const SUMC=new WeakMap;
@@ -2760,6 +2853,7 @@ const EN={
 "Önce kayıt klasörünü seç; ardından inceleme kaldığı yerden sürer.": "Choose the filing folder first; the review then continues where it left off.",
 "Bu numara mevcut bir müvekkille çakışıyor.": "This number clashes with an existing client."
 ,"Zümrüt": "Emerald", "Kâğıt": "Paper", "Grafit": "Graphite", "Bordo": "Burgundy", "{} · {} belge · {} müvekkil": "{} · {} documents · {} clients", "müvekkil:": "client:", "tür:": "type:", "taraf:": "party:", "tarih:2026-11": "date:2026-11", "önce:01.12.2026": "before:01.12.2026", "sonra:2026": "after:2026", "kasım 2026": "november 2026", "bu ay": "this month", "geçen hafta": "last week", "son 30 gün": "last 30 days", "kira": "kira", "Hisse Devri": "Hisse Devri","Düzenle": "Edit", "Müvekkili düzenle": "Edit client", "Matter'ı düzenle": "Edit matter", "Belgeyi düzenle": "Edit document", "Vazgeç": "Cancel", "Kaydet ve uygula": "Save and apply", "eski no ": "old no ", "ilk adı: ": "original name: ", "Müvekkil adı": "Client name", "Ad değişirse müvekkilin bütün belgeleri yeniden adlandırılır ve klasörü taşınır. Eski ad, diğer adlara eklenir. Kayıtlı başka bir müvekkilin adını yazarsan ikisi birleşir.": "If the name changes, all of the client’s documents are renamed and its folder is moved. The old name is added to the other names. Typing another known client’s name merges the two.", "Matter'daki bütün belgeler yeni ada ve klasöre taşınır. Başka bir müvekkile de aktarılabilir.": "All documents in the matter move to the new name and folder. It can also be moved to another client.", "“{}” ile birleştirilecek · {} belge taşınacak": "Will be merged into “{}” · {} documents move", "Yalnızca diğer adlar değişecek": "Only the other names change", "{} belge yeniden adlandırılacak · klasör: {}": "{} documents will be renamed · folder: {}", "{} belge → {}\\{}": "{} documents → {}\\{}", "Müvekkil ve matter boş olamaz.": "Client and matter cannot be empty.", "Tür boş olamaz, tarih 6 hane olmalı.": "Type cannot be empty; date must be 6 digits.", "Ad boş olamaz.": "Name cannot be empty.", "Değişiklik uygulandı.": "Change applied.", " {} dosya diskte bulunamadı; yalnızca kaydı güncellendi.": " {} files were not found on disk; only their records were updated.", "Uygulanamadı: ": "Could not apply: ", "{} eski kayıt yeni biçime çevriliyor…": "Converting {} old records to the new format…", "{} eski kayıt yeni biçime çevrildi (numara, ad ve klasör).": "{} old records converted to the new format (number, name and folder).", "Dönüştürme yarıda kaldı: ": "Conversion stopped: ","İndir":"Download","İndirildi: {}":"Downloaded: {}"};
+for(const [k,v] of Object.entries({"Correspondence": "Correspondence", "{} yeni yazışma geldi. Dosyalayalım mı?": "{} new emails arrived. File them?", "{} yeni yazışma": "{} new emails", "{} gelen, {} giden": "{} incoming, {} outgoing", "Dosyalayalım mı?": "File them?", "Hepsini dosyala": "File all", "Göster": "Show", "Sonra": "Later", "Dosyala": "File", "Yoksay": "Ignore", "Yeniden aç": "Reopen", "Yeniye al": "Back to new", "Geri al": "Undo", "{} belge kaydedildi": "{} documents filed", "Gelen": "Incoming", "Giden": "Outgoing", "okunamadı": "unreadable", "onay ekranında": "on the review screen", "Seçilmedi": "Not selected", "“{}” · erişim izni gerekli": "“{}” · permission needed", "“{}” okunamadı": "“{}” could not be read", "“{}” izleniyor · {} yeni": "Watching “{}” · {} new", "Masaüstü bildirimleri açık.": "Desktop notifications are on.", "Masaüstü bildirimleri tarayıcıda engelli.": "Desktop notifications are blocked in the browser.", "Yeni": "New", "Kuyrukta": "Queued", "Dosyalandı": "Filed", "Yoksayıldı": "Ignored", "_islendi klasörüne taşındı": "moved to the _islendi folder", "Önce yukarıdan gelen ve giden klasörlerini seç.": "First choose the incoming and outgoing folders above.", "Yeni yazışma yok. Klasörlere düşen e-postalar burada listelenir.": "No new emails. Emails that land in the folders are listed here.", "Burada bir şey yok.": "Nothing here.", "Seçilenleri dosyala ({})": "File selected ({})", "{} yeni · {} kuyrukta": "{} new · {} queued", "Gelen ve giden için farklı klasörler seç.": "Choose different folders for incoming and outgoing.", "{} klasörü: {}": "{} folder: {}", "{} yeni yazışma.": "{} new emails.", "E-postaların biriktiği iki klasörü tanımla. Secretary açıkken her dakika bakar; yeni e-posta ya da belge düşünce sorar. Gelenler": "Define the two folders where emails collect. While Secretary is open it checks every minute and asks when a new email or document arrives. Incoming items are filed as", ", gidenler": ", outgoing as", "olarak dosyalanır; dosyalanan özgün dosya klasördeki": "; the filed original is moved to the folder's", "alt klasörüne taşınır.": "subfolder.", "Klasör seç": "Choose folder", "İzin ver": "Allow", "Kaldır": "Remove", "Şimdi tara": "Scan now", "Masaüstü bildirimlerini aç": "Turn on desktop notifications", "Seçilenleri dosyala": "File selected", "Seçilenleri yoksay": "Ignore selected", "Yön": "Direction", "Kimden / Kime": "From / To", "Konu ve ekler": "Subject and attachments", "Müvekkil önerisi": "Suggested client", "Gelen, giden ve Outlook": "Incoming, outgoing and Outlook", "Gelen ve giden klasörleri": "Incoming and outgoing folders", "Correspondence Monitor'u aç": "Open Correspondence Monitor", "Giden e-postalar için OneDrive'da": "For outgoing email, create a", "klasörü aç. Akışı kopyala; tetikleyici klasörünü": "folder in OneDrive. Copy the flow; set the trigger folder to", ", Dosya oluştur adımındaki klasörü": "and the folder in the Create file step to", "yap.": ".", "Burada yukarıdan": "Above, choose", "için": "for", "klasörünü seç. Bitti.": "folder. Done."}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"UDN ile bul": "Find by UDN", "UDN sonuçları": "UDN results", "Numarayı yaz; Enter en güncel sürümü açar.": "Type the number; Enter opens the latest version.", "↑↓ seç · Enter aç": "↑↓ select · Enter open", "Bu numarada belge yok. Sıradaki no: {}": "No document with this number. Next no: {}", "{} sürüm": "{} versions"}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"tür": "type", "başlık": "title"}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"Eş anlamlılar": "Synonyms", "Türkçe/İngilizce eş anlamlı terimleri de ara (guarantee, kefalet…)": "Also search Turkish/English synonyms (guarantee, kefalet…)", "Eş anlamlılar da aranıyor:": "Synonyms are included:", "Yalnız yazdığım kelime": "Only the word I typed", "Eş anlamlılarla {} belge daha var": "{} more documents with synonyms", "Onları da ekle": "Add them", "{} kez": "{}×"}))if(EN[k]==null)EN[k]=v;

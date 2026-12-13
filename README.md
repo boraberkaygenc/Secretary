@@ -32,16 +32,21 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 - **E-postalar:** .eml ve .msg dosyaları toplu bırakılabilir. E-posta içindeki e-postalar ve ekleri de açılır, aynı ek birden çok e-postada varsa bir kez alınır, imza görselleri atlanır. E-postanın ekleri e-postanın müvekkil ve matter'ına önerilir; aynı konudaki yanıtlar sürüm olarak ilerler.
 - **UDN'i belgeye yaz:** isteğe bağlı olarak (varsayılan kapalı) Word belgesinin sol alt alt bilgisine `#78954` yazılır. Ayarlar'dan ya da onay ekranında belge bazında açılır; kayıtlı .docx için önizlemeden de yazılabilir.
 
-## Outlook ve izlenen gelen klasörü
-Ayarlar › **Gelen klasörü ve Outlook** ile bilgisayarındaki bir klasör izlenir: Secretary açıkken iki dakikada bir bakılır, yeni belge varsa Yükle ve dosyala sayfasında **Getir ve dosyala** çıkar; dosyalanan özgün dosya `_islendi` alt klasörüne taşınır.
+## Correspondence Monitor
+**Correspondence** sekmesinde e-postaların biriktiği iki klasör tanımlanır: **Gelen** ve **Giden**. Secretary açıkken dakikada bir (ve sekmeye her dönüşte) bakar; yeni e-posta ya da belge düşünce üstte **“N yeni yazışma · Dosyalayalım mı?”** çubuğu çıkar, sekmede sayı rozeti görünür, izin verilirse masaüstü bildirimi gelir.
+
+- Liste: yön, tarih, kimden/kime, konu, ekler ve müvekkil önerisi (e-posta alan adından ya da konu/metinde geçen müvekkil adından).
+- **Dosyala** / **Hepsini dosyala** / seçilenleri dosyala: onay ekranı açılır; gelenler `[RCV]`, gidenler `[SNT]` yönüyle gelir. E-posta ve ekleri ayrı belge olarak kaydedilir.
+- Dosyalanan özgün dosya o klasörün `_islendi` alt klasörüne taşınır. **Yoksay** listeden düşürür, **Geri al** geri getirir.
+- Sekmeler: Yeni, Kuyrukta, Dosyalandı, Yoksayıldı. Durum tarayıcıda saklanır; yenilemede kaybolmaz.
 
 Outlook'tan otomatik akış (Power Automate):
 1. OneDrive'da **Secretary Gelen** klasörü aç ve OneDrive uygulamasıyla bilgisayarına eşitle.
 2. Power Automate › Oluştur › **Otomatik bulut akışı**. Tetikleyici: **Yeni bir e-posta geldiğinde (V3)** (Office 365 Outlook), klasör Gelen Kutusu. İsteğe bağlı Kimden / Konu filtresi.
 3. **E-postayı dışa aktar (V2)**: İleti Kimliği tetikleyiciden.
 4. **Dosya oluştur** (OneDrive for Business): klasör `/Secretary Gelen`, ad `formatDateTime(utcNow(),'yyMMdd-HHmmss')` + `.eml`, içerik dışa aktarma adımının Body çıktısı. Ekler .eml'in içindedir.
-5. Giden e-postalar için akışı kopyala, tetikleyici klasörünü **Gönderilmiş Öğeler** yap, dosya adının başına `giden-` ekle.
-6. Secretary'de **Klasör seç** ile bilgisayardaki Secretary Gelen klasörünü seç.
+5. Giden e-postalar için OneDrive'da **Secretary Giden** klasörü aç. Akışı kopyala; tetikleyici klasörünü **Gönderilmiş Öğeler**, Dosya oluştur adımındaki klasörü `/Secretary Giden` yap.
+6. Correspondence sekmesinde **Gelen** için Secretary Gelen, **Giden** için Secretary Giden klasörünü seç.
 
 ## Word eklentisi
 Secretary, Word'ün içinde görev bölmesi olarak da çalışır: Giriş sekmesindeki **Secretary › Dosyala** düğmesi bölmeyi açar, **Bu belgeyi dosyala** açık belgeyi Word'den alır ve normal onay ekranına gönderir (müvekkil, matter, tip, sürüm ve yön tanıma; UDN; ad kuralı aynıdır). Onaydan sonra belge kayıt klasöründe `Müvekkil\Matter\` altına yeni adıyla yazılır. İstenirse **UDN'i açık belgeye yaz** ile numara açık belgenin alt bilgisine eklenir, **Yeni adı kopyala** ile ad panoya alınır.
