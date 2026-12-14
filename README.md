@@ -141,10 +141,27 @@ Onay ekranında her alanın altında alternatif öneriler ve **Neden:** açıkla
   - **+ Yeni müvekkil / + Yeni matter**
   - **Approval desk:** onayını bekleyen her şey: onay ekranında bekleyen belgeler, dosyalanmamış yeni yazışmalar, yarım kalan onaylar, 3 gün içinde deadline'ı olan yazışmalar ve açık yapılacaklar.
   - **Son dosyalananlar**
-  - **Correspondence desk:** Gelen klasörüne düşen her e-postayı inceler: kısa özet, **yapılacaklar** (işaretlenebilir madde listesi) ve **deadline** (kalan gün; 2 gün ve altı turuncu, geçmişse kırmızı). Deadline'ı en yakın olan en üstte durur; bütün maddeler işaretlenince ya da **Tamamlandı** ile kart Tamamlanan'a geçer. Kart üzerinden doğrudan **Dosyala** denebilir.
+  - **Correspondence desk:** Gelen klasörüne düşen her e-postayı inceler. Her kartta:
+    - **Gönderim saati** (gün ve saat; alınma saati farklıysa o da).
+    - **Kimden / Kime / CC** listeleri ve her kişinin **kurumu**: müvekkil, bizim büro, hukuk bürosu, şirket, kamu ya da bireysel (gmail vb.). Kurum sırasıyla şuradan bulunur: senin düzelttiğin eşleştirme, müvekkilin alan adı ya da adı, kendi büronun alan adı (Ayarlar'daki büro adı ve giden kutusundaki adres), addaki parantez (`Ad Soyad (Kurum)`), gönderenin imzasındaki kurum satırı, son olarak alan adı (`?` işaretiyle tahmin). Kurum adına tıklayıp düzeltirsin; o alan adından gelen herkes için geçerli olur. Altta e-postadaki kurumların özeti durur.
+    - **Özet:** bağlamı anlatan cümleler (görev olarak zaten listelenen cümleler tekrar edilmez); sorumluluk reddi ve imza ayıklanır. Konuya göre etiket: Toplantı, Duruşma, Ödeme, Sözleşme, Tebligat.
+    - **Yapılacaklar:** istek cümleleri kısa görevlere çevrilir (`…iletmenizi rica ederiz` → `… ilet`, `Could you please send…` → `Send…`), her görevin kendi tarihi gösterilir; `Aşağıdaki belgeleri gönderiniz:` + madde listesi her madde için ayrı görev olur; sorular `Yanıtla:` görevi, ekten söz ediliyorsa `Ekleri incele` görevi olur. Elle görev eklenir, gereksiz olan silinir.
+    - **Karşı taraftan beklenen:** gönderenin üstlendikleri (`göndereceğiz`, `we will share`).
+    - **Deadline** (kalan gün; 2 gün ve altı turuncu, geçmişse kırmızı). Deadline'ı en yakın olan en üstte durur; bütün maddeler işaretlenince ya da **Tamamlandı** ile kart Tamamlanan'a geçer. Kart üzerinden doğrudan **Dosyala** denebilir; toplantı e-postasında **Toplantı oluştur** katılımcılarla birlikte Treffungmeisterin'de toplantı açar.
   - İnceleme tamamen tarayıcıda, kurallarla yapılır; e-posta hiçbir yere gönderilmez. Tarihleri (`16.12.2026`, `15 Ocak 2027`, `22 December`, `7 gün içinde`, `2 hafta içinde`, `within 5 business days`, `yarın`, `Cuma gününe kadar`) ve istek cümlelerini (`rica ederiz`, `göndermeniz gerekiyor`, `please send`, `could you`) tanır; bir yapay zekâ gibi yorum yapmaz.
 - **Kayıtlar › İstatistikler:** bugün/hafta/ay sayıları, son 12 hafta, müvekkile ve türe göre dağılım, en hareketli matter'lar, okuma istatistikleri.
 - **Ayarlar → Görünüm**: Exec, Grafit, Zümrüt, Kâğıt, Bordo temaları; gövde, başlık ve rakam yazı tipleri; yazı boyutu; açılış ekranı aç/kapa.
+
+## Treffungmeisterin (toplantılar)
+Toplantı arşivi, ses kaydı, transkript ve not alma. Her toplantı kayıt klasöründe `_toplantilar\<tarih saat ad>` klasöründe durur: `meeting.json`, ses dosyaları, yüklenen transkriptler ve her değişiklikte güncellenen `Tutanak.md`.
+- **Yeni toplantı:** ad, tarih, müvekkil, matter, yer/bağlantı ve katılımcılar (ad ve e-posta; kurumları e-postalardaki gibi bulunur).
+- **Kayıt:** **Kayda başla** mikrofonu kaydeder; **Bilgisayar sesini de al** seçilirse Teams/Zoom penceresinin ya da sekmesinin sesi de karıştırılır (paylaşırken "sesi de paylaş" işaretlenmeli). Duraklat/sürdür; kayıt her dakika klasöre yedeklenir. Kayıt sürerken sekmede `● süre` görünür; başka sekmeye geçince kayıt durmaz.
+- **Canlı transkript:** tarayıcının konuşma tanıması (Chrome/Edge; Türkçe, İngilizce, Almanca, Fransızca). Chrome cihazda tanıma yapabiliyorsa yerelde çalışır; yapamıyorsa sesi Google sunucularına gönderir. Gizli görüşmelerde kapalı tut. Varsayılan olarak kapalıdır.
+- **Notlar:** yaz, Enter. Kayıt sürerken her not kaydın o anına bağlanır, zamanına tıklayınca kayıt oraya gider. Etiketler: Not, Karar, Görev, Soru, Önemli (`Görev: …` diye yazmak da olur). Notlar ve transkript satırları yerinde düzenlenir; konuşmacı adı değişince bütün satırlarda değiştirmeyi sorar.
+- **Yükleme:** ses (mp3, m4a, wav, webm, ogg…) ve transkript (Teams `.vtt`/`.docx`, `.srt`, `.txt`, Whisper/benzeri `.json`). Arşive sürüklenen dosyalardan toplantı açılır; aynı adlı ses ve transkript tek toplantı olur. Transkript satırları sese bağlanır ve ses çalarken o satır vurgulanır.
+- **Özet ve görevleri çıkar:** notlardan ve transkriptten özet, kararlar (`kararlaştırıldı`, `agreed`), görevler (`Görev` etiketli notlar, `göndereceğim`, `please send…`; konuşmacı sorumlu olarak yazılır, tarih varsa deadline) ve açık sorular. Açık görevler Özet'teki Approval desk'te sayılır.
+- **Arama:** başlık, katılımcı, kurum, not ve transkript içinde; müvekkile göre süzme.
+- **Tutanağı indir** (.md) ya da **Tutanağı dosyala**: tutanak onay ekranından müvekkilin matter'ına belge olarak dosyalanır.
 
 ## Üçüncü taraf
 `lib/` içinde pdf.js (Apache-2.0), JSZip (MIT), Tesseract.js ve dil verileri (Apache-2.0), msgreader (Apache-2.0, iconv-lite MIT) yerel kopyaları vardır; belgeler hiçbir sunucuya gönderilmez.

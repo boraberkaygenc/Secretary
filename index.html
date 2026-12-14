@@ -342,6 +342,38 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
   .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.strip .cell.grow{grid-column:1/-1}.strip .cell{border-bottom:1px solid var(--rule2)}#facets{max-height:38vh;overflow:auto}
   button,select,input{min-height:36px}.pvact{flex-wrap:wrap}main,.wrap{padding-left:10px;padding-right:10px}}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}.prog i{transition:none}.setup.pulse{animation:none}}
+
+.pp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule);padding:1px 2px 1px 7px;font-size:12px;margin:0 4px 3px 0;max-width:100%;background:var(--panel)}.ppn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppo{min-height:0;padding:0 6px;font-size:11px;border:0;background:var(--sel);color:var(--fg2);white-space:nowrap}.ppo i{font-style:normal;color:var(--muted);margin-left:2px}button.ppo:hover{color:var(--fg)}
+.k-cli .ppo,.ppk.k-cli{color:var(--gold)}.k-biz .ppo,.ppk.k-biz{color:var(--accent)}.k-buro .ppo,.ppk.k-buro{color:#b68cf0}.k-kamu .ppo,.ppk.k-kamu{color:var(--warn)}
+.ppb{display:flex;flex-direction:column;gap:1px;font-size:12.5px}.ppr{display:flex;gap:8px;align-items:flex-start}.ppl{flex:0 0 54px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding-top:3px}.ppv{display:flex;flex-wrap:wrap;flex:1}
+td .ppl{display:none}td .ppb .pp{margin-bottom:2px}
+.ppk{font-size:12px;border:1px solid var(--rule);padding:0 7px;margin:0 4px 3px 0}.ppk small{color:var(--muted);font-size:10.5px}
+.cdtag{font-size:11px;border:1px solid var(--rule);padding:0 6px;color:var(--fg2)}.cdtm{font-size:12.5px;color:var(--fg2)}
+.cdp{margin:0;padding-left:18px;font-size:13px;color:var(--fg2);display:flex;flex-direction:column;gap:2px}
+.tdd{font-size:11px;border:1px solid var(--rule);padding:0 5px;margin-left:4px;white-space:nowrap;font-family:var(--mono)}.tdd.late{border-color:#d9534f;color:#f08a87}.tdd.soon{border-color:#e0a03a;color:#f0c070}.tdo{color:var(--gold);font-size:12px}
+.cdt li{display:flex;align-items:flex-start;gap:4px}.cdt li label{flex:1}.cdx{border:0;background:none;min-height:0;padding:0 5px;color:var(--muted);opacity:0}.cdt li:hover .cdx,.mtn:hover .cdx,.cdx:focus{opacity:1}
+.cdadd{display:flex;gap:6px}.cdadd input{flex:1;min-height:28px;padding:2px 8px}.cdadd button{min-height:28px}
+.badge.rec{background:#d9534f;color:#fff;font-family:var(--mono)}
+.mtbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.mtbar input[type=search]{flex:1;min-width:220px}
+.mtdrop{border:1px dashed var(--rule);padding:8px 10px;margin-bottom:10px;text-align:center}
+.mtl{display:flex;flex-direction:column}.mtr{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:4px 14px;padding:10px 6px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--fg);align-items:start}.mtr:hover{background:var(--sel)}
+.mtd,.mtm{display:flex;flex-direction:column;gap:2px}.mthit{color:var(--fg2);font-style:italic}.mtc{white-space:nowrap;text-align:right}
+.mtmeta{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.mttitle{font:600 18px var(--serif);padding:6px 8px}
+.mtf{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.mtf label,.mtpl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--fg2)}.mtpl textarea{width:100%;resize:vertical;min-height:54px;height:54px}label.btn{display:inline-flex;align-items:center;padding:0 12px;min-height:30px;border:1px solid var(--rule);background:var(--panel2);color:var(--fg);border-radius:2px;font-size:13px;cursor:pointer}label.btn:hover{border-color:var(--accent)}
+.mtrec{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--rule);background:var(--panel2);margin-bottom:10px}.mtrec.on{border-color:#d9534f}.mtrec select{width:auto}.mtpriv{flex-basis:100%}
+.mttime{font:600 22px var(--mono);min-width:86px}.mtlvl{width:120px;height:6px;background:var(--rule);position:relative;display:inline-block}.mtlvl i{position:absolute;left:0;top:0;bottom:0;background:var(--up);width:0}
+.recdot{width:10px;height:10px;border-radius:50%;background:#d9534f;display:inline-block;animation:recb 1s infinite}.recdot.pz{animation:none;opacity:.4}@keyframes recb{50%{opacity:.25}}
+.mte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}.mte .panel{margin:0}@media(max-width:900px){.mte{grid-template-columns:1fr}}
+.mtnl,.mttl{display:flex;flex-direction:column;max-height:56vh;overflow:auto;margin-top:8px}
+.mtn,.mts{display:flex;gap:8px;align-items:flex-start;padding:4px 2px;border-bottom:1px solid var(--rule2)}.mtn.cur,.mts.cur{background:var(--sel)}
+.mtt{min-height:0;padding:0 5px;font:11.5px var(--mono);border:0;background:none;color:var(--accent);white-space:nowrap;min-width:44px;text-align:left}
+.mtx{flex:1;outline:none;white-space:pre-wrap;word-break:break-word}.mtx:focus,.mtsp:focus{background:var(--panel2);box-shadow:0 0 0 1px var(--rule)}
+.tg{min-height:0;font-size:10px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--rule);padding:0 5px;white-space:nowrap;background:none;color:var(--fg2)}.tg-karar{color:var(--up);border-color:var(--up)}.tg-gorev{color:var(--warn);border-color:var(--warn)}.tg-soru{color:#b68cf0;border-color:#b68cf0}.tg-onemli{color:#f08a87;border-color:#f08a87}
+.mttags{display:flex;gap:4px;flex-wrap:wrap}.mttags button{min-height:26px;padding:0 9px}.mttags button.on{background:var(--sel);color:var(--fg);border-color:var(--accent)}
+.mtni{display:flex;gap:6px;margin-top:8px}.mtni input{flex:1}
+.mtsp{color:var(--gold);font-weight:500;white-space:nowrap;outline:none;min-width:12px}.mtsp:empty{display:none}
+.mtint{color:var(--muted);font-style:italic;padding:4px 2px}.mtau{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.mtau audio{width:100%;height:36px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -374,6 +406,7 @@ ins{background:rgba(47,163,122,.25);text-decoration:none}del{background:rgba(194
     <a href="#muvekkiller" data-v="muvekkiller"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-3-1.7-5.3-4-5.9"/></svg>Müvekkiller <span class="badge" id="bCli">0</span></a>
     <a href="#defter" data-v="defter"><svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg>Arama <span class="badge" id="bLog">0</span></a>
     <a href="#yazisma" data-v="yazisma"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Correspondence <span class="badge" id="bCm" hidden>0</span></a>
+    <a href="#toplanti" data-v="toplanti"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>Treffungmeisterin <span class="badge rec" id="bMt" hidden></span></a>
     <a href="#kayitlar" data-v="kayitlar"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Kayıtlar</a>
     <a href="#klasor" data-v="klasor"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>Klasör</a>
     <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</a>
@@ -520,6 +553,10 @@ End Function</pre>
     <div class="scroll"><table class="stack cmt"><thead><tr><th class="ck"><input type="checkbox" data-cmsa="1" aria-label="Tümünü seç"></th><th>Yön</th><th>Tarih</th><th>Kimden / Kime</th><th>Konu ve ekler</th><th>Müvekkil önerisi</th><th></th></tr></thead><tbody id="cmB"></tbody></table></div></div>
 </section>
 
+<section class="view" id="v-toplanti">
+  <div class="panel"><h2><span>Treffungmeisterin</span><small id="mtSum"></small></h2><div class="pb" id="mtB"></div></div>
+</section>
+
 <section class="view" id="v-kayitlar">
   <nav class="subnav" aria-label="Kayıtlar"><a href="#kayitlar" data-sv="kayitlar">Kayıt kartları</a><a href="#istatistik" data-sv="istatistik">İstatistikler</a></nav>
   <div class="recx"><aside class="panel"><h2><span>Müvekkiller</span></h2><div class="pb" style="padding:8px"><input id="recQ" placeholder="Müvekkil ara…" aria-label="Müvekkil ara"></div><div class="mlist" id="recL"></div></aside>
@@ -585,6 +622,10 @@ End Function</pre>
   <p class="sm mut" style="margin:0 0 12px">Dosya adlarının başına yazılır: <b>[Büro] #78954 [v.1.0.] Müvekkil-Belge adı-AAGGYY</b>. Boş bırakırsan ad numarayla başlar. Büro adı ve dosya adı biçimi Ayarlar'dan her zaman değişir.</p>
   <input id="firmIn" placeholder="ör. Örnek Hukuk Bürosu" aria-label="Büro adı">
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="primary" type="submit">Kaydet</button></div></form></dialog>
+<dialog id="orgDlg"><form class="db" id="orgF" autocomplete="off"><h3>Kurumu düzelt</h3><p class="sm mut" id="orgD"></p>
+  <div class="f"><label for="orgN">Kurum adı</label><input id="orgN" list="orgCl" required><datalist id="orgCl"></datalist></div>
+  <div class="f"><label for="orgKd">Tür</label><select id="orgKd"></select></div>
+  <div class="row" style="gap:8px;justify-content:flex-end"><button type="button" class="quiet" onclick="this.closest('dialog').close()">Vazgeç</button><button type="submit" value="reset" formnovalidate>Otomatiğe dön</button><button type="submit" class="primary" value="ok">Kaydet</button></div></form></dialog>
 <dialog id="edDlg"><form class="db" id="edForm" autocomplete="off"><div id="edBody"></div>
   <div class="prev" id="edPrev"></div>
   <div class="row" style="justify-content:space-between"><span><button type="button" class="quiet" id="edCancel">Vazgeç</button> <button type="button" class="quiet del" id="edDel" hidden>Belgeyi sil</button></span><button class="primary" type="submit" id="edOk">Kaydet ve uygula</button></div>
@@ -896,17 +937,19 @@ function mime(raw,out){const k=raw.search(/\r?\n\r?\n/),H=heads(k<0?raw:raw.slic
   return H}
 async function parseMail(f){if(f.mail)return f.mail;const b=await blobOf(f);let M;
   if(/\.msg$/i.test(f.name)){msgReady=msgReady||loadScript('lib/msgreader.min.js');await msgReady;const r=new MsgReader(await b.arrayBuffer()),d=r.getFileData();
-    M={subject:d.subject||'',from:[d.senderName,d.senderEmail&&`<${d.senderEmail}>`].filter(Boolean).join(' '),to:(d.recipients||[]).map(x=>x.name||x.email).filter(Boolean).join(', '),date:d.messageDeliveryTime||d.clientSubmitTime||d.creationTime||'',
+    const se=[d.senderSmtpAddress,d.senderEmail].find(x=>/@/.test(x||''))||'',rl=t=>(d.recipients||[]).filter(x=>(x.recipType||'to')===t).map(x=>{const e=[x.smtpAddress,x.email].find(y=>/@/.test(y||''))||'';return x.name&&e&&x.name!==e?`"${x.name.replace(/"/g,'')}" <${e}>`:e||x.name}).filter(Boolean).join(', ');
+    M={subject:d.subject||'',from:[d.senderName&&`"${d.senderName.replace(/"/g,'')}"`,se&&`<${se}>`].filter(Boolean).join(' '),to:rl('to'),cc:rl('cc'),date:d.clientSubmitTime||d.messageDeliveryTime||d.creationTime||'',rcv:d.messageDeliveryTime||'',
       body:d.body||(d.bodyHtml||'').replace(/<[^>]+>/g,' '),atts:(d.attachments||[]).map(a=>{try{const x=r.getAttachment(a);let nm=x.fileName||a.fileName||'ek';if(a.innerMsgContent&&/^(undefined)?\.msg$/i.test(nm))nm=(a.innerMsgContentFields?.subject||'ileti').replace(/[\\/:*?"<>|]/g,' ')+'.msg';return {name:nm,data:x.content}}catch(e){return null}}).filter(Boolean)}}
   else{const raw=binStr(new Uint8Array(await b.arrayBuffer())),out={atts:[],text:'',html:''},H=mime(raw,out);
-    M={subject:words(H.subject),from:words(H.from),to:words(H.to),date:H.date||'',body:out.text||out.html.replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<br\s*\/?>|<\/p>|<\/div>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&'),atts:out.atts}}
-  M.d=M.date?new Date(M.date):null;if(M.d&&isNaN(M.d))M.d=null;
+    const rh=(raw.slice(0,Math.max(0,raw.search(/\r?\n\r?\n/)))||'').replace(/\r?\n[ \t]+/g,' ').split(/\r?\n/).find(l=>/^received:/i.test(l));
+    M={subject:words(H.subject),from:words(H.from),to:words(H.to),cc:words(H.cc),date:H.date||'',rcv:rh?rh.slice(rh.lastIndexOf(';')+1).trim():'',body:out.text||out.html.replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<br\s*\/?>|<\/p>|<\/div>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&'),atts:out.atts}}
+  M.d=M.date?new Date(M.date):null;if(M.d&&isNaN(M.d))M.d=null;M.rcv=M.rcv?new Date(M.rcv):null;if(M.rcv&&isNaN(M.rcv))M.rcv=null;M.cc=M.cc||'';
   M.atts=M.atts.filter(a=>a.name&&!(/^image\d*\.(png|jpe?g|gif)$/i.test(a.name)||(/\.(png|jpe?g|gif|bmp)$/i.test(a.name)&&a.data.length<20000)));
   return f.mail=M}
 async function readText(f){
   const blob=await blobOf(f);if(!blob)return '';
   const ext=(f.name.split('.').pop()||'').toLowerCase();
-  if(ext==='eml'||ext==='msg'){const M=await parseMail(f);return `${M.subject}\nKimden: ${M.from}\nKime: ${M.to}\n\n${M.body}`.slice(0,FTMAX)}
+  if(ext==='eml'||ext==='msg'){const M=await parseMail(f);return `${M.subject}\nKimden: ${M.from}\nKime: ${M.to}${M.cc?'\nCC: '+M.cc:''}\n\n${M.body}`.slice(0,FTMAX)}
   if(['jpg','jpeg','png','webp','bmp'].includes(ext))return f.noOcr?'':ocr(f,[blob]);
   if(ext==='pdf'){pdfReady=pdfReady||loadScript(PDFJS).then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFW});await pdfReady;
     const doc=await pdfjsLib.getDocument({data:await blob.arrayBuffer()}).promise;f.pages=doc.numPages;let out='';
@@ -1149,11 +1192,11 @@ $('#revBack').onclick=()=>{const prev=files.map((f,i)=>i).filter(i=>i<cur&&!file
 $('#revClose').onclick=()=>rev.close();
 
 /* ---------- views ---------- */
-const VIEWS=['ozet','belgeler','muvekkiller','defter','yazisma','kayitlar','istatistik','klasor','ayarlar'];
+const VIEWS=['ozet','belgeler','muvekkiller','defter','yazisma','toplanti','kayitlar','istatistik','klasor','ayarlar'];
 let RT={v:'ozet',c:'',m:''};
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v=h.split(/[?/]/)[0];const pv0=RT?.v;RT={v:'ozet',c:'',m:''};
   if(v==='muvekkil'){const [,c,m]=location.hash.slice(1).split('/');RT={v:'muvekkiller',c:decodeURIComponent(c||''),m:decodeURIComponent(m||'')};v='muvekkiller'}
-  else if(v==='kayitlar'){RT={v,c:decodeURIComponent(location.hash.slice(1).split('/')[1]||''),m:''}}
+  else if(v==='kayitlar'||v==='toplanti'){RT={v,c:decodeURIComponent(location.hash.slice(1).split('/')[1]||''),m:''}}
   else RT.v=VIEWS.includes(v)?v:'ozet';
   if(pv0==='defter'&&RT.v!=='defter'&&typeof PVL!=='undefined'&&PVL)closePv();
   if(RT.v==='defter'){const q=new URLSearchParams(location.hash.split('?')[1]||'').get('q');if(q!==null){$('#logQ').value=q}}
@@ -1716,6 +1759,7 @@ function renderViews(){TBLC=null;
   if(on('muvekkiller'))renderClients();
   if(on('defter'))renderSearch();
   if(on('yazisma'))cmUI();
+  if(on('toplanti'))mtUI();
   if(typeof cmNotify==='function')try{cmNotify()}catch(e){}
   if(on('kayitlar'))renderRecs();
   if(on('klasor'))renderKlasor();
@@ -2376,7 +2420,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cmp]');if(
 
 /* ---------- klasör gezgini + senkron ---------- */
 const jp=(...a)=>a.filter(Boolean).join('\\');
-async function listDir(path){const d=path?await dirAt(path,false):root,dirs=[],files=[];for await(const [n,h] of d.entries()){if(/^(\.|~\$)/.test(n)||n===DATAFILE||n===FTFILE)continue;if(h.kind==='directory')dirs.push(n);else files.push({n,h})}return {dirs:dirs.sort((a,b)=>a.localeCompare(b,LOC)),files}}
+async function listDir(path){const d=path?await dirAt(path,false):root,dirs=[],files=[];for await(const [n,h] of d.entries()){if(/^(\.|~\$)/.test(n)||n===DATAFILE||n===FTFILE||(!path&&n===MTDIR))continue;if(h.kind==='directory')dirs.push(n);else files.push({n,h})}return {dirs:dirs.sort((a,b)=>a.localeCompare(b,LOC)),files}}
 let KTREE=null;
 async function renderKlasor(){const el=$('#klB');if(!el)return;if(!root||!rootOk){el.innerHTML=`<div class="empty">${esc(tt('Önce kayıt klasörünü seç.'))}</div>`;return}
   const path=decodeURIComponent((location.hash.split('/').slice(1).join('/'))||'').replace(/\//g,'\\');
@@ -2439,6 +2483,7 @@ function filesFromDT(dt){const fl=[...(dt.files||[])],items=[...(dt.items||[])].
   return (async()=>{if(hp){const out=[];for(const h of await hp){if(!h)continue;if(h.kind==='directory')out.push(...await walk(h,h.name+'\\'));else{const f=await h.getFile();if(!/^(\.|~\$)/.test(f.name))out.push({name:f.name,lm:f.lastModified,file:f,rel:f.name})}}if(out.length)return out}return fromFiles(fl)})()}
 let dragN=0;const isFiles=e=>!DRAG&&[...(e.dataTransfer?.types||[])].includes('Files');
 document.addEventListener('dragenter',e=>{if(!isFiles(e))return;dragN++;const t=dropTarget();
+  if(RT?.v==='toplanti'){$('#dropAll').innerHTML=`<div><b>⤓ ${esc(tt('Bırak, toplantı arşivine eklensin'))}</b><span>${esc(tt('Ses kaydı ya da transkript'))}</span></div>`;$('#dropAll').hidden=false;return}
   $('#dropAll').innerHTML=`<div><b>⤓ ${esc(tt('Bırak, dosyalansın'))}</b><span>${esc(t?(t.m?tt`${t.c} › ${t.m} matter'ına dosyalanır`:tt`${t.c} müvekkiline dosyalanır`):tt('Dosya, klasör ya da Outlook e-postası bırakabilirsin'))}</span><small>${esc(tt('Bir müvekkil ya da matter satırının üstüne bırakırsan oraya dosyalanır.'))}</small></div>`;$('#dropAll').hidden=false});
 document.addEventListener('dragleave',e=>{if(!isFiles(e))return;if(--dragN<=0){dragN=0;$('#dropAll').hidden=true}});
 document.addEventListener('dragover',e=>{if(isFiles(e))e.preventDefault()});
@@ -2536,7 +2581,9 @@ async function cmScan(){if(CMBUSY)return;CMBUSY=true;const out=[];
       try{if(await h.queryPermission({mode:'readwrite'})!=='granted'){CMST[box]='perm';continue}
         for(const f of await walk(h)){if(/^_islendi\\/.test(f.rel))continue;f.box=box;f.cm=cmKey(box,f);f.crs=box==='in'?'RCV':'SNT';out.push(f)}CMST[box]='ok'}catch(e){CMST[box]='err'}}
     for(const f of out){if(CMM.has(f.cm))continue;let o={};
-      if(isMail(f.name)){try{const M=await parseMail(f);o={subject:M.subject,from:M.from,to:M.to,d:M.d?.getTime()||0,atts:M.atts.map(a=>a.name),cli:domClient(M)?.n||cmGuess(M)};if(f.box==='in')cdAdd(f,M,o)}catch(e){o={err:1}}delete f.mail}
+      if(isMail(f.name)){try{const M=await parseMail(f);o={subject:M.subject,from:M.from,to:M.to,d:M.d?.getTime()||0,atts:M.atts.map(a=>a.name),cli:domClient(M)?.n||cmGuess(M),ppl:mailPpl(M)};
+        if(f.box==='out'&&!S.myDom){const dm=domOf(o.ppl.from[0]?.e);if(dm&&!FREEM.test(domBase(dm))){S.myDom=dm;save('s',S)}}
+        if(f.box==='in')cdAdd(f,M,o)}catch(e){o={err:1}}delete f.mail}
       else{o={subject:f.name.replace(/\.[^.]*$/,''),atts:[],cli:cmGuess({subject:f.name.replace(/\.[^.]*$/,' '),body:''})}}
       CMM.set(f.cm,o)}
     CMI=out.sort((a,b)=>(CMM.get(b.cm)?.d||b.lm)-(CMM.get(a.cm)?.d||a.lm))}
@@ -2553,8 +2600,8 @@ function cmRow(f){const o=CMM.get(f.cm)||{},st=cmSt(f),k=esc(f.cm),d=o.d||f.lm;
     :st==='queued'?`<button type="button" data-cmf="${k}">${esc(tt('Yeniden aç'))}</button> <button type="button" class="quiet" data-cmu="${k}">${esc(tt('Yeniye al'))}</button>`
     :st==='ignored'?`<button type="button" class="quiet" data-cmu="${k}">${esc(tt('Geri al'))}</button>`:`<span class="sm mut">${esc(tt`${cmL()[f.cm]?.n||1} belge kaydedildi`)}</span>`;
   return `<tr class="${CMSEL.has(f.cm)?'sel':''}"><td class="ck">${st==='new'||st==='queued'?`<input type="checkbox" data-cms="${k}"${CMSEL.has(f.cm)?' checked':''} aria-label="${esc(tt('Seç'))}">`:''}</td>
-    <td><span class="rs">${f.box==='in'?'[RCV]':'[SNT]'}</span><div class="sub">${esc(tt(f.box==='in'?'Gelen':'Giden'))}</div></td><td class="sm" style="white-space:nowrap">${esc(fdate(d))}</td>
-    <td class="sm"><span class="who">${esc(cmWho(f,o)||'—')}</span></td>
+    <td><span class="rs">${f.box==='in'?'[RCV]':'[SNT]'}</span><div class="sub">${esc(tt(f.box==='in'?'Gelen':'Giden'))}</div></td><td class="sm" style="white-space:nowrap">${esc(fdate(d))}<div class="mut">${esc(ftm(d))}</div></td>
+    <td class="sm">${o.ppl?ppBlock(f.box==='in'?{from:o.ppl.from,cc:[],to:[],sig:o.ppl.sig}:{from:[],to:o.ppl.to,cc:o.ppl.cc},{max:3,noOrg:1}):`<span class="who">${esc(cmWho(f,o)||'—')}</span>`}</td>
     <td><b>${esc(o.subject||f.name)}</b>${o.err?` <span class="st w">${esc(tt('okunamadı'))}</span>`:''}<div class="cmatt">${fileIco(f.name)}${(o.atts||[]).slice(0,6).map(a=>`<span class="att">${fileIco(a)}${esc(a)}</span>`).join('')}${(o.atts||[]).length>6?`<span class="sm mut">+${o.atts.length-6}</span>`:''}</div></td>
     <td>${o.cli?`${cBadge(o.cli)}${esc(o.cli)}`:`<span class="sm mut">${esc(tt('onay ekranında'))}</span>`}</td><td style="text-align:right;white-space:nowrap">${act}</td></tr>`}
 function cmUI(){const cnt={new:0,queued:0,filed:0,ignored:0};for(const f of CMI)cnt[cmSt(f)]++;
@@ -2587,11 +2634,6 @@ const CDMON={ocak:0,subat:1,mart:2,nisan:3,mayis:4,haziran:5,temmuz:6,agustos:7,
 const CDWD={pazar:0,pazartesi:1,sali:2,carsamba:3,persembe:4,cuma:5,cumartesi:6,sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5,saturday:6};
 const CDREQ=/\b(lutfen|rica eder|rica olunur|rica ediyor|talep eder|talep ediyor|gerekmekte|gerekiyor|gereklidir|ihtiyac|bekliyoruz|bekleriz|bekliyorum|iletmeniz|gondermeniz|gonderilmesi|gonderebilir|imzalan|imzalay|imzaya|onaylan|onayiniz|onaylamaniz|incelemeniz|incelenmesi|inceleyip|degerlendirmeniz|degerlendirilmesi|hazirlanmasi|hazirlamaniz|bildirmeniz|bildirilmesi|teyit|donus yap|donusunuz|yanitlamaniz|cevap ver|katilim|hazir bulun|odenmesi|odeme yap|yatirilmasi|sunulmasi|teslim|please|kindly|could you|can you|would you|we need|you need|need you|required|requires|must|should|let us know|let me know|confirm|sign|review|send|provide|revert|respond|reply|approve|comment|attend|submit|pay)\b/;
 const CDDL=/\b(kadar|en gec|son gun|sure|suresi|vade|tarihine|itibaren|icinde|durusma|toplanti|gorusme|deadline|due|by|no later than|until|before|within|at the latest|hearing|meeting|eod|end of day)\b/;
-// e-posta metninden alıntı, imza ve selamlaşmayı ayıklar; cümlelere böler
-function cdSents(body){let t=String(body||'').replace(/\r/g,'');
-  const q=t.search(/^(>|-{2,} ?(original message|orijinal ileti|ileti)|_{5,}|from: |kimden: |gonderen: |gönderen: |on .{5,120} wrote:|.{5,120} tarihinde .{0,120} yazd[ıi]:)/im);if(q>0)t=t.slice(0,q);
-  const sg=t.search(/^\s*(saygılarımla|saygılarımızla|saygilarimla|iyi çalışmalar|best regards|kind regards|warm regards|regards,?|sincerely|thanks,|teşekkürler,|-- ?)\s*$/im);if(sg>20)t=t.slice(0,sg);
-  return t.split(/\n+|(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9"“(])/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>3&&!/^>/.test(x))}
 const cdGreet=x=>/^(sayın|sayin|merhaba|selam|değerli|degerli|dear|hi|hello|good (morning|afternoon|evening))\b/i.test(x)&&x.length<70&&x.replace(/^[^,]*,?/,'').trim().length<15;
 const cdUngreet=x=>(y=>y.charAt(0).toLocaleUpperCase('tr')+y.slice(1))(x.replace(/^(merhaba|selam|hello|hi)\s*,?\s+(?=\S)/i,'').replace(/^(sayın|sayin|değerli|degerli|dear)\s+[^,]{1,60},\s*/i,''));
 // bir cümledeki tarihleri bulur (mutlak, ay adıyla, göreli); base: e-postanın tarihi
@@ -2612,45 +2654,387 @@ function cdDates(x,base){const F=' '+fold(x)+' ',out=[],B=new Date(base||Date.no
   if(/ (bugun (icinde|mesai)|bugune kadar|by today|today by|gun sonuna|mesai bitimine|end of (the )?day|eod|by close of business|cob) /.test(F))add(0);
   if((r=F.match(/ (pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar|monday|tuesday|wednesday|thursday|friday|saturday|sunday)( gunu| e| ya| ye| a)? /))&&/ (kadar|by|until|before|gunu|e kadar|ya kadar) /.test(F)){const d=new Date(B);d.setHours(0,0,0,0);do d.setDate(d.getDate()+1);while(d.getDay()!==CDWD[r[1]]);out.push(d.getTime())}
   return out}
-function cdAnalyze(subj,body,base){const S0=cdSents(body),S1=S0.filter(x=>!cdGreet(x)).map(cdUngreet).filter(x=>x.length>3);
-  let sum=S1.filter(x=>x.length>=25).slice(0,2).join(' ');if(sum.length>320)sum=sum.slice(0,317).replace(/\s+\S*$/,'')+'…';
-  const todo=[],seen=new Set,dls=[];
-  for(const x of S1){const F=' '+fold(x)+' ',req=CDREQ.test(F)&&!/^(tesekkur|thank)/.test(fold(x));
-    if(req){const k=fold(x).slice(0,80);if(!seen.has(k)&&todo.length<6){seen.add(k);todo.push(x.length>220?x.slice(0,217).replace(/\s+\S*$/,'')+'…':x)}}
-    if(req||CDDL.test(F))for(const t of cdDates(x,base))if(t>=(base||0)-864e5)dls.push({d:t,x:x.length>160?x.slice(0,157)+'…':x})}
+/* ---------- kişiler ve kurumlar: adres, alan adı, ad ve imzadan şirket / büro tespiti ---------- */
+const FREEM=/^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|yandex|gmx|web|proton|protonmail|pm|zoho|mail|windowslive|superonline|mynet|ttmail|turk)$/;
+const ORGSFX=['avukatlik','muhendislik','danismanlik','gayrimenkul','denizcilik','madencilik','teknoloji','attorneys','consulting','partners','lojistik','otomotiv','tekstil','yazilim','software','ticaret','sanayi','holding','sigorta','insurance','yatirim','capital','finance','finans','academy','akademi','counsel','lawyers','medikal','saglik','pharma','energy','enerji','insaat','invest','turizm','kimya','media','medya','group','legal','hukuk','banka','grup','bank','tech','gida','ilac','law'];
+const KNOWNDOM={'adalet.gov.tr':['Adalet Bakanlığı','kamu'],'uyap.gov.tr':['UYAP','kamu'],'gib.gov.tr':['Gelir İdaresi Başkanlığı','kamu'],'rekabet.gov.tr':['Rekabet Kurumu','kamu'],'spk.gov.tr':['Sermaye Piyasası Kurulu','kamu'],'bddk.org.tr':['BDDK','kamu'],'kep.tr':['KEP','kamu'],'ptt.gov.tr':['PTT','kamu']};
+const BUROW=/(hukuk|avukat|law|legal|lawyer|attorney|counsel|llp|rechtsanw|kanzlei|abogad|avocat|noter|notary)/i;
+const ORGKS=[['cli','müvekkil'],['biz','bizim büro'],['buro','hukuk bürosu'],['org','şirket'],['kamu','kamu'],['kisi','bireysel']];
+const orgK=k=>tt((ORGKS.find(x=>x[0]===k)||[,''])[1]);
+// "Ad Soyad <a@b.com>, \"Soyad, Ad\" <c@d.com>; e@f.com" -> [{n,e}]
+function addrList(s){const out=[];let cur='',q=0,ang=0;for(const ch of String(s||'')){if(ch==='"')q^=1;else if(ch==='<')ang=1;else if(ch==='>')ang=0;if((ch===','||ch===';'||ch==='\n')&&!q&&!ang){out.push(cur);cur=''}else cur+=ch}out.push(cur);
+  const seen=new Set;return out.map(x=>{x=x.trim();if(!x)return null;const m=x.match(/^(.*?)<([^>]*)>\s*$/);let e=(m?m[2]:(x.match(/[^\s<>"',;]+@[^\s<>"',;]+/)||[''])[0]).trim().toLowerCase(),n=(m?m[1]:x.replace(e,'')).replace(/^[\s"']+|[\s"']+$/g,'').trim();
+    if(!/@/.test(e))e='';if(n.toLowerCase()===e)n='';if(!e&&!n)return null;const k=e||fold(n);if(seen.has(k))return null;seen.add(k);return {n,e}}).filter(Boolean)}
+const domOf=e=>(String(e||'').split('@')[1]||'').toLowerCase().replace(/[^a-z0-9.-]/g,'');
+const domBase=d=>{const p=d.split('.');let i=p.length-2;while(i>0&&/^(com|org|net|gov|edu|av|bel|gen|k12|co|ac|biz|info|web|tv|pol|tsk|mil|ltd|plc|or|ne)$/.test(p[i]))i--;return p[Math.max(0,i)]||d};
+function domPretty(d){let w=domBase(d).replace(/[-_]+/g,' ').split(' ');
+  w=w.flatMap(x=>{for(const s of ORGSFX)if(x.endsWith(s)&&x.length>s.length+2)return [x.slice(0,-s.length),s];return [x]});
+  return w.filter(Boolean).map(x=>/^(llp|llc|ltd|as|ag|gmbh|plc|inc)$/.test(x)?x.toUpperCase():cap(x)).join(' ')}
+function orgOf(p,sig){const d=domOf(p?.e),U=S.orgs||{};
+  if(d&&U[d])return {o:U[d].o,k:U[d].k||'org',d,u:1};
+  if(d&&KNOWNDOM[d])return {o:tt(KNOWNDOM[d][0]),k:KNOWNDOM[d][1],d};
+  if(d&&S.myDom&&(d===S.myDom||d.endsWith('.'+S.myDom)))return {o:S.firm||tt('Bizim büro'),k:'biz',d};
+  if(d){const b=domBase(d).replace(/[^a-z0-9]/g,'');
+    for(const c of D.clients){if(c.dom&&(d===c.dom||d.endsWith('.'+c.dom)))return {o:c.n,k:'cli',d};
+      for(const a of [c.n,...(c.a||[])]){const f=fold(a).replace(/ /g,'');if(f.length>=4&&b.length>=4&&(b===f||(b.length>=6&&f.startsWith(b))||b.startsWith(f)))return {o:c.n,k:'cli',d}}}
+    if(S.firm){const f=fold(S.firm).replace(/ /g,''),w=fold(S.firm).split(' ').find(x=>x.length>=4&&!BUROW.test(x));if(f&&(b===f||(w&&b.startsWith(w))))return {o:S.firm,k:'biz',d}}}
+  if(p?.o)return {o:p.o,k:BUROW.test(p.o)?'buro':'org',d};
+  const pm=String(p?.n||'').match(/[(\[|]\s*([^)\]|@]{2,60}?)\s*[)\]]?\s*$/);if(pm){const o=pm[1].trim();return {o,k:BUROW.test(o)?'buro':'org',d}}
+  if(sig)return {o:sig,k:BUROW.test(sig)?'buro':'org',d};
+  if(!d)return {o:'',k:'',d:''};
+  if(FREEM.test(d.split('.')[0])||FREEM.test(domBase(d)))return {o:tt('Bireysel'),k:'kisi',d};
+  const o=domPretty(d);return {o,k:BUROW.test(d)?'buro':/(^|\.)(gov|bel|edu|k12)(\.|$)|\.av\.tr$/.test(d)?(/\.av\.tr$/.test(d)?'buro':'kamu'):'org',d,g:1}}
+const ppName=p=>String(p.n||'').replace(/\s*[(\[|][^)\]|]*[)\]]?\s*$/,'').replace(/^(.+?),\s*(.+)$/,'$2 $1').trim()||p.e||'?';
+function ppChip(p,sig){const g=orgOf(p,sig);return `<span class="pp${g.k?' k-'+g.k:''}" title="${esc(p.e||'')}"><span class="ppn">${esc(ppName(p))}</span>${g.o?(g.d?`<button type="button" class="ppo" data-org="${esc(g.d)}" data-orgn="${esc(g.o)}" data-orgk="${esc(g.k)}" title="${esc(tt('Kurumu düzelt'))} · ${esc(g.d)}">${esc(g.o)}${g.g?'<i>?</i>':''}</button>`:`<span class="ppo">${esc(g.o)}</span>`):''}</span>`}
+function ppBlock(P,o){if(!P)return '';const rows=[['Kimden',P.from||[]],['Kime',P.to||[]],['CC',P.cc||[]]].filter(r=>r[1].length);if(!rows.length)return '';
+  const orgs=new Map;for(const [l,L] of rows)for(const p of L){const g=orgOf(p,l==='Kimden'?P.sig:'');if(!g.o)continue;const x=orgs.get(g.o)||{n:0,k:g.k};x.n++;orgs.set(g.o,x)}
+  return `<div class="ppb">${rows.map(([l,L])=>`<div class="ppr"><span class="ppl">${esc(tt(l))}</span><span class="ppv">${L.slice(0,o?.max||12).map(p=>ppChip(p,l==='Kimden'?P.sig:'')).join('')}${L.length>(o?.max||12)?`<span class="sm mut">+${L.length-(o?.max||12)}</span>`:''}</span></div>`).join('')}
+    ${orgs.size>0&&!o?.noOrg?`<div class="ppr"><span class="ppl">${esc(tt('Kurumlar'))}</span><span class="ppv">${[...orgs].sort((a,b)=>b[1].n-a[1].n).map(([n,x])=>`<span class="ppk k-${x.k}">${esc(n)} <small>${fold(orgK(x.k))===fold(n)?'':esc(orgK(x.k))}${x.n>1?' · '+x.n:''}</small></span>`).join('')}</span></div>`:''}</div>`}
+// imzadaki kurum satırı (gönderen için)
+const ORGLN=/(\bA\.?\s?Ş\.?|Ltd\.?\s?Şti|Hukuk Bürosu|Avukatlık (Ortaklığı|Bürosu)|\bHukuk\b|Law Firm|Law Office|\bLLP\b|\bLLC\b|\bGmbH\b|\bInc\.?|\bLtd\.?|Limited|Partners|Holding|Bankası|\bBank\b|Rechtsanwälte|Attorneys|Corporation|\bCorp\.?|\bGroup\b|\bGrup\b)/;
+function cdCut(body){let t=String(body||'').replace(/\r/g,'');const q=t.search(/^(>|-{2,} ?(original message|orijinal ileti|ileti)|_{5,}|from: |kimden: |gonderen: |gönderen: |on .{5,120} wrote:|.{5,120} tarihinde .{0,120} yazd[ıi]:)/im);return q>0?t.slice(0,q):t}
+const CDSIGN=/^\s*(saygılarımla|saygılarımızla|saygilarimla|iyi çalışmalar|best regards|kind regards|warm regards|regards|sincerely|thanks|teşekkürler|mit freundlichen grüßen|-- ?)[\s,.!]*$/im;
+function cdSigOrg(body){const t=cdCut(body),i=t.search(CDSIGN);if(i<0)return '';const L=t.slice(i).split('\n').slice(1,10).map(x=>x.trim()).filter(Boolean);
+  for(const l of L){if(l.length<3||l.length>80||/@|https?:|www\.|\d{5,}|^(tel|t|f|m|faks|fax|gsm|mobile|phone)\b/i.test(l))continue;if(ORGLN.test(l))return l.replace(/[\s,;|·-]+$/,'')}return ''}
+function mailPpl(M){return {from:addrList(M.from),to:addrList(M.to),cc:addrList(M.cc),sig:cdSigOrg(M.body)}}
+const fdt=t=>t?new Date(t).toLocaleString(LOC,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const ftm=t=>t?new Date(t).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'';
+let ORGD='';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(!b||!b.dataset.org)return;e.preventDefault();e.stopPropagation();ORGD=b.dataset.org;const g={o:b.dataset.orgn||'',k:b.dataset.orgk||'org'};
+  $('#orgD').textContent=tt`“${ORGD}” alan adından gelen ve giden herkes bu kuruma bağlanır.`;$('#orgN').value=g.o||'';$('#orgKd').innerHTML=ORGKS.map(([k,l])=>`<option value="${k}"${g.k===k?' selected':''}>${esc(tt(l))}</option>`).join('');
+  $('#orgCl').innerHTML=D.clients.map(c=>`<option value="${esc(c.n)}">`).join('');$('#orgDlg').showModal();$('#orgN').select()},true);
+document.addEventListener('submit',e=>{if(e.target.id!=='orgF')return;e.preventDefault();const n=$('#orgN').value.trim(),k=$('#orgKd').value,d=ORGD;$('#orgDlg').close();if(!d)return;S.orgs=S.orgs||{};
+  if(e.submitter?.value==='reset'){delete S.orgs[d];if(S.myDom===d)S.myDom=''}else if(n){S.orgs[d]={o:n,k};if(k==='biz')S.myDom=d;else if(S.myDom===d)S.myDom='';const c=k==='cli'&&regOf(n);if(c&&!c.dom){c.dom=d;persist?.()}}
+  save('s',S);try{cdUI()}catch(x){}try{cmUI()}catch(x){}try{mtRefresh()}catch(x){}say(tt`“${d}” → ${n||tt('otomatik')}`)});
+
+/* ---------- e-posta analizi: özet, yapılacaklar, beklenenler, deadline ---------- */
+const CDBOIL=/(gizli(lik)? (bilgi|ve|olup)|confidential|bu (e ?posta|ileti|mesaj)(nin|in)? (ve ek|icerig|gizli|yalnizca|sadece)|this (e ?mail|message|communication) (and any|is intended|may contain|contains)|intended (solely|only)|yasal uyari|disclaimer|sent from my|gonderildi$|unsubscribe|virus|cevreyi dusun|before printing|consider the environment|kvkk|kisisel verilerin korunmasi|privileged)/;
+const CDCOMMIT=/\b(gonderecegiz|gonderecegim|iletecegiz|iletecegim|paylasacagiz|paylasacagim|donecegiz|donecegim|donus yapacagiz|donus yapacagim|hazirlayacagiz|hazirlayacagim|bilgi verecegiz|bilgi verecegim|yapacagiz|yapacagim|we will|we ll|i will|i ll|will send|will revert|will share|will provide|will come back|will be sent)\b/;
+const CDVERB=[[/gonder|send|ilet|forward/,'Gönder'],[/imza|sign/,'İmzala'],[/incele|review|gozden gecir|degerlendir|comment/,'İncele'],[/hazirla|prepare|draft/,'Hazırla'],[/onay|approve|confirm|teyit/,'Onayla'],[/\bode|odenmesi|pay/,'Öde'],[/sun|submit|provide|sagla|temin/,'Sağla'],[/bildir|inform|let us know|let me know/,'Bildir']];
+const CDREQ2=/ (rica|talep) (eder|ediyor|olunur|ederiz|ederim)|[a-z]m[ae]niz(i)? (rica|talep|gerek|bekle|onemle)|[a-z](ilmesi|ilmasi|ulmesi|ulmasi|nmasi|nmesi) (rica|talep|gerek|bekle)|[a-z]y?[ae]bilir mi(siniz|sin)? /;
+const CDBUL=/^\s*([-•*·▪–]|\(?\d{1,2}[.)]|\(?[a-zA-Z][.)])\s+/;
+// e-posta metninden alıntı, imza ve selamlaşmayı ayıklar; cümlelere böler (madde işaretleri korunur)
+function cdSents(body){let t=cdCut(body);const sg=t.search(CDSIGN);if(sg>20)t=t.slice(0,sg);
+  const out=[];for(const line of t.split(/\n+/)){const bul=CDBUL.test(line);const L=line.replace(CDBUL,'').split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9"“(])/);
+    L.forEach((x,i)=>{x=x.replace(/\s+/g,' ').trim();if(x.length>3&&!/^>/.test(x))out.push(bul&&i===0?Object.assign(new String(x),{bul:1}):x)})}
+  return out}
+function cdTask(x){let y=String(x).replace(CDBUL,'').trim();
+  y=y.replace(/^(ayrıca|ek olarak|bu (kapsamda|nedenle|çerçevede)|bu doğrultuda|son olarak|öncelikle|bununla birlikte|also|additionally|in addition)[, ]+/i,'');
+  y=y.replace(/^(lütfen|rica ederiz|rica ederim|kindly|please|could you( please| kindly)?|can you( please)?|would you( please| kindly)?|would you be able to|we would (appreciate|be grateful) if you could|i would (appreciate|be grateful) if you could)[, ]+/i,'');
+  y=y.replace(/(\p{L}+?)m[ae]n[ıi]z[ıi]?\s+(rica|talep|bekler|gerek|önemle|arz)\S*(\s+\S+)?\s*[.!]*$/u,'$1');
+  y=y.replace(/(\p{L}+?)(?:[ıiuü]lmas[ıi]|[ıiuü]lmes[ıi]|nmas[ıi]|nmes[ıi])\s+(rica|talep|gerek|bekle)\S*(\s+\S+)?\s*[.!]*$/u,'$1');
+  y=y.replace(/(\p{L}+?)y?[ae]bilir\s+mi(siniz|sin|yiz)?\s*\??$/u,'$1');
+  y=y.replace(/[,\s]*(lütfen|please|thank you|thanks|teşekkürler|teşekkür ederiz|şimdiden teşekkürler)[.!]*$/i,'').replace(/\s*[.!?]+$/,'').trim();
+  return y.length>3?cap(y):String(x)}
+function cdScore(x,i,subjW){const F=' '+fold(x)+' ';if(CDBOIL.test(F.trim()))return -99;let s=0;
+  if(CDREQ.test(F)||CDREQ2.test(F))s+=3;if(CDDL.test(F))s+=1.5;if(/\d/.test(x))s+=.5;if(i<3)s+=1.2-i*.3;
+  let ov=0;for(const w of subjW)if(F.includes(' '+w+' '))ov++;s+=Math.min(2,ov*.7);
+  if(x.length<25)s-=2;if(x.length>300)s-=1;if(/^(tesekkur|thank|iyi calismalar|bilgilerinize|bilginize|for your information)/.test(fold(x)))s-=2;return s}
+const cdShort=(x,n)=>x.length>n?x.slice(0,n-3).replace(/\s+\S*$/,'')+'…':x;
+const cdTags=(F,hasT)=>[[/(toplanti|gorusme|meeting|zoom|teams|webex|video konferans|conference call|\bcall\b)/,'Toplantı'],[/(durusma|hearing|kesif|bilirkisi|mahkeme|court)/,'Duruşma'],[/(fatura|invoice|odeme|payment|dekont|havale|eft)/,'Ödeme'],[/(sozlesme|agreement|contract|taslak|draft|redline|markup)/,'Sözleşme'],[/(tebligat|teblig|ihtarname|notice|notification)/,'Tebligat']].filter(([r])=>r.test(F)).map(x=>x[1]).concat(hasT?['Talep']:['Bilgi']);
+function cdAnalyze(subj,body,base,atts){const S0=cdSents(body),S1=S0.filter(x=>!cdGreet(String(x))).map(x=>{const y=cdUngreet(String(x));return x.bul?Object.assign(new String(y),{bul:1}):y}).filter(x=>x.length>3&&!CDBOIL.test(fold(String(x))));
+  const subjW=fold(subj||'').split(' ').filter(w=>w.length>3&&!/^(fwd|ynt|re|ileti|konu|hakkinda)$/.test(w));
+  const todo=[],wait=[],seen=new Set,dls=[],used=new Set;let lead=null,leadN=0;
+  const push=(x,d,src)=>{const t=cdTask(x),k=fold(t).slice(0,70);if(seen.has(k)||todo.length>=8)return;seen.add(k);const o=(String(x).match(/^(\p{Lu}\p{Ll}+ (?:Bey|Hanım|Hn\.?))[, ]/u)||String(x).match(/@(\p{L}{2,})/u)||[])[1];todo.push({x:cdShort(t,220),d:d||null,src,...(o?{o}:{}),...(t!==String(x)?{q:cdShort(String(x),300)}:{})})};
+  for(const [si,s] of S1.entries()){const n0=todo.length+wait.length;const x=String(s),F=' '+fold(x)+' ',isQ=/\?\s*$/.test(x),req=(CDREQ.test(F)||CDREQ2.test(F))&&!/^(tesekkur|thank)/.test(fold(x)),com=CDCOMMIT.test(F),ds=cdDates(x,base).filter(t=>t>=(base||0)-864e5);
+    if(s.bul&&lead&&leadN<10){leadN++;push(`${tt(lead.v)}: ${x.replace(/[.;,]$/,'')}`,ds[0]||lead.d,'list');continue}
+    if(!s.bul)lead=null;
+    if(com&&!isQ&&!/ (lutfen|rica|please|kindly|could you|can you|would you|misiniz|musunuz) /.test(F))wait.push({x:cdShort(x,200),d:ds[0]||null});
+    else if(req){if(/:\s*$/.test(x)){const v=CDVERB.find(([r])=>r.test(F));lead={v:v?v[1]:'Yap',d:ds[0]||null};leadN=0;if(!v)push(x.replace(/:\s*$/,''),ds[0],'req')}else push(x,ds[0],'req')}
+    else if(isQ&&x.length>=20&&!/(nasilsiniz|how are you)/.test(F))push(`${tt('Yanıtla')}: ${x}`,ds[0],'q');
+    if(req||CDDL.test(F))for(const t of ds)dls.push({d:t,x:cdShort(x,160)});if(todo.length+wait.length>n0||(lead&&!s.bul))used.add(si)}
+  const sc=S1.map((x,i)=>({x:String(x),i,s:cdScore(String(x),i,subjW)})).filter(o=>o.s>-50),free=sc.filter(o=>!used.has(o.i)&&!S1[o.i].bul);
+  const top=[...(free.some(o=>o.s>-1&&o.x.length>=20)?free:sc)].sort((a,b)=>b.s-a.s),gist=top[0]?.x||'',pts=top.slice(1).filter(o=>o.s>-0.5&&o.x.length>=20).slice(0,3).sort((a,b)=>a.i-b.i).map(o=>cdShort(o.x,180));
   {const F=' '+fold(subj||'')+' ';if(CDDL.test(F)||/ (acil|urgent|asap) /.test(F))for(const t of cdDates(subj,base))if(t>=(base||0)-864e5)dls.push({d:t,x:subj})}
+  const BF=' '+fold(S1.join(' '))+' ';
+  if((atts||[]).length&&/ (ekte|ekli|ekteki|iliskte|ilisikte|attached|enclosed|attachment|attachments) /.test(BF)&&!todo.some(t=>/incele|review/i.test(fold(t.x))))todo.push({x:`${tt('Ekleri incele')}: ${atts.slice(0,3).join(', ')}${atts.length>3?' …':''}`,d:null,src:'att'});
   const dl=[...new Map(dls.sort((a,b)=>a.d-b.d).map(o=>[new Date(o.d).toDateString(),o])).values()].slice(0,3);
-  return {sum:sum||String(subj||''),todo,dl,urg:/\b(acil|urgent|asap|ivedi)\b/.test(fold((subj||'')+' '+S1.slice(0,3).join(' ')))}}
-function cdAdd(f,M,o){if(CD[f.cm])return;const base=M.d?.getTime()||f.lm;CD[f.cm]={s:M.subject||f.name,from:M.from||'',d:base,cli:o.cli||'',atts:o.atts||[],...cdAnalyze(M.subject,M.body,base),ok:[],done:0,at:Date.now()};cdSave()}
+  const tags=cdTags(' '+fold(subj||'')+BF,todo.length);
+  return {sum:[gist,...pts].join(' ')||String(subj||''),gist:cdShort(gist,260)||String(subj||''),pts,todo,wait:wait.slice(0,4),dl,tags,urg:/\b(acil|urgent|asap|ivedi)\b/.test(fold((subj||'')+' '+S1.slice(0,3).join(' ')))}}
+const CDV3=3;
+function cdAdd(f,M,o){const old=CD[f.cm];if(old&&old.v>=CDV3)return;const base=M.d?.getTime()||f.lm;const A=cdAnalyze(M.subject,M.body,base,o.atts||[]);
+  const man=(old?.todo||[]).map((t,i)=>[t,old.ok?.[i]]).filter(([t])=>t&&t.src==='man');
+  CD[f.cm]={s:M.subject||f.name,from:M.from||'',d:base,rcv:M.rcv?.getTime?.()||0,cli:o.cli||old?.cli||'',atts:o.atts||[],ppl:mailPpl(M),...A,todo:[...A.todo,...man.map(x=>x[0])],ok:[...A.todo.map(()=>!!old?.done),...man.map(x=>!!x[1])],done:old?.done||0,at:old?.at||Date.now(),v:CDV3};cdSave()}
 const cdLeft=t=>{const d0=new Date();d0.setHours(0,0,0,0);return Math.round((t-d0.getTime())/864e5)};
 const cdOpen=()=>Object.entries(CD).filter(([,v])=>!v.done);
+const tdo=t=>typeof t==='string'?{x:t}:t||{x:''};
+const dLbl=n=>n<0?tt`${-n} gün geçti`:n===0?tt('bugün'):n===1?tt('yarın'):tt`${n} gün kaldı`;
+const dCls=n=>n==null?'':n<0?'late':n<=2?'soon':'ok';
+function cdCard(k,v){const f=CMI.find(x=>x.cm===k),st=f?cmSt(f):'filed',canF=f&&(st==='new'||st==='queued'),dl=v.dl?.[0],n=dl?cdLeft(dl.d):null;const dcls=dCls(n);
+  const T=(v.todo||[]).map(tdo),tags=(v.tags||[]).filter(t=>t!=='Talep'&&t!=='Bilgi');
+  return `<article class="cdc ${dcls}${v.urg?' urg':''}" data-cdc="${esc(k)}"><div class="cdh"><b>${esc(v.s||'')}</b>${v.urg?`<span class="cddl late">${esc(tt('ACİL'))}</span>`:''}${tags.map(t=>`<span class="cdtag">${esc(tt(t))}</span>`).join('')}${v.cli?`<span class="sm">${cBadge(v.cli)}${esc(v.cli)}</span>`:''}<span class="sm mut cdst">${esc(tt(st==='new'?'dosyalanmadı':st==='queued'?'kuyrukta':st==='ignored'?'yoksayıldı':'dosyalandı'))}</span></div>
+    <div class="cdtm">🕑 ${esc(tt('Gönderim'))}: <b>${esc(fdt(v.d))}</b>${v.rcv&&Math.abs(v.rcv-v.d)>3e5?` <span class="mut">· ${esc(tt('Alındı'))}: ${esc(fdt(v.rcv))}</span>`:''}</div>
+    ${v.ppl?ppBlock(v.ppl):`<div class="sm mut">${esc(v.from||'')}</div>`}
+    ${dl?`<div class="cddl ${dcls}">⏰ ${esc(tt('Deadline'))}: <b>${esc(fdate(dl.d))}</b> · ${esc(dLbl(n))}<span class="cdq">“${esc(dl.x)}”</span>${v.dl.length>1?`<span class="sm"> ${esc(tt('diğer tarihler'))}: ${v.dl.slice(1).map(o=>esc(fdate(o.d))).join(', ')}</span>`:''}</div>`:''}
+    <div class="cdtt">${esc(tt('Özet'))}</div><p class="cds"><b>${esc(v.gist||v.sum||'')}</b></p>${(v.pts||[]).length?`<ul class="cdp">${v.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+    ${(v.atts||[]).length?`<div class="cmatt">${v.atts.slice(0,6).map(a=>`<span class="att">${fileIco(a)}${esc(a)}</span>`).join('')}</div>`:''}
+    <div class="cdtt">${esc(tt('Yapılacaklar'))}</div>${T.length?`<ul class="cdt">${T.map((t,i)=>{const m=t.d!=null?cdLeft(t.d):null;return `<li class="${v.ok?.[i]?'ok':''}"><label title="${esc(t.q||'')}"><input type="checkbox" data-cdk="${esc(k)}" data-i="${i}"${v.ok?.[i]?' checked':''}><span>${esc(t.x)}${t.o?` <span class="tdo">→ ${esc(t.o)}</span>`:''}${t.d!=null?` <span class="tdd ${dCls(m)}">${esc(fdate(t.d))}</span>`:''}</span></label><button type="button" class="cdx" data-cdrm="${esc(k)}" data-i="${i}" title="${esc(tt('Sil'))}">×</button></li>`}).join('')}</ul>`:`<div class="sm mut">${esc(tt('Senden istenen bir şey bulamadım; bilgi amaçlı görünüyor.'))}</div>`}
+    <form class="cdadd" data-cdadd="${esc(k)}"><input placeholder="${esc(tt('Görev ekle…'))}" aria-label="${esc(tt('Görev ekle'))}"><button type="submit">${esc(tt('Ekle'))}</button></form>
+    ${(v.wait||[]).length?`<div class="cdtt">${esc(tt('Karşı taraftan beklenen'))}</div><ul class="cdp">${v.wait.map(w=>`<li>${esc(w.x)}${w.d?` <span class="tdd">${esc(fdate(w.d))}</span>`:''}</li>`).join('')}</ul>`:''}
+    <div class="cda">${(v.tags||[]).includes('Toplantı')?`<button type="button" data-mtfrom="${esc(k)}">${esc(tt('Toplantı oluştur'))}</button>`:''}${canF?`<button type="button" class="primary" data-cmf="${esc(k)}">${esc(tt('Dosyala'))}</button>`:''}<button type="button" data-cdd="${esc(k)}">${esc(tt(v.done?'Yeniden aç':'Tamamlandı'))}</button></div></article>`}
 function cdUI(){const el=$('#cdB');if(!el)return;const all=Object.entries(CD),open=all.filter(([,v])=>!v.done),done=all.filter(([,v])=>v.done);
   const L=(CDV==='done'?done:open).sort((a,b)=>{const x=a[1].dl?.[0]?.d??Infinity,y=b[1].dl?.[0]?.d??Infinity;return (CDV==='open'?x-y:0)||(b[1].d||0)-(a[1].d||0)});
   const dlN=open.filter(([,v])=>v.dl?.length&&cdLeft(v.dl[0].d)<=7).length;
   $('#cdSum').innerHTML=`<span class="seg cdv"><button type="button" data-cdv="open" class="${CDV==='open'?'on':''}">${esc(tt('Açık'))} ${open.length}</button><button type="button" data-cdv="done" class="${CDV==='done'?'on':''}">${esc(tt('Tamamlanan'))} ${done.length}</button></span>${dlN?` <span class="cddl soon">${esc(tt`${dlN} yazışmada 7 gün içinde deadline`)}</span>`:''}`;
   if(!CMB.in&&!all.length){el.innerHTML=`<div class="empty">${esc(tt('Gelen e-postaların klasörünü Correspondence sekmesinde tanımla; gelen her e-postayı burada özetler, yapılacakları ve deadline\'ları çıkarırım.'))} <a class="btn" href="#yazisma">${esc(tt('Correspondence\'a git'))}</a></div>`;return}
   if(!L.length){el.innerHTML=`<div class="empty">${esc(tt(CDV==='open'?'Açık yazışma yok. Yeni e-posta gelince burada özetlenir.':'Tamamlanan yazışma yok.'))}</div>`;return}
-  el.innerHTML=`<div class="cdl">${L.slice(0,60).map(([k,v])=>{const f=CMI.find(x=>x.cm===k),st=f?cmSt(f):'filed',canF=f&&(st==='new'||st==='queued'),dl=v.dl?.[0],n=dl?cdLeft(dl.d):null;
-    const dcls=n==null?'':n<0?'late':n<=2?'soon':'ok',dtx=n==null?'':n<0?tt`${-n} gün geçti`:n===0?tt('bugün'):n===1?tt('yarın'):tt`${n} gün kaldı`;
-    return `<article class="cdc ${dcls}${v.urg?' urg':''}" data-cdc="${esc(k)}"><div class="cdh"><b>${esc(v.s||'')}</b>${v.urg?`<span class="cddl late">${esc(tt('ACİL'))}</span>`:''}<span class="sm mut">${esc(v.from||'')} · ${esc(fdate(v.d))}</span>${v.cli?`<span class="sm">${cBadge(v.cli)}${esc(v.cli)}</span>`:''}<span class="sm mut cdst">${esc(tt(st==='new'?'dosyalanmadı':st==='queued'?'kuyrukta':st==='ignored'?'yoksayıldı':'dosyalandı'))}</span></div>
-      ${dl?`<div class="cddl ${dcls}">⏰ ${esc(tt('Deadline'))}: <b>${esc(fdate(dl.d))}</b> · ${esc(dtx)}<span class="cdq">“${esc(dl.x)}”</span>${v.dl.length>1?`<span class="sm"> ${esc(tt('diğer tarihler'))}: ${v.dl.slice(1).map(o=>esc(fdate(o.d))).join(', ')}</span>`:''}</div>`:''}
-      <p class="cds">${esc(v.sum)}</p>${(v.atts||[]).length?`<div class="cmatt">${v.atts.slice(0,6).map(a=>`<span class="att">${fileIco(a)}${esc(a)}</span>`).join('')}</div>`:''}
-      ${v.todo?.length?`<div class="cdtt">${esc(tt('Yapılacaklar'))}</div><ul class="cdt">${v.todo.map((t,i)=>`<li class="${v.ok?.[i]?'ok':''}"><label><input type="checkbox" data-cdk="${esc(k)}" data-i="${i}"${v.ok?.[i]?' checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul>`:`<div class="sm mut">${esc(tt('Senden istenen bir şey bulamadım; bilgi amaçlı görünüyor.'))}</div>`}
-      <div class="cda">${canF?`<button type="button" class="primary" data-cmf="${esc(k)}">${esc(tt('Dosyala'))}</button>`:''}<button type="button" data-cdd="${esc(k)}">${esc(tt(v.done?'Yeniden aç':'Tamamlandı'))}</button></div></article>`}).join('')}</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cdv],[data-cdd]');if(!b)return;
-  if(b.dataset.cdv){CDV=b.dataset.cdv;return cdUI()}const v=CD[b.dataset.cdd];if(v){v.done=v.done?0:1;cdSave();cdUI();apDesk()}});
+  const ae=document.activeElement,keep=ae?.closest?.('[data-cdadd]')?.dataset.cdadd,kv=keep&&ae.value;
+  el.innerHTML=`<div class="cdl">${L.slice(0,60).map(([k,v])=>cdCard(k,v)).join('')}</div>`;
+  if(keep){const i=el.querySelector(`[data-cdadd="${CSS.escape(keep)}"] input`);if(i){i.value=kv;i.focus()}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cdv],[data-cdd],[data-cdrm]');if(!b)return;
+  if(b.dataset.cdv){CDV=b.dataset.cdv;return cdUI()}
+  if(b.dataset.cdrm){const v=CD[b.dataset.cdrm];if(!v)return;const i=+b.dataset.i;v.todo.splice(i,1);(v.ok||[]).splice(i,1);cdSave();cdUI();apDesk();return}
+  const v=CD[b.dataset.cdd];if(v){v.done=v.done?0:1;cdSave();cdUI();apDesk()}});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-cdadd]');if(!f)return;e.preventDefault();const v=CD[f.dataset.cdadd],i=f.querySelector('input'),x=i.value.trim();if(!v||!x)return;
+  const ds=cdDates(x,Date.now());v.todo=v.todo||[];v.ok=v.ok||[];v.todo.push({x,d:ds[0]||null,src:'man'});v.ok[v.todo.length-1]=false;v.done=0;i.value='';cdSave();cdUI();apDesk()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.cdk===undefined)return;const v=CD[t.dataset.cdk];if(!v)return;v.ok=v.ok||[];v.ok[+t.dataset.i]=t.checked;
   if(v.todo.length&&v.todo.every((x,i)=>v.ok[i]))v.done=1;cdSave();cdUI();apDesk()});
+
 /* ---------- Approval desk: onayını bekleyen her şey ---------- */
 function apDesk(){const el=$('#apDesk');if(!el)return;const P=pending().filter(i=>!files[i].demo).length,N=cmNew(),Q=CMI.filter(f=>cmSt(f)==='queued'),O=cdOpen(),DL=O.filter(([,v])=>v.dl?.length&&cdLeft(v.dl[0].d)<=3),T=O.reduce((n,[,v])=>n+(v.todo||[]).filter((x,i)=>!v.ok?.[i]).length,0);
   const rows=[[P,'belge onay ekranında bekliyor',`<a class="btn" href="#belgeler">${esc(tt('İncelemeye devam'))}</a>`],
     [N.length,'yeni yazışma dosyalanmayı bekliyor',`<button type="button" class="primary" data-cm="all">${esc(tt('Hepsini dosyala'))}</button> <a class="btn" href="#yazisma">${esc(tt('Göster'))}</a>`],
     [Q.length,'yazışmanın onayı yarım kaldı',`<a class="btn" href="#yazisma">${esc(tt('Kuyruğa bak'))}</a>`],
     [DL.length,'yazışmada 3 gün içinde deadline var',`<button type="button" data-apgo="cdP">${esc(tt('Desk\'e git'))}</button>`],
-    [T,'yazışmalardan çıkan yapılacak iş açık',`<button type="button" data-apgo="cdP">${esc(tt('Desk\'e git'))}</button>`]].filter(r=>r[0]);
+    [T,'yazışmalardan çıkan yapılacak iş açık',`<button type="button" data-apgo="cdP">${esc(tt('Desk\'e git'))}</button>`],
+    [(typeof MT!=='undefined'?MT:[]).reduce((n,m)=>n+(m.todo||0),0),'toplantılardan çıkan görev açık',`<a class="btn" href="#toplanti">${esc(tt('Toplantılara git'))}</a>`]].filter(r=>r[0]);
   el.innerHTML=rows.length?`<div class="apl">${rows.map(([n,t,a])=>`<div class="apr"><b>${n}</b><span>${esc(tt(t))}</span><span class="apa">${a}</span></div>`).join('')}</div>`:`<div class="empty">✓ ${esc(tt('Onayını bekleyen bir şey yok.'))}</div>`}
 if(RT?.v==='ozet')try{apDesk();cdUI()}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-apgo]');if(b)$('#'+b.dataset.apgo)?.scrollIntoView({behavior:'smooth',block:'start'})});
+/* ---------- Treffungmeisterin: toplantı arşivi, ses kaydı, canlı transkript, zaman damgalı notlar ---------- */
+const MTDIR='_toplantilar',MTAU=/\.(mp3|m4a|wav|webm|ogg|oga|opus|aac|flac|mp4|m4v|mov|wma|amr|3gp|mpga|mpeg)$/i,MTTX=/\.(vtt|srt|txt|md|docx|json|pdf|rtf)$/i;
+const MTTAGS=[['not','Not'],['karar','Karar'],['gorev','Görev'],['soru','Soru'],['onemli','Önemli']];
+var MTF=new Map,MT=load('mt',[]),MTL=false,MTCUR=null,MTQ='',MTC='',MTTAG='not',MTSV=null,MTR=null,MTURL=new Map;
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const mmss=t=>{if(t==null||isNaN(t))return '';t=Math.max(0,Math.floor(t));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+pad(m,2):m)+':'+pad(s,2)};
+const fstamp=t=>{const d=new Date(t);return `${d.getFullYear()}${pad(d.getMonth()+1,2)}${pad(d.getDate(),2)}-${pad(d.getHours(),2)}${pad(d.getMinutes(),2)}`};
+const mtIdx=()=>{MT=[...MTF.values()].map(o=>({id:o.id,t:o.t,at:o.at,c:o.c,m:o.m,dir:o.dir,n:o.notes?.length||0,tr:o.tr?.length||0,au:o.au?.length||0,dur:(o.au||[]).reduce((s,a)=>s+(a.dur||0),0),todo:(o.todo||[]).filter(t=>!t.ok).length}));save('mt',MT)};
+async function mtBase(create){return root.getDirectoryHandle(MTDIR,{create})}
+async function mtLoad(force){if(MTL&&!force)return;if(!root||!rootOk)return;MTL=true;const got=new Map;
+  try{const d=await mtBase(false);for await(const [n,h] of d.entries()){if(h.kind!=='directory')continue;try{const o=JSON.parse(await (await (await h.getFileHandle('meeting.json')).getFile()).text());if(o&&o.id){o.dir=n;got.set(o.id,o)}}catch(e){}}}catch(e){}
+  for(const [k,o] of MTF)if(!got.has(k))got.set(k,o);MTF=got;if(MTCUR&&got.has(MTCUR.id))MTCUR=got.get(MTCUR.id);mtIdx()}
+const mtDirName=o=>{const d=new Date(o.at);return clean(`${d.getFullYear()}-${pad(d.getMonth()+1,2)}-${pad(d.getDate(),2)} ${pad(d.getHours(),2)}${pad(d.getMinutes(),2)} ${(o.t||'').slice(0,60)} ${o.id.slice(-4)}`)};
+async function mtFolder(o){const b=await mtBase(true);if(!o.dir)o.dir=mtDirName(o);return b.getDirectoryHandle(o.dir,{create:true})}
+async function mtWrite(d,name,data){const w=await (await d.getFileHandle(name,{create:true})).createWritable();await w.write(data);await w.close()}
+async function mtSave(o){if(!o)return;o.upd=Date.now();MTF.set(o.id,o);mtIdx();if(!root||!rootOk)return false;
+  try{const d=await mtFolder(o);await mtWrite(d,'meeting.json',JSON.stringify(o));await mtWrite(d,'Tutanak.md',mtMd(o));$('#mtSt')&&($('#mtSt').textContent=tt`Kaydedildi · ${ftm(Date.now())}`);return true}
+  catch(e){say(tt('Toplantı kaydedilemedi: ')+e.message);return false}}
+function mtDirty(o=MTCUR){if(!o)return;$('#mtSt')&&($('#mtSt').textContent=tt('Kaydediliyor…'));clearTimeout(MTSV);MTSV=setTimeout(()=>mtSave(o),900)}
+function mtNew(pre){if(!root||!rootOk){location.hash='toplanti';return say(tt('Toplantılar kayıt klasörüne kaydedilir; önce kayıt klasörünü seç.'))}
+  const o={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:pre?.t||tt('Toplantı'),at:pre?.at||Date.now(),c:pre?.c||'',m:pre?.m||'',loc:pre?.loc||'',ppl:pre?.ppl||[],notes:[],tr:[],au:[],files:[],todo:[],v:1};
+  MTF.set(o.id,o);MTCUR=o;mtIdx();if(pre)mtSave(o);location.hash='toplanti/'+o.id;return o}
+// transkript dosyalarını ayrıştırır: VTT (Teams), SRT, JSON (Whisper vb.), düz metin ("[00:01] Ad: metin", "Ad  0:05" + alt satır)
+function mtParseTr(s,ext){s=String(s||'').replace(/\r/g,'').replace(/^﻿/,'');const out=[];
+  const ts=x=>{const m=String(x||'').trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?$/);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3])+(m[4]?+('0.'+m[4]):0):null};
+  if(ext==='json'){try{let j=JSON.parse(s);j=j.segments||j.results||j.utterances||j.transcript?.segments||j;if(Array.isArray(j))for(const x of j){const t=x.start??x.start_time??x.startTime??x.offset,tx=x.text??x.transcript??x.content;if(tx)out.push({t:typeof t==='number'?t:ts(t),sp:String(x.speaker??x.speaker_label??''),x:String(tx).trim()})}}catch(e){}if(out.length)return out}
+  if(/-->/.test(s)){for(const b of s.split(/\n{2,}/)){const L=b.split('\n').filter(Boolean),i=L.findIndex(l=>/-->/.test(l));if(i<0)continue;const [a,e]=L[i].split('-->').map(x=>ts(x.trim().split(/\s/)[0]));
+      let tx=L.slice(i+1).join(' ').trim(),sp='';const v=tx.match(/<v\s+([^>]+)>/);if(v)sp=v[1].trim();tx=tx.replace(/<[^>]+>/g,'').trim();if(!tx)continue;const m=!sp&&tx.match(/^([\p{L}][\p{L} .'’-]{1,40}):\s+(.+)$/u);if(m){sp=m[1];tx=m[2]}
+      const last=out[out.length-1];if(last&&last.sp===sp&&a!=null&&last.e!=null&&a-last.e<1.5&&last.x.length<400){last.x+=' '+tx;last.e=e}else out.push({t:a,e,sp,x:tx})}return out}
+  let pend=null;for(const raw of s.split('\n')){const l=raw.trim();let m;if(!l){pend=null;continue}
+    if((m=l.match(/^\[?((?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?)\]?\s*[-–]?\s*(?:([\p{L}][\p{L}\d .'’-]{0,40}?)\s*:\s+)?(.+)$/u))){out.push(pend={t:ts(m[1]),sp:m[2]||'',x:m[3]});continue}
+    if((m=l.match(/^([\p{L}][\p{L}\d .'’-]{0,40}?)\s*[(\[]((?:\d+:)?\d{1,2}:\d{2})[)\]]\s*:?\s*(.*)$/u))){out.push(pend={t:ts(m[2]),sp:m[1].trim(),x:m[3]||''});continue}
+    if((m=l.match(/^([\p{L}][\p{L}\d .'’-]{0,40}?)\s+((?:\d+:)?\d{1,2}:\d{2})$/u))){out.push(pend={t:ts(m[2]),sp:m[1].trim(),x:''});continue}
+    if((m=l.match(/^((?:\d+:)?\d{1,2}:\d{2})$/))){out.push(pend={t:ts(m[1]),sp:'',x:''});continue}
+    if((m=l.match(/^([\p{L}][\p{L} .'’-]{1,40}):\s+(.+)$/u))){out.push(pend={t:null,sp:m[1],x:m[2]});continue}
+    if(pend)pend.x=(pend.x+' '+l).trim();else out.push(pend={t:null,sp:'',x:l})}
+  return out.filter(x=>x.x)}
+const mtUniq=(o,n)=>{const ex=new Set([...(o.au||[]).map(a=>a.f),...(o.files||[])]);let x=n.replace(/[\\/:*?"<>|]+/g,'-'),i=2;while(ex.has(x))x=n.replace(/(\.[^.]*)?$/,` (${i++})$1`);return x};
+const mtDur=f=>new Promise(r=>{try{const a=new Audio,u=URL.createObjectURL(f);a.preload='metadata';a.onloadedmetadata=()=>{const d=a.duration;URL.revokeObjectURL(u);r(isFinite(d)?d:0)};a.onerror=()=>{URL.revokeObjectURL(u);r(0)};a.src=u;setTimeout(()=>r(0),4000)}catch(e){r(0)}});
+async function mtAdd(o,list){const d=await mtFolder(o);let na=0,nt=0;const base=n=>fold(n.replace(/\.[^.]*$/,''));
+  for(const f of [...list].sort((a,b)=>MTAU.test(b.name)-MTAU.test(a.name))){
+    if(MTAU.test(f.name)||/^(audio|video)\//.test(f.type)){const n=mtUniq(o,f.name);const w=await (await d.getFileHandle(n,{create:true})).createWritable();await f.stream().pipeTo(w);o.au.push({f:n,at:f.lastModified||Date.now(),dur:await mtDur(f)});na++}
+    else if(MTTX.test(f.name)){const ext=f.name.split('.').pop().toLowerCase();let txt='';try{txt=/^(docx|pdf|rtf)$/.test(ext)?await readText({name:f.name,file:f,lm:f.lastModified}):await f.text()}catch(e){say(tt('Okunamadı: ')+f.name);continue}
+      const n=mtUniq(o,f.name);await mtWrite(d,n,f);o.files.push(n);const ai=o.au.findIndex(a=>base(a.f)===base(f.name)),a=ai>=0?ai:o.au.length===1?0:null;
+      const segs=mtParseTr(txt,ext).map(x=>({...x,a,src:n}));o.tr.push(...segs);if(o.tr.some(x=>x.t!=null))o.tr.sort((x,y)=>(x.a??-1)-(y.a??-1)||(x.t??1e9)-(y.t??1e9));nt++}
+    else say(tt`Desteklenmeyen dosya: ${f.name}`)}
+  await mtSave(o);return {na,nt}}
+async function mtImport(list){list=[...list].filter(f=>MTAU.test(f.name)||MTTX.test(f.name)||/^(audio|video)\//.test(f.type));if(!list.length)return say(tt('Ses (mp3, m4a, wav, webm…) ya da transkript (vtt, srt, txt, docx, json) dosyası seç.'));
+  if(!root||!rootOk)return say(tt('Toplantılar kayıt klasörüne kaydedilir; önce kayıt klasörünü seç.'));
+  if(RT.v==='toplanti'&&MTCUR&&RT.c===MTCUR.id){const r=await mtAdd(MTCUR,list);say(tt`${r.na} ses, ${r.nt} transkript eklendi.`);return mtEdit(MTCUR,true)}
+  const G=new Map;for(const f of list){const k=fold(f.name.replace(/\.[^.]*$/,'')).replace(/ (transcript|transkript|tutanak|kayit|recording|audio|ses)$/,'');G.set(k,[...(G.get(k)||[]),f])}
+  let last=null;for(const [,fs] of G){const f0=fs[0],t=f0.name.replace(/\.[^.]*$/,'').replace(/[_]+/g,' ').trim();const ct=cmGuess({subject:t,body:''});
+    const o={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,at:f0.lastModified||Date.now(),c:ct||'',m:'',loc:'',ppl:[],notes:[],tr:[],au:[],files:[],todo:[],v:1};MTF.set(o.id,o);await mtAdd(o,fs);last=o}
+  say(tt`${G.size} toplantı arşive eklendi.`);if(G.size===1&&last)location.hash='toplanti/'+last.id;else mtUI()}
+
+/* kayıt */
+const mtEl=R=>R?R.acc+(R.paused?0:(performance.now()-R.t0)/1000):0;
+async function mtFlush(R,final){if(!R.chunks.length)return;try{const d=await mtFolder(R.o);await mtWrite(d,R.f,new Blob(R.chunks,{type:R.type}))}catch(e){if(final)say(tt('Ses kaydı yazılamadı: ')+e.message)}}
+async function mtRecStart(o){if(MTR)return say(tt('Zaten bir kayıt sürüyor.'));if(!root||!rootOk)return say(tt('Önce kayıt klasörünü seç.'));
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return say(tt('Bu tarayıcı ses kaydı yapamıyor; Chrome ya da Edge ile aç.'));
+  let mic,ds=null,ac=null,stream;try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return say(tt('Mikrofona erişilemedi: ')+e.message)}
+  stream=mic;
+  if(S.mtSys){try{ds=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});if(ds.getAudioTracks().length){ac=new AudioContext();const dst=ac.createMediaStreamDestination();ac.createMediaStreamSource(mic).connect(dst);ac.createMediaStreamSource(new MediaStream(ds.getAudioTracks())).connect(dst);stream=dst.stream}else say(tt('Paylaşılan pencerede ses yok; yalnızca mikrofon kaydediliyor. Paylaşırken “sesi de paylaş” kutusunu işaretle.'))}catch(e){say(tt('Bilgisayar sesi alınamadı; yalnızca mikrofon kaydediliyor.'))}}
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported?.(t))||'';let rec;try{rec=new MediaRecorder(stream,mime?{mimeType:mime}:{})}catch(e){rec=new MediaRecorder(stream)}
+  const type=rec.mimeType||mime||'audio/webm',ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm',a=o.au.length,f=mtUniq(o,`${tt('Kayıt')} ${a+1} ${fstamp(Date.now())}.${ext}`);
+  o.au.push({f,at:Date.now(),dur:0,rec:1});
+  const R={o,rec,chunks:[],mic,ds,ac,stream,type,t0:performance.now(),acc:0,paused:false,a,f,last:performance.now(),interim:''};MTR=R;
+  rec.ondataavailable=e=>{if(e.data?.size)R.chunks.push(e.data)};
+  rec.onstop=async()=>{R.o.au[R.a].dur=Math.round(mtEl(R));await mtFlush(R,true);[mic,ds,stream].forEach(s=>s?.getTracks().forEach(t=>t.stop()));try{ac?.close();R.ac2?.close()}catch(e){}MTURL.delete(R.o.id+'|'+R.f);await mtSave(R.o);if(MTCUR===R.o&&RT.v==='toplanti')mtEdit(R.o,true);say(tt`Kayıt bitti: ${R.f}`)};
+  rec.start(1000);
+  try{const c=ac||new AudioContext();const an=c.createAnalyser();an.fftSize=512;c.createMediaStreamSource(stream).connect(an);R.an=an;if(!ac)R.ac2=c}catch(e){}
+  R.timer=setInterval(()=>{mtTick();if(performance.now()-R.last>60000){R.last=performance.now();mtFlush(R)}},250);
+  if(ds)ds.getVideoTracks().forEach(t=>t.onended=()=>{if(MTR===R)mtRecStop()});
+  if(S.mtLive)mtSRStart(R);
+  mtSave(o);mtRecUI()}
+function mtRecPause(){const R=MTR;if(!R)return;if(R.paused){R.rec.resume();R.t0=performance.now();R.paused=false;if(S.mtLive)mtSRStart(R)}else{R.rec.pause();R.acc=mtEl(R);R.paused=true;mtSRStop(R)}mtRecUI()}
+function mtRecStop(){const R=MTR;if(!R)return;mtSRStop(R);clearInterval(R.timer);R.acc=mtEl(R);R.paused=true;MTR=null;try{R.rec.stop()}catch(e){}mtRecUI();mtBadge()}
+function mtSRStart(R){if(!SRC){say(tt('Bu tarayıcıda canlı transkript yok; Chrome ya da Edge gerekir.'));return}
+  const r=new SRC();r.lang=S.mtLang||(LANG==='en'?'en-US':'tr-TR');r.continuous=true;r.interimResults=true;let st=null,loc=false;try{if('processLocally' in r&&R.local!==false){r.processLocally=true;loc=true}}catch(e){}
+  R.sr=r;R.srOn=true;R.srLoc=loc;
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i],x=res[0].transcript.trim();if(!x)continue;if(st==null)st=Math.max(0,mtEl(R)-Math.min(6,x.split(' ').length*.35));
+      if(res.isFinal){R.o.tr.push({t:+st.toFixed(1),e:+mtEl(R).toFixed(1),a:R.a,sp:'',x:cap(x),live:1});st=null;R.interim='';mtDirty(R.o);if(MTCUR===R.o)mtTrUI(true)}else R.interim=x}
+    mtInterim()};
+  r.onerror=e=>{R.srErr=e.error;if(loc&&/language-not-supported|not-allowed|service-not-allowed/.test(e.error)){R.local=false;R.srOn=false;setTimeout(()=>{if(MTR===R&&!R.paused&&S.mtLive)mtSRStart(R)},300);return}
+    if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){R.srOn=false;say(tt('Canlı transkript başlatılamadı: ')+e.error)}mtRecUI()};
+  r.onend=()=>{if(R.srOn&&MTR===R&&!R.paused&&R.sr===r)try{r.start()}catch(e){}};
+  try{r.start()}catch(e){}}
+function mtSRStop(R){if(!R?.sr)return;R.srOn=false;try{R.sr.stop()}catch(e){}R.sr=null;R.interim='';mtInterim()}
+function mtTick(){const R=MTR;if(!R)return;const t=$('#mtTime');if(t&&MTCUR===R.o)t.textContent=mmss(mtEl(R));
+  if(R.an&&$('#mtLvl')){const a=new Uint8Array(R.an.fftSize);R.an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('#mtLvl').style.width=Math.min(100,m/1.1)+'%'}mtBadge()}
+function mtBadge(){const b=$('#bMt');if(!b)return;b.hidden=!MTR;if(MTR)b.textContent='● '+mmss(mtEl(MTR))}
+function mtInterim(){const el=$('#mtInt');if(!el)return;el.textContent=MTR&&MTCUR===MTR.o?MTR.interim||'':'';el.hidden=!el.textContent}
+addEventListener('beforeunload',e=>{if(MTR){e.preventDefault();e.returnValue=''}});
+
+/* özet ve görevler */
+const MTDEC=/\b(karar verildi|karar verdik|kararlastirildi|kararlastirdik|mutabik|anlasildi|anlastik|uzlasildi|agreed|we agreed|decided|decision|it was agreed)\b/;
+const MTCOM=/(\b[a-z]+y?(acagim|ecegim|acagiz|ecegiz)\b|\b(i will|i ll|we will|we ll|will send|will prepare|will follow up|action item)\b)/;
+function mtAnalyze(o){const base=o.at||Date.now(),todo=[],dec=[],q=[],seen=new Set;
+  const add=(arr,x,extra)=>{const k=fold(x).slice(0,70);if(!k||seen.has(k))return;seen.add(k);arr.push({x:cdShort(x,220),...extra})};
+  for(const n of o.notes||[]){const x=String(n.x||'').trim();if(!x)continue;const ds=cdDates(x,base).filter(t=>t>=base-864e5);
+    if(n.g==='karar')add(dec,x,{t:n.t,a:n.a});else if(n.g==='gorev')add(todo,cdTask(x),{d:ds[0]||null,t:n.t,a:n.a});else if(n.g==='soru')add(q,x,{t:n.t,a:n.a})}
+  const TS=[];for(const s of o.tr||[])for(const x of cdSents(s.x))TS.push({x:String(x),sp:s.sp,t:s.t,a:s.a});
+  for(const s of TS){const F=' '+fold(s.x)+' ';if(F.length<16)continue;const ds=cdDates(s.x,base).filter(t=>t>=base-864e5);
+    if(MTDEC.test(F))add(dec,s.x,{t:s.t,a:s.a});else if(MTCOM.test(F)||(CDREQ.test(F)&&/ (lutfen|rica|please|kindly|could you|can you|gerekiyor|gerekli|lazim|must|need to|should) /.test(F)))add(todo,cdTask(s.x),{d:ds[0]||null,o:s.sp||undefined,t:s.t,a:s.a})}
+  const all=[...(o.notes||[]).filter(n=>n.g!=='soru').map(n=>String(n.x||'')),...TS.map(s=>s.x)].filter(x=>x.length>=20);
+  const subjW=fold(o.t||'').split(' ').filter(w=>w.length>3);const top=all.map((x,i)=>({x,i,s:cdScore(x,Math.min(i,5),subjW)+(MTDEC.test(' '+fold(x)+' ')?2:0)})).filter(z=>z.s>-50).sort((a,b)=>b.s-a.s).slice(0,4).sort((a,b)=>a.i-b.i).map(z=>cdShort(z.x,200));
+  const old=new Map((o.todo||[]).map(t=>[fold(t.x),t]));const man=(o.todo||[]).filter(t=>t.man);
+  o.todo=[...todo.slice(0,15).map(t=>({...t,ok:!!old.get(fold(t.x))?.ok})),...man.filter(t=>!todo.some(x=>fold(x.x)===fold(t.x)))];o.dec=dec.slice(0,12);o.q=q.slice(0,10);o.sum=top;o.anAt=Date.now()}
+function mtMd(o){const L=[`# ${o.t}`,'',`- ${tt('Tarih')}: ${fdt(o.at)}`];if(o.c)L.push(`- ${tt('Müvekkil')}: ${o.c}${o.m?' · '+o.m:''}`);if(o.loc)L.push(`- ${tt('Yer / bağlantı')}: ${o.loc}`);
+  const dur=(o.au||[]).reduce((s,a)=>s+(a.dur||0),0);if(dur)L.push(`- ${tt('Süre')}: ${mmss(dur)}`);
+  if(o.ppl?.length)L.push(`- ${tt('Katılımcılar')}: ${o.ppl.map(p=>{const g=orgOf(p);return ppName(p)+(g.o?` (${g.o})`:'')}).join(', ')}`);
+  if(o.sum?.length)L.push('',`## ${tt('Özet')}`,...o.sum.map(x=>`- ${x}`));
+  if(o.dec?.length)L.push('',`## ${tt('Kararlar')}`,...o.dec.map(x=>`- ${x.x}`));
+  if(o.todo?.length)L.push('',`## ${tt('Görevler')}`,...o.todo.map(t=>`- [${t.ok?'x':' '}] ${t.x}${t.o?` → ${t.o}`:''}${t.d?` (${fdate(t.d)})`:''}`));
+  if(o.q?.length)L.push('',`## ${tt('Açık sorular')}`,...o.q.map(x=>`- ${x.x}`));
+  if(o.notes?.length)L.push('',`## ${tt('Notlar')}`,...o.notes.map(n=>`- ${n.t!=null?`[${mmss(n.t)}] `:n.at?`[${ftm(n.at)}] `:''}${n.g&&n.g!=='not'?`**${tt((MTTAGS.find(x=>x[0]===n.g)||[,''])[1])}:** `:''}${n.x}`));
+  if(o.tr?.length)L.push('',`## ${tt('Transkript')}`,...o.tr.map(s=>`${s.t!=null?`[${mmss(s.t)}] `:''}${s.sp?s.sp+': ':''}${s.x}`));
+  return L.join('\n')+'\n'}
+
+/* arayüz */
+function mtTxt(o){return fold([o.t,o.c,o.m,o.loc,...(o.ppl||[]).map(p=>p.n+' '+p.e+' '+orgOf(p).o),...(o.notes||[]).map(n=>n.x),...(o.tr||[]).map(s=>s.sp+' '+s.x)].join(' ').slice(0,200000))}
+async function mtUI(){const el=$('#mtB');if(!el)return;mtBadge();
+  if(!root||!rootOk){el.innerHTML=`<div class="empty">${esc(tt('Toplantılar, ses kayıtları ve transkriptler kayıt klasöründe “_toplantilar” altında arşivlenir. Önce kayıt klasörünü seç.'))} <a class="btn" href="#belgeler">${esc(tt('Kayıt klasörünü seç'))}</a></div>`;return}
+  await mtLoad();if(RT.v!=='toplanti')return;
+  if(RT.c){const o=MTF.get(RT.c);if(o){MTCUR=o;return mtEdit(o)}}
+  MTCUR=null;mtList()}
+function mtRefresh(){if(RT?.v!=='toplanti')return;if(MTCUR&&RT.c===MTCUR.id)mtEdit(MTCUR,true);else mtList()}
+function mtList(){const el=$('#mtB');const q=fold(MTQ);let L=[...MTF.values()].sort((a,b)=>b.at-a.at);if(MTC)L=L.filter(o=>o.c===MTC);
+  let hit=null;if(q){hit=new Map;L=L.filter(o=>{const T=mtTxt(o),ok=q.split(' ').every(w=>T.includes(w));if(ok){const s=[...(o.notes||[]).map(n=>n.x),...(o.tr||[]).map(s=>s.x)].find(x=>fold(x).includes(q.split(' ')[0]));if(s)hit.set(o.id,s)}return ok})}
+  const cls=[...new Set([...MTF.values()].map(o=>o.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,LOC));
+  const ae=document.activeElement?.id;
+  el.innerHTML=`<div class="mtbar"><button type="button" class="primary" data-mt="new">＋ ${esc(tt('Yeni toplantı'))}</button><button type="button" data-mt="rec">● ${esc(tt('Hemen kayda başla'))}</button>
+    <label class="btn">${esc(tt('Ses / transkript yükle'))}<input type="file" id="mtUp" multiple accept="audio/*,video/*,.vtt,.srt,.txt,.md,.docx,.json,.pdf" hidden></label>
+    <input type="search" id="mtQ" placeholder="${esc(tt('Toplantılarda, notlarda ve transkriptlerde ara…'))}" value="${esc(MTQ)}" aria-label="${esc(tt('Toplantılarda ara'))}">
+    <select id="mtCf" aria-label="${esc(tt('Müvekkil'))}"><option value="">${esc(tt('Tüm müvekkiller'))}</option>${cls.map(c=>`<option${c===MTC?' selected':''}>${esc(c)}</option>`).join('')}</select></div>
+    <div class="mtdrop sm mut">${esc(tt('Ses kayıtlarını ve transkriptleri buraya sürükleyebilirsin; aynı adlı ses ve transkript tek toplantı olur.'))}</div>
+    ${L.length?`<div class="mtl">${L.map(o=>{const dur=(o.au||[]).reduce((s,a)=>s+(a.dur||0),0),orgs=[...new Set((o.ppl||[]).map(p=>orgOf(p).o).filter(Boolean))],open=(o.todo||[]).filter(t=>!t.ok).length;
+      return `<a class="mtr" href="#toplanti/${esc(o.id)}"><span class="mtd"><b>${esc(fdate(o.at))}</b><span class="sm mut">${esc(ftm(o.at))}${dur?' · '+mmss(dur):''}</span></span>
+        <span class="mtm"><b>${esc(o.t)}</b>${o.c?` <span class="sm">${cBadge(o.c)}${esc(o.c)}${o.m?' · '+esc(o.m):''}</span>`:''}${orgs.length?`<span class="sm mut">${orgs.slice(0,4).map(esc).join(' · ')}</span>`:''}${hit?.get(o.id)?`<span class="sm mthit">“${esc(cdShort(hit.get(o.id),160))}”</span>`:''}</span>
+        <span class="mtc sm mut">${o.au?.length?`🎙 ${o.au.length}`:''} ${o.notes?.length?`📝 ${o.notes.length}`:''} ${o.tr?.length?`💬 ${o.tr.length}`:''} ${open?`<span class="tdd soon">${esc(tt`${open} açık görev`)}</span>`:''}${MTR?.o===o?' <span class="recdot"></span>':''}</span></a>`}).join('')}</div>`
+    :`<div class="empty">${esc(tt(q||MTC?'Aramaya uyan toplantı yok.':'Henüz toplantı yok. Yeni toplantı açıp kayda başlayabilir ya da ses kaydı / transkript yükleyebilirsin.'))}</div>`}`;
+  $('#mtSum').textContent=tt`${MTF.size} toplantı`;if(ae==='mtQ'){const i=$('#mtQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+function mtNoteRow(n,i){const tg=MTTAGS.find(x=>x[0]===n.g)||MTTAGS[0];return `<div class="mtn" data-ni="${i}">${n.t!=null?`<button type="button" class="mtt" data-seek="${n.a??''}|${n.t}" title="${esc(tt('Kayıtta bu ana git'))}">${mmss(n.t)}</button>`:`<span class="mtt">${esc(ftm(n.at))}</span>`}
+  <button type="button" class="tg tg-${tg[0]}" data-ntag="${i}" title="${esc(tt('Etiketi değiştir'))}">${esc(tt(tg[1]))}</button><span class="mtx" contenteditable="true" spellcheck="true" data-nedit="${i}">${esc(n.x)}</span><button type="button" class="cdx" data-ndel="${i}" title="${esc(tt('Sil'))}">×</button></div>`}
+function mtTrRow(s,i){return `<div class="mts" data-si="${i}">${s.t!=null?`<button type="button" class="mtt" data-seek="${s.a??''}|${s.t}">${mmss(s.t)}</button>`:'<span class="mtt"></span>'}<span class="mtsp" contenteditable="true" data-spk="${i}" title="${esc(tt('Konuşmacı'))}">${esc(s.sp||'')}</span><span class="mtx" contenteditable="true" data-sedit="${i}">${esc(s.x)}</span></div>`}
+function mtTrUI(scroll){const el=$('#mtTl');if(!el||!MTCUR)return;const q=fold($('#mtTq')?.value||'');const L=MTCUR.tr.map((s,i)=>[s,i]).filter(([s])=>!q||fold(s.sp+' '+s.x).includes(q));
+  if(document.activeElement?.closest?.('#mtTl')&&!scroll)return;const at=el.scrollTop+el.clientHeight>=el.scrollHeight-30;
+  el.innerHTML=L.length?L.map(([s,i])=>mtTrRow(s,i)).join(''):`<div class="empty sm">${esc(tt(MTCUR.tr.length?'Aramaya uyan satır yok.':'Transkript yok. Kayıt sırasında “Canlı transkript” açıksa konuşmalar buraya yazılır; ya da Teams/Zoom transkriptini (vtt, srt, docx, txt) yükle.'))}</div>`;
+  $('#mtTn').textContent=MTCUR.tr.length?tt`${MTCUR.tr.length} satır`:'';if(scroll&&at)el.scrollTop=el.scrollHeight}
+function mtNotesUI(){const el=$('#mtNl');if(!el||!MTCUR)return;el.innerHTML=MTCUR.notes.length?MTCUR.notes.map(mtNoteRow).join(''):`<div class="empty sm">${esc(tt('Notunu yaz, Enter’a bas. Kayıt sürerken her not kaydın o anına bağlanır; tıklayınca o ana gidersin.'))}</div>`;el.scrollTop=el.scrollHeight}
+function mtSumUI(){const el=$('#mtAn');if(!el||!MTCUR)return;const o=MTCUR;
+  el.innerHTML=`${o.sum?.length?`<div class="cdtt">${esc(tt('Özet'))}</div><ul class="cdp">${o.sum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${o.dec?.length?`<div class="cdtt">${esc(tt('Kararlar'))}</div><ul class="cdp">${o.dec.map(x=>`<li>${x.t!=null?`<button type="button" class="mtt" data-seek="${x.a??''}|${x.t}">${mmss(x.t)}</button> `:''}${esc(x.x)}</li>`).join('')}</ul>`:''}
+    <div class="cdtt">${esc(tt('Görevler'))}</div>${o.todo?.length?`<ul class="cdt">${o.todo.map((t,i)=>{const m=t.d!=null?cdLeft(t.d):null;return `<li class="${t.ok?'ok':''}"><label><input type="checkbox" data-mtk="${i}"${t.ok?' checked':''}><span>${esc(t.x)}${t.o?` <span class="tdo">→ ${esc(t.o)}</span>`:''}${t.d!=null?` <span class="tdd ${dCls(m)}">${esc(fdate(t.d))}</span>`:''}</span></label>${t.t!=null?`<button type="button" class="mtt" data-seek="${t.a??''}|${t.t}">${mmss(t.t)}</button>`:''}<button type="button" class="cdx" data-mtkd="${i}" title="${esc(tt('Sil'))}">×</button></li>`}).join('')}</ul>`:`<div class="sm mut">${esc(tt(o.anAt?'Görev bulunamadı.':'“Özet ve görevleri çıkar” ile notlardan ve transkriptten görevleri, kararları çıkarırım. “Görev” etiketli notlar doğrudan görev olur.'))}</div>`}
+    <form class="cdadd" id="mtTa"><input placeholder="${esc(tt('Görev ekle…'))}" aria-label="${esc(tt('Görev ekle'))}"><button type="submit">${esc(tt('Ekle'))}</button></form>
+    ${o.q?.length?`<div class="cdtt">${esc(tt('Açık sorular'))}</div><ul class="cdp">${o.q.map(x=>`<li>${esc(x.x)}</li>`).join('')}</ul>`:''}`}
+function mtPplUI(){const el=$('#mtPv');if(!el||!MTCUR)return;el.innerHTML=MTCUR.ppl?.length?ppBlock({from:[],to:MTCUR.ppl,cc:[]},{max:40}).replace(esc(tt('Kime')),esc(tt('Katılımcı'))):''}
+function mtRecUI(){const el=$('#mtRec');if(!el||!MTCUR)return;const R=MTR,mine=R&&R.o===MTCUR,other=R&&!mine;
+  el.className='mtrec'+(mine?' on':'');
+  el.innerHTML=mine?`<span class="recdot${R.paused?' pz':''}"></span><span class="mttime" id="mtTime">${mmss(mtEl(R))}</span><span class="mtlvl"><i id="mtLvl"></i></span>
+      <button type="button" data-mt="pause">${esc(tt(R.paused?'▶ Sürdür':'⏸ Duraklat'))}</button><button type="button" class="primary" data-mt="stop">■ ${esc(tt('Kaydı bitir'))}</button>
+      <span class="sm mut">${esc(R.f)}${R.sr?` · ${esc(tt('canlı transkript açık'))}${R.srLoc?' ('+esc(tt('cihazda'))+')':''}`:S.mtLive?` · ${esc(tt('canlı transkript bekleniyor'))}`:''}${R.srErr?` · ${esc(R.srErr)}`:''} · ${esc(tt('her dakika klasöre yedeklenir'))}</span>`
+    :`${other?`<span class="sm">${esc(tt`Başka bir toplantıda kayıt sürüyor: ${R.o.t}`)} <a href="#toplanti/${esc(R.o.id)}">${esc(tt('Git'))}</a></span>`:`<button type="button" class="primary" data-mt="start">● ${esc(tt('Kayda başla'))}</button>`}
+      <label class="cb"><input type="checkbox" id="mtSys"${S.mtSys?' checked':''}> ${esc(tt('Bilgisayar sesini de al (Teams / Zoom)'))}</label>
+      <label class="cb"><input type="checkbox" id="mtLive"${S.mtLive?' checked':''}${SRC?'':' disabled'}> ${esc(tt('Canlı transkript'))}</label>
+      <select id="mtLang" aria-label="${esc(tt('Konuşma dili'))}">${[['tr-TR','Türkçe'],['en-GB','English (UK)'],['en-US','English (US)'],['de-DE','Deutsch'],['fr-FR','Français']].map(([v,l])=>`<option value="${v}"${(S.mtLang||(LANG==='en'?'en-US':'tr-TR'))===v?' selected':''}>${l}</option>`).join('')}</select>
+      <span class="sm mut mtpriv">${esc(tt(SRC?'Canlı transkript tarayıcının konuşma tanımasını kullanır; Chrome bunu cihazda yapamıyorsa sesi Google sunucularına gönderir. Gizli görüşmelerde kapalı tut; kaydı sonra yükleyeceğin bir transkriptle eşleştirebilirsin.':'Bu tarayıcıda canlı transkript yok; Chrome ya da Edge gerekir.'))}</span>`}
+function mtAudioUI(){const el=$('#mtAu');if(!el||!MTCUR)return;const o=MTCUR;
+  el.innerHTML=o.au.length?o.au.map((a,i)=>`<div class="mtau"><div class="sm"><b>${esc(a.f)}</b> <span class="mut">${a.dur?mmss(a.dur):''} · ${esc(fdt(a.at))}</span>${MTR?.o===o&&MTR.a===i?` <span class="recdot"></span>`:''}</div>${MTR?.o===o&&MTR.a===i?'':`<audio controls preload="metadata" data-ai="${i}"></audio>`}</div>`).join(''):`<div class="sm mut">${esc(tt('Ses kaydı yok.'))}</div>`;
+  el.querySelectorAll('audio[data-ai]').forEach(async au=>{const a=o.au[+au.dataset.ai],k=o.id+'|'+a.f;try{let u=MTURL.get(k);if(!u){const d=await mtFolder(o);u=URL.createObjectURL(await (await d.getFileHandle(a.f)).getFile());MTURL.set(k,u)}au.src=u}catch(e){au.replaceWith(Object.assign(document.createElement('span'),{className:'sm mut',textContent:tt('Dosya klasörde bulunamadı.')}))}
+    au.onloadedmetadata=()=>{if(!a.dur&&isFinite(au.duration)){a.dur=Math.round(au.duration);mtDirty(o)}};au.ontimeupdate=()=>mtHi(+au.dataset.ai,au.currentTime)})}
+function mtHi(a,t){for(const [sel,arr] of [['#mtTl .mts',MTCUR?.tr],['#mtNl .mtn',MTCUR?.notes]]){if(!arr)continue;let best=-1;arr.forEach((x,i)=>{if((x.a??0)===a&&x.t!=null&&x.t<=t+.3)best=i});
+    document.querySelectorAll(sel).forEach(r=>{const on=+(r.dataset.si??r.dataset.ni)===best;if(on&&!r.classList.contains('cur')&&!document.activeElement?.closest?.(sel.split(' ')[0]))r.scrollIntoView({block:'nearest'});r.classList.toggle('cur',on)})}}
+function mtEdit(o,force){const el=$('#mtB');if(!force&&el.querySelector('#mtE')?.dataset.id===o.id){mtRecUI();mtInterim();return}
+  const cl=D.clients.map(c=>`<option value="${esc(c.n)}">`).join(''),ms=Object.values(D.matters).filter(m=>!o.c||fold(m.c||'')===fold(o.c)).map(m=>`<option value="${esc(m.n)}">`).join('');
+  const dl=new Date(o.at-new Date(o.at).getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  el.innerHTML=`<div id="mtE" data-id="${esc(o.id)}"><div class="mtbar"><a class="btn" href="#toplanti">← ${esc(tt('Arşiv'))}</a><span class="sm mut" id="mtSt"></span><span style="flex:1"></span>
+      <label class="btn">${esc(tt('Ses / transkript ekle'))}<input type="file" id="mtUp" multiple accept="audio/*,video/*,.vtt,.srt,.txt,.md,.docx,.json,.pdf" hidden></label>
+      <button type="button" data-mt="an">${esc(tt('Özet ve görevleri çıkar'))}</button><button type="button" data-mt="md">${esc(tt('Tutanağı indir'))}</button><button type="button" data-mt="file"${D.clients.length?'':' disabled'}>${esc(tt('Tutanağı dosyala'))}</button><button type="button" class="quiet" data-mt="del">${esc(tt('Sil'))}</button></div>
+    <div class="mtmeta"><input id="mtT" class="mttitle" value="${esc(o.t)}" aria-label="${esc(tt('Toplantı adı'))}">
+      <div class="mtf"><label>${esc(tt('Tarih'))}<input type="datetime-local" id="mtAt" value="${dl}"></label><label>${esc(tt('Müvekkil'))}<input id="mtCl" list="mtClL" value="${esc(o.c)}" autocomplete="off"><datalist id="mtClL">${cl}</datalist></label>
+      <label>${esc(tt('Matter'))}<input id="mtMt" list="mtMtL" value="${esc(o.m)}" autocomplete="off"><datalist id="mtMtL">${ms}</datalist></label><label>${esc(tt('Yer / bağlantı'))}<input id="mtLoc" value="${esc(o.loc||'')}"></label></div>
+      <label class="mtpl">${esc(tt('Katılımcılar'))} <span class="sm mut">${esc(tt('ad ve e-posta, virgülle; kurumlarını e-posta alan adından bulurum'))}</span><textarea id="mtP" rows="2">${esc((o.ppl||[]).map(p=>{const n=/[,;"]/.test(p.n||'')?`"${p.n.replace(/"/g,'')}"`:p.n;return n&&p.e?`${n} <${p.e}>`:n||p.e}).join(', '))}</textarea></label><div id="mtPv"></div></div>
+    <div class="mtrec" id="mtRec"></div>
+    <div class="mte"><div class="panel"><h2><span>${esc(tt('Notlar'))}</span><small>${esc(tt('Enter: ekle · tıkla: düzenle'))}</small></h2><div class="pb">
+        <div class="mttags seg">${MTTAGS.map(([k,l])=>`<button type="button" data-mttag="${k}" class="${MTTAG===k?'on':''}">${esc(tt(l))}</button>`).join('')}</div>
+        <form class="mtni" id="mtNf"><input id="mtNi" placeholder="${esc(tt('Not yaz, Enter…'))}" aria-label="${esc(tt('Not'))}" autocomplete="off"><button type="submit" class="primary">${esc(tt('Ekle'))}</button></form>
+        <div class="mtnl" id="mtNl"></div></div></div>
+      <div class="panel"><h2><span>${esc(tt('Transkript'))}</span><small id="mtTn"></small></h2><div class="pb"><input type="search" id="mtTq" placeholder="${esc(tt('Transkriptte ara…'))}" aria-label="${esc(tt('Transkriptte ara'))}">
+        <div class="mttl" id="mtTl"></div><div class="mtint" id="mtInt" hidden></div></div></div></div>
+    <div class="mte"><div class="panel"><h2><span>${esc(tt('Özet, kararlar ve görevler'))}</span></h2><div class="pb" id="mtAn"></div></div>
+      <div class="panel"><h2><span>${esc(tt('Ses kayıtları'))}</span></h2><div class="pb" id="mtAu"></div></div></div></div>`;
+  mtRecUI();mtNotesUI();mtTrUI();mtSumUI();mtAudioUI();mtPplUI();mtInterim();$('#mtSum').textContent=fdt(o.at)}
+function mtNote(){const i=$('#mtNi'),x=i.value.trim(),o=MTCUR;if(!x||!o)return;let t=null,a=null;
+  if(MTR&&MTR.o===o){t=+mtEl(MTR).toFixed(1);a=MTR.a}else{const au=[...document.querySelectorAll('#mtAu audio')].find(e=>e.currentTime>0);if(au){t=+au.currentTime.toFixed(1);a=+au.dataset.ai}}
+  let g=MTTAG;const m=x.match(/^(karar|görev|gorev|soru|önemli|onemli|decision|task|todo|question|important)\s*:\s*/i);let y=x;if(m){g={karar:'karar',decision:'karar',görev:'gorev',gorev:'gorev',task:'gorev',todo:'gorev',soru:'soru',question:'soru',önemli:'onemli',onemli:'onemli',important:'onemli'}[m[1].toLowerCase()];y=x.slice(m[0].length)}
+  o.notes.push({x:y,g,t,a,at:Date.now()});i.value='';mtNotesUI();mtDirty(o)}
+document.addEventListener('submit',e=>{if(e.target.id==='mtNf'){e.preventDefault();mtNote()}
+  else if(e.target.id==='mtTa'){e.preventDefault();const i=e.target.querySelector('input'),x=i.value.trim();if(!x||!MTCUR)return;MTCUR.todo=MTCUR.todo||[];MTCUR.todo.push({x,d:cdDates(x,Date.now())[0]||null,man:1,ok:false});mtSumUI();mtDirty();$('#mtTa input').focus()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-mt],[data-mttag],[data-ntag],[data-ndel],[data-seek],[data-mtkd],[data-mtfrom]');if(!b)return;const o=MTCUR,x=b.dataset;
+  if(x.mtfrom){const v=CD[x.mtfrom];if(!v)return;const dl=v.dl?.find(d=>d.d>=Date.now()-864e5&&/(toplanti|gorusme|meeting|call|zoom|teams|webex)/.test(fold(d.x)));const P=v.ppl||{};const ppl=[...(P.from||[]).map(p=>P.sig?{...p,o:P.sig}:p),...(P.to||[]),...(P.cc||[])];
+    const n=mtNew({t:v.s,at:dl?dl.d+10*36e5:Date.now(),c:v.cli||'',ppl});if(n){n.notes.push({x:tt`E-postadan: ${v.s} (${fdt(v.d)})`,g:'not',t:null,a:null,at:Date.now()});mtSave(n)}return}
+  if(x.mt==='new')return mtNew();
+  if(x.mt==='rec'){const n=mtNew();if(n)setTimeout(()=>mtRecStart(n),50);return}
+  if(!o&&x.mt)return;
+  if(x.mt==='start')return mtRecStart(o);if(x.mt==='pause')return mtRecPause();if(x.mt==='stop')return mtRecStop();
+  if(x.mt==='an'){mtAnalyze(o);mtSumUI();mtDirty(o);return say(tt`${o.todo.length} görev, ${o.dec.length} karar bulundu.`)}
+  if(x.mt==='md'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mtMd(o)],{type:'text/markdown'}));a.download=clean(o.t)+' - '+tt('Tutanak')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}
+  if(x.mt==='file'){if(!o.sum&&(o.notes.length||o.tr.length))mtAnalyze(o);await mtSave(o);const nm=`${clean(o.t)} - ${tt('Toplantı Tutanağı')}.txt`;return addFiles([{name:nm,lm:o.at,file:new File([mtMd(o)],nm,{type:'text/plain',lastModified:o.at}),rel:nm}],o.c&&regOf(o.c)?{c:o.c,...(o.m?{m:o.m}:{})}:undefined)}
+  if(x.mt==='del'){if(MTR?.o===o)return say(tt('Önce kaydı bitir.'));if(!confirm(tt`“${o.t}” toplantısı, ses kayıtları ve transkriptleriyle birlikte silinsin mi?`))return;try{if(o.dir)await (await mtBase(false)).removeEntry(o.dir,{recursive:true})}catch(err){}MTF.delete(o.id);mtIdx();MTCUR=null;location.hash='toplanti';return}
+  if(x.mttag){MTTAG=x.mttag;document.querySelectorAll('[data-mttag]').forEach(z=>z.classList.toggle('on',z.dataset.mttag===MTTAG));return $('#mtNi')?.focus()}
+  if(x.ntag!=null){const n=o.notes[+x.ntag],i=MTTAGS.findIndex(t=>t[0]===n.g);n.g=MTTAGS[(i+1)%MTTAGS.length][0];mtNotesUI();return mtDirty(o)}
+  if(x.ndel!=null){o.notes.splice(+x.ndel,1);mtNotesUI();return mtDirty(o)}
+  if(x.mtkd!=null){o.todo.splice(+x.mtkd,1);mtSumUI();return mtDirty(o)}
+  if(x.seek){const [a,t]=x.seek.split('|');const au=document.querySelector(`#mtAu audio[data-ai="${a||0}"]`);if(au){au.currentTime=+t;au.play().catch(()=>{})}mtHi(+(a||0),+t)}});
+document.addEventListener('change',async e=>{const t=e.target,o=MTCUR;
+  if(t.id==='mtUp')return mtImport(t.files).finally(()=>{t.value=''});
+  if(t.id==='mtSys'){S.mtSys=t.checked;return save('s',S)}if(t.id==='mtLive'){S.mtLive=t.checked;save('s',S);if(MTR){t.checked?mtSRStart(MTR):mtSRStop(MTR)}return mtRecUI()}if(t.id==='mtLang'){S.mtLang=t.value;save('s',S);if(MTR?.sr){mtSRStop(MTR);mtSRStart(MTR)}return}
+  if(t.id==='mtCf'){MTC=t.value;return mtList()}
+  if(t.dataset?.mtk!=null&&o){o.todo[+t.dataset.mtk].ok=t.checked;mtSumUI();return mtDirty(o)}
+  if(!o)return;
+  if(t.id==='mtT'){o.t=t.value.trim()||o.t;if(o.dir&&!(MTR&&MTR.o===o)){const nn=mtDirName(o);if(nn!==o.dir)try{const h=await (await mtBase(false)).getDirectoryHandle(o.dir);if(typeof h.move==='function'){await h.move(nn);for(const k of [...MTURL.keys()])if(k.startsWith(o.id+'|'))MTURL.delete(k);o.dir=nn}}catch(err){}}mtDirty(o)}else if(t.id==='mtAt'){const v=new Date(t.value).getTime();if(!isNaN(v)){o.at=v;mtDirty(o)}}
+  else if(t.id==='mtCl'){o.c=(subMap?.(t.value.trim())?.c)||t.value.trim();t.value=o.c;mtDirty(o);const ms=Object.values(D.matters).filter(m=>!o.c||fold(m.c||'')===fold(o.c));$('#mtMtL').innerHTML=ms.map(m=>`<option value="${esc(m.n)}">`).join('')}
+  else if(t.id==='mtMt'){o.m=t.value.trim();mtDirty(o)}else if(t.id==='mtLoc'){o.loc=t.value.trim();mtDirty(o)}
+  else if(t.id==='mtP'){o.ppl=addrList(t.value);mtPplUI();mtDirty(o)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='mtQ'){MTQ=t.value;clearTimeout(mtList.t);mtList.t=setTimeout(mtList,200);return}if(t.id==='mtTq')return mtTrUI();
+  const o=MTCUR;if(!o)return;if(t.dataset?.nedit!=null){const n=o.notes[+t.dataset.nedit];if(n){n.x=t.textContent;mtDirty(o)}}else if(t.dataset?.sedit!=null){const s=o.tr[+t.dataset.sedit];if(s){s.x=t.textContent;mtDirty(o)}}else if(t.dataset?.spk!=null){const s=o.tr[+t.dataset.spk];if(s){s.sp=t.textContent.trim();mtDirty(o)}}});
+document.addEventListener('focusout',e=>{const t=e.target,o=MTCUR;if(!o||t.dataset?.spk==null)return;const s=o.tr[+t.dataset.spk];if(!s||!t.dataset.old0)return;const old=t.dataset.old0,nw=s.sp;delete t.dataset.old0;
+  if(old&&nw&&old!==nw&&o.tr.filter(x=>x.sp===old).length&&confirm(tt`Transkriptteki bütün “${old}” satırları “${nw}” olsun mu?`)){o.tr.forEach(x=>{if(x.sp===old)x.sp=nw});mtTrUI(false);mtDirty(o)}});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset?.spk!=null&&MTCUR)t.dataset.old0=MTCUR.tr[+t.dataset.spk]?.sp||''});
+document.addEventListener('keydown',e=>{const t=e.target;if(t.isContentEditable&&e.key==='Enter'&&(t.dataset.nedit!=null||t.dataset.spk!=null||t.dataset.sedit!=null)&&!e.shiftKey){e.preventDefault();t.blur()}});
+document.addEventListener('dragover',e=>{if(RT?.v==='toplanti'&&[...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('drop',e=>{if(RT?.v==='toplanti'&&e.dataTransfer?.files?.length){e.preventDefault();e.stopPropagation();dragN=0;$('#dropAll').hidden=true;mtImport(e.dataTransfer.files)}},true);
+
 async function cmPick(box){try{const h=await showDirectoryPicker({id:'secretary-'+box+'box',mode:'readwrite'});
     for(const b of ['in','out'])if(b!==box&&CMB[b]&&await CMB[b].isSameEntry(h))return say(tt('Gelen ve giden için farklı klasörler seç.'));
     CMB[box]=h;if(box==='in')INBOX=h;await idb('put',h,box==='in'?'inbox':'outbox');say(tt`${box==='in'?tt('Gelen'):tt('Giden')} klasörü: ${h.name}`);await cmScan()}
@@ -3069,6 +3453,7 @@ const EN={
 "Önce kayıt klasörünü seç; ardından inceleme kaldığı yerden sürer.": "Choose the filing folder first; the review then continues where it left off.",
 "Bu numara mevcut bir müvekkille çakışıyor.": "This number clashes with an existing client."
 ,"Zümrüt": "Emerald", "Kâğıt": "Paper", "Grafit": "Graphite", "Bordo": "Burgundy", "{} · {} belge · {} müvekkil": "{} · {} documents · {} clients", "müvekkil:": "client:", "tür:": "type:", "taraf:": "party:", "tarih:2026-11": "date:2026-11", "önce:01.12.2026": "before:01.12.2026", "sonra:2026": "after:2026", "kasım 2026": "november 2026", "bu ay": "this month", "geçen hafta": "last week", "son 30 gün": "last 30 days", "kira": "kira", "Hisse Devri": "Hisse Devri","Düzenle": "Edit", "Müvekkili düzenle": "Edit client", "Matter'ı düzenle": "Edit matter", "Belgeyi düzenle": "Edit document", "Vazgeç": "Cancel", "Kaydet ve uygula": "Save and apply", "eski no ": "old no ", "ilk adı: ": "original name: ", "Müvekkil adı": "Client name", "Ad değişirse müvekkilin bütün belgeleri yeniden adlandırılır ve klasörü taşınır. Eski ad, diğer adlara eklenir. Kayıtlı başka bir müvekkilin adını yazarsan ikisi birleşir.": "If the name changes, all of the client’s documents are renamed and its folder is moved. The old name is added to the other names. Typing another known client’s name merges the two.", "Matter'daki bütün belgeler yeni ada ve klasöre taşınır. Başka bir müvekkile de aktarılabilir.": "All documents in the matter move to the new name and folder. It can also be moved to another client.", "“{}” ile birleştirilecek · {} belge taşınacak": "Will be merged into “{}” · {} documents move", "Yalnızca diğer adlar değişecek": "Only the other names change", "{} belge yeniden adlandırılacak · klasör: {}": "{} documents will be renamed · folder: {}", "{} belge → {}\\{}": "{} documents → {}\\{}", "Müvekkil ve matter boş olamaz.": "Client and matter cannot be empty.", "Tür boş olamaz, tarih 6 hane olmalı.": "Type cannot be empty; date must be 6 digits.", "Ad boş olamaz.": "Name cannot be empty.", "Değişiklik uygulandı.": "Change applied.", " {} dosya diskte bulunamadı; yalnızca kaydı güncellendi.": " {} files were not found on disk; only their records were updated.", "Uygulanamadı: ": "Could not apply: ", "{} eski kayıt yeni biçime çevriliyor…": "Converting {} old records to the new format…", "{} eski kayıt yeni biçime çevrildi (numara, ad ve klasör).": "{} old records converted to the new format (number, name and folder).", "Dönüştürme yarıda kaldı: ": "Conversion stopped: ","İndir":"Download","İndirildi: {}":"Downloaded: {}"};
+for(const [k,v] of Object.entries({"Bizim büro": "Our firm", "Bireysel": "Individual", "Kurumu düzelt": "Fix organisation", "Kurumlar": "Organisations", "otomatik": "automatic", "Yanıtla": "Reply", "Ekleri incele": "Review attachments", "Gönderim": "Sent", "Alındı": "Received", "Görev ekle…": "Add a task…", "Görev ekle": "Add a task", "Karşı taraftan beklenen": "Expected from the other side", "Toplantı oluştur": "Create meeting", "Toplantı kaydedilemedi: ": "Meeting could not be saved: ", "Kaydediliyor…": "Saving…", "Toplantılar kayıt klasörüne kaydedilir; önce kayıt klasörünü seç.": "Meetings are saved in the filing folder; choose the filing folder first.", "Okunamadı: ": "Could not read: ", "Ses (mp3, m4a, wav, webm…) ya da transkript (vtt, srt, txt, docx, json) dosyası seç.": "Choose an audio (mp3, m4a, wav, webm…) or transcript (vtt, srt, txt, docx, json) file.", "Ses kaydı yazılamadı: ": "Recording could not be written: ", "Zaten bir kayıt sürüyor.": "A recording is already running.", "Bu tarayıcı ses kaydı yapamıyor; Chrome ya da Edge ile aç.": "This browser cannot record audio; open it in Chrome or Edge.", "Mikrofona erişilemedi: ": "Microphone not available: ", "Paylaşılan pencerede ses yok; yalnızca mikrofon kaydediliyor. Paylaşırken “sesi de paylaş” kutusunu işaretle.": "The shared window has no audio; recording the microphone only. Tick “share audio” when sharing.", "Bilgisayar sesi alınamadı; yalnızca mikrofon kaydediliyor.": "Computer audio not available; recording the microphone only.", "Bu tarayıcıda canlı transkript yok; Chrome ya da Edge gerekir.": "Live transcript is not available in this browser; Chrome or Edge is needed.", "Canlı transkript başlatılamadı: ": "Live transcript could not start: ", "Yer / bağlantı": "Place / link", "Katılımcılar": "Participants", "Kararlar": "Decisions", "Görevler": "Tasks", "Açık sorular": "Open questions", "Notlar": "Notes", "Transkript": "Transcript", "Toplantılar, ses kayıtları ve transkriptler kayıt klasöründe “_toplantilar” altında arşivlenir. Önce kayıt klasörünü seç.": "Meetings, recordings and transcripts are archived in the filing folder under “_toplantilar”. Choose the filing folder first.", "Yeni toplantı": "New meeting", "Hemen kayda başla": "Start recording now", "Ses / transkript yükle": "Upload audio / transcript", "Toplantılarda, notlarda ve transkriptlerde ara…": "Search meetings, notes and transcripts…", "Toplantılarda ara": "Search meetings", "Tüm müvekkiller": "All clients", "Ses kayıtlarını ve transkriptleri buraya sürükleyebilirsin; aynı adlı ses ve transkript tek toplantı olur.": "You can drag recordings and transcripts here; audio and transcript with the same name become one meeting.", "Kayıtta bu ana git": "Go to this moment in the recording", "Etiketi değiştir": "Change tag", "Konuşmacı": "Speaker", "Notunu yaz, Enter’a bas. Kayıt sürerken her not kaydın o anına bağlanır; tıklayınca o ana gidersin.": "Type a note and press Enter. While recording, each note is linked to that moment; click it to jump there.", "Kime": "To", "Katılımcı": "Participant", "Kaydı bitir": "Stop recording", "canlı transkript açık": "live transcript on", "cihazda": "on device", "canlı transkript bekleniyor": "waiting for live transcript", "her dakika klasöre yedeklenir": "backed up to the folder every minute", "Git": "Go", "Kayda başla": "Start recording", "Bilgisayar sesini de al (Teams / Zoom)": "Also record computer audio (Teams / Zoom)", "Canlı transkript": "Live transcript", "Konuşma dili": "Spoken language", "Ses kaydı yok.": "No recordings.", "Dosya klasörde bulunamadı.": "File not found in the folder.", "Ses / transkript ekle": "Add audio / transcript", "Özet ve görevleri çıkar": "Extract summary and tasks", "Tutanağı indir": "Download minutes", "Tutanağı dosyala": "File the minutes", "Toplantı adı": "Meeting title", "ad ve e-posta, virgülle; kurumlarını e-posta alan adından bulurum": "name and email, comma-separated; organisations are found from the email domain", "Enter: ekle · tıkla: düzenle": "Enter: add · click: edit", "Not yaz, Enter…": "Type a note, Enter…", "Not": "Note", "Transkriptte ara…": "Search transcript…", "Transkriptte ara": "Search transcript", "Özet, kararlar ve görevler": "Summary, decisions and tasks", "Ses kayıtları": "Recordings", "Tutanak": "Minutes", "Toplantı Tutanağı": "Meeting Minutes", "Önce kaydı bitir.": "Stop the recording first.", "“{}” alan adından gelen ve giden herkes bu kuruma bağlanır.": "Everyone sending from or receiving at “{}” is linked to this organisation.", "Kaydedildi · {}": "Saved · {}", "Toplantı · {}": "Meeting · {}", "Desteklenmeyen dosya: {}": "Unsupported file: {}", "{} ses, {} transkript eklendi.": "{} recordings, {} transcripts added.", "{} toplantı arşive eklendi.": "{} meetings added to the archive.", "Kayıt bitti: {}": "Recording finished: {}", "{} açık görev": "{} open tasks", "{} toplantı": "{} meetings", "{} satır": "{} lines", "Başka bir toplantıda kayıt sürüyor: {}": "Recording in another meeting: {}", "E-postadan: {} ({})": "From email: {} ({})", "{} görev, {} karar bulundu.": "{} tasks and {} decisions found.", "“{}” toplantısı, ses kayıtları ve transkriptleriyle birlikte silinsin mi?": "Delete meeting “{}” with its recordings and transcripts?", "Transkriptteki bütün “{}” satırları “{}” olsun mu?": "Rename every “{}” line in the transcript to “{}”?", "bizim büro": "our firm", "hukuk bürosu": "law firm", "şirket": "company", "kamu": "public body", "bireysel": "individual", "müvekkil": "client", "Karar": "Decision", "Görev": "Task", "Soru": "Question", "Önemli": "Important", "Kimden": "From", "CC": "CC", "Toplantı": "Meeting", "Duruşma": "Hearing", "Ödeme": "Payment", "Sözleşme": "Contract", "Tebligat": "Notice", "Talep": "Request", "Bilgi": "Info", "Gönder": "Send", "İmzala": "Sign", "Hazırla": "Prepare", "Onayla": "Approve", "Öde": "Pay", "Sağla": "Provide", "Bildir": "Inform", "Yap": "Do", "Adalet Bakanlığı": "Ministry of Justice", "Gelir İdaresi Başkanlığı": "Revenue Administration", "Rekabet Kurumu": "Competition Authority", "Sermaye Piyasası Kurulu": "Capital Markets Board", "Kurum adı": "Organisation name", "Otomatiğe dön": "Back to automatic", "toplantılardan çıkan görev açık": "open tasks from meetings", "Toplantılara git": "Go to meetings", "Bırak, toplantı arşivine eklensin": "Drop to add to the meeting archive", "Ses kaydı ya da transkript": "Recording or transcript", "▶ Sürdür": "▶ Resume", "⏸ Duraklat": "⏸ Pause", "Görev bulunamadı.": "No tasks found.", "“Özet ve görevleri çıkar” ile notlardan ve transkriptten görevleri, kararları çıkarırım. “Görev” etiketli notlar doğrudan görev olur.": "Use “Extract summary and tasks” to pull tasks and decisions from the notes and transcript. Notes tagged “Task” become tasks directly.", "Aramaya uyan satır yok.": "No lines match.", "Transkript yok. Kayıt sırasında “Canlı transkript” açıksa konuşmalar buraya yazılır; ya da Teams/Zoom transkriptini (vtt, srt, docx, txt) yükle.": "No transcript. With “Live transcript” on, speech is written here while recording; or upload a Teams/Zoom transcript (vtt, srt, docx, txt).", "Aramaya uyan toplantı yok.": "No meetings match.", "Henüz toplantı yok. Yeni toplantı açıp kayda başlayabilir ya da ses kaydı / transkript yükleyebilirsin.": "No meetings yet. Open a new meeting and start recording, or upload a recording / transcript.", "Canlı transkript tarayıcının konuşma tanımasını kullanır; Chrome bunu cihazda yapamıyorsa sesi Google sunucularına gönderir. Gizli görüşmelerde kapalı tut; kaydı sonra yükleyeceğin bir transkriptle eşleştirebilirsin.": "Live transcript uses the browser's speech recognition; if Chrome cannot do it on the device it sends the audio to Google's servers. Keep it off for confidential meetings; you can pair the recording with a transcript you upload later.", "Kurum adı ": "Organisation name", "Kayıt": "Recording", "Kurumu düzelt ": "Fix organisation"}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"belge ana müvekkilin klasöründe kalır": "the document stays in the main client's folder", "değiştirme": "don't change", "Dosyalar “{}” için dosyalanacak.": "Files will be filed for “{}”.", "Bu belgeler “{}” müvekkiline ait değil; önce Taşı ile müvekkilini değiştir.": "These documents don't belong to “{}”; change their client with Move first.", "Değişecek belge yok.": "Nothing to change.", "{} belge “{}” alt müvekkiline verildi": "{} documents assigned to sub-client “{}”", "{} belge ana müvekkile (“{}”) alındı": "{} documents moved back to the main client (“{}”)", "{} belge başka müvekkilde olduğu için atlandı": "{} documents skipped (other client)", "Belgeleri buraya sürükle: ana müvekkile alınır": "Drag documents here: they go back to the main client", "Belgeleri buraya sürükle: bu alt müvekkile verilir": "Drag documents here: they go to this sub-client"}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"Approval desk": "Approval desk", "senin onayını bekleyenler": "waiting for your action", "Son dosyalananlar": "Recently filed", "Correspondence desk": "Correspondence desk", "Kayıt kartları": "Record cards", "İstatistikler": "Statistics", "Açık": "Open", "Tamamlanan": "Done", "{} yazışmada 7 gün içinde deadline": "{} emails with a deadline within 7 days", "Gelen e-postaların klasörünü Correspondence sekmesinde tanımla; gelen her e-postayı burada özetler, yapılacakları ve deadline'ları çıkarırım.": "Set the incoming email folder in the Correspondence tab; every incoming email is summarised here with its to-dos and deadlines.", "Correspondence'a git": "Go to Correspondence", "Açık yazışma yok. Yeni e-posta gelince burada özetlenir.": "No open emails. New emails are summarised here.", "Tamamlanan yazışma yok.": "No completed emails.", "{} gün geçti": "{} days overdue", "bugün": "today", "yarın": "tomorrow", "{} gün kaldı": "{} days left", "ACİL": "URGENT", "dosyalanmadı": "not filed", "kuyrukta": "queued", "yoksayıldı": "ignored", "dosyalandı": "filed", "Deadline": "Deadline", "diğer tarihler": "other dates", "Yapılacaklar": "To do", "Senden istenen bir şey bulamadım; bilgi amaçlı görünüyor.": "Nothing seems to be asked of you; looks informational.", "Tamamlandı": "Done", "belge onay ekranında bekliyor": "documents waiting on the review screen", "İncelemeye devam": "Continue review", "yeni yazışma dosyalanmayı bekliyor": "new emails waiting to be filed", "yazışmanın onayı yarım kaldı": "emails with an unfinished review", "Kuyruğa bak": "See queue", "yazışmada 3 gün içinde deadline var": "emails with a deadline within 3 days", "Desk'e git": "Go to desk", "yazışmalardan çıkan yapılacak iş açık": "open to-dos from emails", "Onayını bekleyen bir şey yok.": "Nothing is waiting for you."}))if(EN[k]==null)EN[k]=v;
 for(const [k,v] of Object.entries({"Alt müvekkil": "Sub-client", "— yok (ana müvekkil) —": "— none (main client) —", "Alt müvekkiller": "Sub-clients", "Tümü": "All", "yok": "none", "Alt müvekkil ekle (ad)": "Add sub-client (name)", "Ekle": "Add", "“{}” alt müvekkilini ayır": "Detach sub-client “{}”", "Ana müvekkil altına taşı": "Move under a main client", "Ana müvekkil altına taşı…": "Move under a main client…", "↳ ": "↳ ", "{} alt müvekkil": "{} sub-clients", "“{}” altına taşı. Belgeler:": "Move under “{}”. Documents:", "kendi matter adlarıyla kalsın": "keep their own matter names", "şu matter'a bağlansın: ": "link to matter: ", "Taşı": "Move", "Vazgeç": "Cancel", "“{}” ve bütün belgeleri “{}” altına alt müvekkil olarak taşınsın mı?": "Move “{}” and all its documents under “{}” as a sub-client?", "Belgeler “{}” matter'ına bağlanır.": "Documents will be linked to matter “{}”.", "Dosyalar kayıt klasöründe ana müvekkilin klasörüne taşınır.": "Files are moved into the main client's folder in the filing folder.", "“{}” alt müvekkillikten ayrılsın mı? Belgeleri kendi klasörüne taşınır.": "Detach “{}” from its main client? Its documents move to its own folder.", "“{}” alt müvekkil yapılamaz.": "“{}” cannot be made a sub-client.", "“{}” zaten kayıtlı. Belgeleriyle birlikte “{}” altına taşınsın mı?": "“{}” is already registered. Move it with its documents under “{}”?", "“{}” alt müvekkil olarak eklendi.": "“{}” added as a sub-client.", "Alt müvekkili olan bir müvekkil başka müvekkilin altına taşınamaz.": "A client that has sub-clients cannot be moved under another client.", "“{}” artık “{}” altında alt müvekkil · {} belge taşındı": "“{}” is now a sub-client of “{}” · {} documents moved", "“{}” ayrıldı · {} belge kendi klasörüne taşındı": "“{}” detached · {} documents moved to its own folder", "Ayrılamadı: ": "Could not detach: "}))if(EN[k]==null)EN[k]=v;
