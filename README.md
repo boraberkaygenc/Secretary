@@ -42,9 +42,9 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 - Sekmeler: Yeni, Kuyrukta, Dosyalandı, Yoksayıldı. Durum tarayıcıda saklanır; yenilemede kaybolmaz.
 
 Outlook'tan otomatik kayıt (klasik Outlook makrosu): Outlook her yeni e-postayı ve gönderilen her e-postayı ekleriyle birlikte `.msg` olarak iki klasöre kaydeder, Secretary buradan çeker. Klasik masaüstü Outlook gerekir (Yeni Outlook'ta makro yoktur) ve Outlook açıkken çalışır.
-1. `C:\Secretary\Gelen` ve `C:\Secretary\Giden` klasörlerini oluştur.
+1. `C:\Secretary\Gelen`, `C:\Secretary\Giden` ve (takvim için) `C:\Secretary\Takvim` klasörlerini oluştur.
 2. Outlook › Dosya › Seçenekler › Güven Merkezi › Güven Merkezi Ayarları › Makro Ayarları › **Tüm makrolar için bildirim**.
-3. **Alt + F11** › Project1 › Microsoft Outlook Objects › **ThisOutlookSession**. Correspondence sekmesindeki makro kodunu **Kopyala** ile alıp yapıştır, Ctrl + S.
+3. **Alt + F11** › Project1 › Microsoft Outlook Objects › **ThisOutlookSession**. Correspondence sekmesindeki makro kodunu **Kopyala** ile alıp yapıştır, Ctrl + S. Önceden eski makroyu kurduysan kodun tamamını yenisiyle değiştir (tek kod hem e-postaları hem takvimi kaydeder).
 4. Outlook'u yeniden aç, makroları etkinleştir, kendine deneme e-postası at.
 5. Correspondence sekmesinde Gelen için `C:\Secretary\Gelen`, Giden için `C:\Secretary\Giden` klasörünü seç.
 
@@ -139,7 +139,7 @@ Onay ekranında her alanın altında alternatif öneriler ve **Neden:** açıkla
 ## Özet, temalar, yazı tipleri
 - **Özet** (Overview) sekmesi açılış ekranıdır:
   - **+ Yeni müvekkil / + Yeni matter**
-  - **Approval desk:** onayını bekleyen her şey: onay ekranında bekleyen belgeler, dosyalanmamış yeni yazışmalar, yarım kalan onaylar, 3 gün içinde deadline'ı olan yazışmalar ve açık yapılacaklar.
+  - **Approval desk:** onayını bekleyen her şey: onay ekranında bekleyen belgeler, dosyalanmamış yeni yazışmalar, yarım kalan onaylar, 3 gün içinde deadline'ı olan yazışmalar ve açık yapılacaklar, toplantı görevleri, bugün takvimde kalan etkinlikler.
   - **Son dosyalananlar**
   - **Correspondence desk:** Gelen klasörüne düşen her e-postayı inceler. Her kartta:
     - **Gönderim saati** (gün ve saat; alınma saati farklıysa o da).
@@ -148,20 +148,47 @@ Onay ekranında her alanın altında alternatif öneriler ve **Neden:** açıkla
     - **Yapılacaklar:** istek cümleleri kısa görevlere çevrilir (`…iletmenizi rica ederiz` → `… ilet`, `Could you please send…` → `Send…`), her görevin kendi tarihi gösterilir; `Aşağıdaki belgeleri gönderiniz:` + madde listesi her madde için ayrı görev olur; sorular `Yanıtla:` görevi, ekten söz ediliyorsa `Ekleri incele` görevi olur. Elle görev eklenir, gereksiz olan silinir.
     - **Karşı taraftan beklenen:** gönderenin üstlendikleri (`göndereceğiz`, `we will share`).
     - **Deadline** (kalan gün; 2 gün ve altı turuncu, geçmişse kırmızı). Deadline'ı en yakın olan en üstte durur; bütün maddeler işaretlenince ya da **Tamamlandı** ile kart Tamamlanan'a geçer. Kart üzerinden doğrudan **Dosyala** denebilir; toplantı e-postasında **Toplantı oluştur** katılımcılarla birlikte Treffungmeisterin'de toplantı açar.
-  - İnceleme tamamen tarayıcıda, kurallarla yapılır; e-posta hiçbir yere gönderilmez. Tarihleri (`16.12.2026`, `15 Ocak 2027`, `22 December`, `7 gün içinde`, `2 hafta içinde`, `within 5 business days`, `yarın`, `Cuma gününe kadar`) ve istek cümlelerini (`rica ederiz`, `göndermeniz gerekiyor`, `please send`, `could you`) tanır; bir yapay zekâ gibi yorum yapmaz.
+  - İnceleme varsayılan olarak tamamen tarayıcıda, kurallarla yapılır; e-posta hiçbir yere gönderilmez (isteğe bağlı Gemini özeti için aşağıya bak). Tarihleri (`16.12.2026`, `15 Ocak 2027`, `22 December`, `7 gün içinde`, `2 hafta içinde`, `within 5 business days`, `yarın`, `Cuma gününe kadar`) ve istek cümlelerini (`rica ederiz`, `göndermeniz gerekiyor`, `please send`, `could you`) tanır; bir yapay zekâ gibi yorum yapmaz.
 - **Kayıtlar › İstatistikler:** bugün/hafta/ay sayıları, son 12 hafta, müvekkile ve türe göre dağılım, en hareketli matter'lar, okuma istatistikleri.
 - **Ayarlar → Görünüm**: Exec, Grafit, Zümrüt, Kâğıt, Bordo temaları; gövde, başlık ve rakam yazı tipleri; yazı boyutu; açılış ekranı aç/kapa.
 
 ## Treffungmeisterin (toplantılar)
-Toplantı arşivi, ses kaydı, transkript ve not alma. Her toplantı kayıt klasöründe `_toplantilar\<tarih saat ad>` klasöründe durur: `meeting.json`, ses dosyaları, yüklenen transkriptler ve her değişiklikte güncellenen `Tutanak.md`.
-- **Yeni toplantı:** ad, tarih, müvekkil, matter, yer/bağlantı ve katılımcılar (ad ve e-posta; kurumları e-postalardaki gibi bulunur).
-- **Kayıt:** **Kayda başla** mikrofonu kaydeder; **Bilgisayar sesini de al** seçilirse Teams/Zoom penceresinin ya da sekmesinin sesi de karıştırılır (paylaşırken "sesi de paylaş" işaretlenmeli). Duraklat/sürdür; kayıt her dakika klasöre yedeklenir. Kayıt sürerken sekmede `● süre` görünür; başka sekmeye geçince kayıt durmaz.
-- **Canlı transkript:** tarayıcının konuşma tanıması (Chrome/Edge; Türkçe, İngilizce, Almanca, Fransızca). Chrome cihazda tanıma yapabiliyorsa yerelde çalışır; yapamıyorsa sesi Google sunucularına gönderir. Gizli görüşmelerde kapalı tut. Varsayılan olarak kapalıdır.
-- **Notlar:** yaz, Enter. Kayıt sürerken her not kaydın o anına bağlanır, zamanına tıklayınca kayıt oraya gider. Etiketler: Not, Karar, Görev, Soru, Önemli (`Görev: …` diye yazmak da olur). Notlar ve transkript satırları yerinde düzenlenir; konuşmacı adı değişince bütün satırlarda değiştirmeyi sorar.
-- **Yükleme:** ses (mp3, m4a, wav, webm, ogg…) ve transkript (Teams `.vtt`/`.docx`, `.srt`, `.txt`, Whisper/benzeri `.json`). Arşive sürüklenen dosyalardan toplantı açılır; aynı adlı ses ve transkript tek toplantı olur. Transkript satırları sese bağlanır ve ses çalarken o satır vurgulanır.
-- **Özet ve görevleri çıkar:** notlardan ve transkriptten özet, kararlar (`kararlaştırıldı`, `agreed`), görevler (`Görev` etiketli notlar, `göndereceğim`, `please send…`; konuşmacı sorumlu olarak yazılır, tarih varsa deadline) ve açık sorular. Açık görevler Özet'teki Approval desk'te sayılır.
-- **Arama:** başlık, katılımcı, kurum, not ve transkript içinde; müvekkile göre süzme.
+Toplantı arşivi, not editörü, ses kaydı, transkript ve tutanak (minutes). Her toplantı kayıt klasöründe `_toplantilar\<tarih saat ad>` klasöründe durur: `meeting.json`, ses dosyaları, yüklenen transkriptler ve tutanaklar, her değişiklikte güncellenen `Tutanak.md`. Kayıt Secretary'de yapılmaz; kaydı ya da tutanağı sonradan yüklersin.
+- **Toplantı bilgileri:** ad, tarih, müvekkil, matter, yer/bağlantı. **Katılımcılar** kutucuk olarak eklenir (Enter ya da virgül; `Ad Soyad <e-posta>`, daha önce görülen adresler önerilir); kurumları e-postalardaki gibi bulunur, × ile çıkarılır.
+- **Not editörü:** belge gibi yazılır; her satır bir blok:
+  - Türler: Metin, Başlık, Madde, Numaralı, Görev (işaret kutulu), Karar, Soru, Önemli. Satır başında `# `, `- `, `1. `, `[] `, `> `, `? `, `! ` ya da `Karar: `, `Görev: ` yazınca tür kendiliğinden değişir; üstteki araç çubuğu ya da `Alt+1…8` ile de seçilir.
+  - `Enter` yeni satır (madde, numaralı ve görev listesi devam eder; boş satırda Enter listeden çıkar), `Shift+Enter` satır içi alt satır, `Tab` / `Shift+Tab` girinti, `Backspace` satır başında türü kaldırır ya da üst satırla birleştirir, `Ctrl+Enter` görevi tamamlar, `Alt+Shift+↑↓` satırı taşır, oklar satırlar arasında gezer.
+  - Çok satırlı metin yapıştırılınca (Word, e-posta, madde listeleri) satırlar bloklara bölünür.
+  - **Odak** düğmesi yalnızca editörü gösterir (Esc ile çıkılır).
+  - Ses çalarken yazılan satır kaydın o anına bağlanır; zamanına tıklayınca kayıt oraya gider. ⏱ (`Ctrl+Shift+T`) satırı sesin o anına bağlar. Araç çubuğundaki mini oynatıcı: `Ctrl+.` oynat/duraklat, `Ctrl+,` 5 sn geri.
+- **Sağ panel:**
+  - **Ses:** kayıt yükle ve dinle.
+  - **Transkript:** Teams `.vtt`/`.docx`, `.srt`, zaman damgalı `.txt`, Whisper/benzeri `.json`. Satırlar sese bağlanır, ses çalarken o satır vurgulanır; konuşmacı adı değişince bütün satırlarda değiştirmeyi sorar; `＋` satırı notlara ekler.
+  - **Tutanak:** minutes / tutanak belgesi (Word, PDF, metin) yükle ya da metni yapıştır; yerinde düzenlenir. **Notlara aktar** satırları başlık ve madde yapısıyla not editörüne alır. Zaman damgası olmayan yüklenen metinler kendiliğinden tutanak sayılır.
+  - **Özet ve görevler:** notlardan, tutanaklardan ve transkriptten özet, kararlar, görevler ve açık sorular; notlar değiştikçe kendiliğinden güncellenir. Görevler: not editöründeki görev satırları, tutanaktaki `Aksiyonlar` / `Action items` bölümü, `gönderecek`, `göndereceğim`, `please send…`; sorumlu `Ad: …`, `@Ad`, `(Sorumlu: Ad)`, `… → Ad` biçimlerinden ya da konuşmacıdan, tarih varsa deadline. Açık görevler Approval desk'te ve Asistan takviminde görünür.
+- **Yükleme:** arşive sürüklenen dosyalardan toplantı açılır; aynı adlı ses, transkript ve tutanak tek toplantı olur.
+- **Arama:** başlık, katılımcı, kurum, not, tutanak ve transkript içinde; müvekkile göre süzme.
 - **Tutanağı indir** (.md) ya da **Tutanağı dosyala**: tutanak onay ekranından müvekkilin matter'ına belge olarak dosyalanır.
+
+## Asistan (takvim)
+Kişisel takvim. Etkinlikler bu tarayıcıda tutulur ve kayıt klasörüne `_asistan\takvim.json` olarak yedeklenir.
+- **Görünümler:** Gün, Hafta (saat ızgarası, çakışan etkinlikler yan yana, şimdiki zaman çizgisi), Ay, Ajanda (60 gün). Klavye: `←` / `→` önceki / sonraki, `T` bugün, `D` `W` `M` `A` görünüm, `N` hızlı ekle.
+- **Hızlı ekle:** doğal dille yazılır, yazarken nasıl anlaşıldığı gösterilir: `yarın 14:30 Mavi Enerji görüşmesi @Ofis`, `Cuma saat 15-16 müvekkil toplantısı`, `her pazartesi 9:00 ekip toplantısı`, `hafta içi her gün 8:30 posta kontrolü`, `18 Aralık duruşma` (saat yoksa tüm gün), `öbür gün akşam 7 yemek`, `3 gün sonra rapor teslimi`, `tomorrow 3pm call`. Müvekkil adı geçiyorsa etkinliğe bağlanır.
+- **Etkinlik penceresi:** tüm gün, başlangıç/bitiş, tekrar (her gün, hafta içi, her hafta, iki haftada bir, her ay, her yıl; bitiş tarihi), hatırlatma, yer/bağlantı, müvekkil, matter, not. Tekrarlanan etkinlikte yalnızca o gün silinebilir. **Toplantı notu aç** etkinlikten Treffungmeisterin toplantısı açar.
+- Boş bir saate tıklayınca o saatte etkinlik açılır; gün başlığına tıklayınca güne geçilir.
+- **Takvimde ayrıca:** Treffungmeisterin toplantıları ve tarihli toplantı görevleri, Correspondence desk'teki e-posta deadline'ları ve tarihli yapılacaklar. Yandaki kutulardan açılıp kapanır.
+- **Bugün paneli:** sıradaki etkinlik ve kalan süre, bugünün listesi, gecikmiş ve 3 gün içindeki tarihler, küçük ay takvimi. Approval desk'te bugün kalan etkinlik sayısı görünür.
+- **Hatırlatmalar:** Secretary açıkken uygulama içinde ve izin verilirse masaüstü bildirimi olarak; varsayılan hatırlatma ve süre ayarlanır.
+- **Outlook takvimi otomatik:** klasik masaüstü Outlook'taki makro (Correspondence'taki e-posta makrosuyla tek kod) takvimi her açılışta ve takvimde her değişiklikte `C:\Secretary\Takvim\outlook.ics` dosyasına yazar (son 30 gün ve önümüzdeki 6 ay, toplantı davetleri dahil). Asistan'da **Outlook takvim klasörünü seç** ile klasör bir kez seçilir; Secretary dakikada bir okur, yeni, değişen ve iptal edilen toplantıları eşitler. Tekrarlanan toplantılar ve tek oturumu kaydırılan seriler doğru gösterilir; burada eklenen müvekkil, matter ve hatırlatma eşitlemede korunur. Dosya bilgisayardan çıkmaz. Yeni Outlook ve web sürümünde makro olmadığından orada `.ics` elle aktarılır.
+- **ICS:** Outlook / Google takviminden `.ics` içe aktarılır (tekrar kuralları, hatırlatmalar; aynı etkinlik ikinci kez aktarılınca güncellenir) ve takvim `.ics` olarak dışa aktarılır.
+
+## Yapay zekâ ile özet (Gemini, isteğe bağlı)
+**Ayarlar › Yapay zekâ (Gemini) ile özet** bölümüne Google AI Studio'dan alınan API anahtarı girilince (https://aistudio.google.com/apikey) Correspondence desk kartlarında ve toplantıların Özet sekmesinde **✨ Yapay zekâ ile özetle** düğmesi çıkar.
+- E-postada özet, önemli noktalar, görevler (tarih ve sorumluyla), karşı taraftan beklenenler, deadline'lar, aciliyet ve etiketler; toplantıda özet, kararlar, görevler ve açık sorular çıkarılır. **Kural tabanlı özete dön** ile eski özete dönülür; elle eklenen görevler korunur.
+- **Modelleri listele** anahtarınla kullanılabilen modelleri getirir (varsayılan `gemini-2.5-flash`). **Bağlantıyı dene** anahtarı sınar.
+- **Otomatik** seçilirse son 3 günde gelen yeni e-postalar kendiliğinden özetlenir.
+- Anahtar yalnızca bu tarayıcıda saklanır; kayıt klasörüne, yedeklere ve koda yazılmaz. Kapalıyken hiçbir şey dışarı gönderilmez.
+- **Gizlilik:** özetlenen metin Google'a gönderilir. Ücretsiz katmanda Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir ve insan incelemeciler okuyabilir; müvekkil yazışmaları için faturalandırması açık (ücretli) bir anahtar kullan. İlk kullanımda onay sorulur.
 
 ## Üçüncü taraf
 `lib/` içinde pdf.js (Apache-2.0), JSZip (MIT), Tesseract.js ve dil verileri (Apache-2.0), msgreader (Apache-2.0, iconv-lite MIT) yerel kopyaları vardır; belgeler hiçbir sunucuya gönderilmez.
