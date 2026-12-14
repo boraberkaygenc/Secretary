@@ -185,7 +185,7 @@ Kişisel takvim. Etkinlikler bu tarayıcıda tutulur ve kayıt klasörüne `_asi
 ## Yapay zekâ ile özet (Gemini, isteğe bağlı)
 **Ayarlar › Yapay zekâ (Gemini) ile özet** bölümüne Google AI Studio'dan alınan API anahtarı girilince (https://aistudio.google.com/apikey) Correspondence desk kartlarında ve toplantıların Özet sekmesinde **✨ Yapay zekâ ile özetle** düğmesi çıkar.
 - E-postada özet, önemli noktalar, görevler (tarih ve sorumluyla), karşı taraftan beklenenler, deadline'lar, aciliyet ve etiketler; toplantıda özet, kararlar, görevler ve açık sorular çıkarılır. **Kural tabanlı özete dön** ile eski özete dönülür; elle eklenen görevler korunur.
-- **Modelleri listele** anahtarınla kullanılabilen modelleri getirir (varsayılan `gemini-2.5-flash`). **Bağlantıyı dene** anahtarı sınar.
+- **Modelleri listele** anahtarınla kullanılabilen modelleri getirir (varsayılan `gemini-flash-latest`). **Bağlantıyı dene** anahtarı sınar. Seçili model kapatılmışsa ya da kotası dolmuşsa Secretary anahtarınla çalışan başka bir Gemini modelini kendiliğinden dener; hata olursa kartın altında yazar.
 - **Otomatik** seçilirse son 3 günde gelen yeni e-postalar kendiliğinden özetlenir.
 - Anahtar yalnızca bu tarayıcıda saklanır; kayıt klasörüne, yedeklere ve koda yazılmaz. Kapalıyken hiçbir şey dışarı gönderilmez.
 - **Gizlilik:** özetlenen metin Google'a gönderilir. Ücretsiz katmanda Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir ve insan incelemeciler okuyabilir; müvekkil yazışmaları için faturalandırması açık (ücretli) bir anahtar kullan. İlk kullanımda onay sorulur.

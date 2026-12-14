@@ -401,7 +401,7 @@ td .ppl{display:none}td .ppb .pp{margin-bottom:2px}
 .cbr{border:1px solid var(--rule);padding:8px}.cbl{list-style:none;margin:4px 0;padding:0;display:flex;flex-direction:column;gap:3px}
 .calolg{margin-top:12px}.calvba{max-height:240px;overflow:auto;font-size:12px;padding:10px;border:1px solid var(--rule);white-space:pre}
 .calgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.calgrid{grid-template-columns:1fr}}#calDlg .row input[type=time]{width:110px}
-.aiwarn{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);padding:8px 10px;margin:0 0 10px;line-height:1.5}.aitag{font-size:10.5px;padding:0 6px;border:1px solid var(--gold);color:var(--gold);border-radius:8px;margin-left:6px;text-transform:none;letter-spacing:0}
+.aierr{flex-basis:100%;color:var(--down,#b42318);font-size:12.5px;line-height:1.4;margin:2px 0}#aiToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:min(640px,92vw);background:var(--fg,#222);color:var(--bg,#fff);padding:10px 14px;border-radius:10px;box-shadow:0 6px 24px #0004;font-size:13.5px;line-height:1.45}#aiToast.bad{background:#b42318;color:#fff}#aiToast[hidden]{display:none}.aiwarn{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);padding:8px 10px;margin:0 0 10px;line-height:1.5}.aitag{font-size:10.5px;padding:0 6px;border:1px solid var(--gold);color:var(--gold);border-radius:8px;margin-left:6px;text-transform:none;letter-spacing:0}
 .mtw{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,36%);gap:12px;align-items:start}@media(max-width:980px){.mtw{grid-template-columns:1fr}}
 .mted{margin:0}.mtside{margin:0;position:sticky;top:8px;max-height:calc(100vh - 16px);display:flex;flex-direction:column}.mtside>.pb{overflow:auto;flex:1}
 .mtstabs{display:flex;border-bottom:1px solid var(--rule)}.mtstabs button{flex:1;border:0;border-bottom:2px solid transparent;background:none;min-height:36px;font-size:12.5px;padding:0 6px;color:var(--fg2);border-radius:0}.mtstabs button.on{border-bottom-color:var(--accent);color:var(--fg);font-weight:600}.mtstabs i{font-style:normal;font-size:10.5px;margin-left:5px;padding:0 5px;border-radius:8px;background:var(--panel2);color:var(--fg2)}
@@ -3153,7 +3153,7 @@ function mtMinUI(){const el=$('#mtMin');if(!el||!MTCUR)return;if(el.contains(doc
     ${o.min.length?o.min.map((m,i)=>`<div class="mtmin"><header><b class="sm">${esc(m.f||tt('Yapıştırılan metin'))}</b><span class="sm mut">${esc(fdate(m.at))}</span><span style="flex:1"></span><button type="button" class="quiet" data-min2n="${i}" title="${esc(tt('Satırları not editörüne blok olarak aktarır'))}">${esc(tt('Notlara aktar'))}</button><button type="button" class="cdx" data-mindel="${i}" title="${esc(tt('Sil'))}">×</button></header>
       <textarea data-minx="${i}" rows="10" spellcheck="true" aria-label="${esc(tt('Tutanak metni'))}">${esc(m.x)}</textarea></div>`).join(''):`<div class="empty sm">${esc(tt('Tutanak yok. Toplantının minutes / tutanak belgesini yükle ya da metnini yapıştır; kararları, aksiyonları ve açık soruları ondan da çıkarırım.'))}</div>`}`}
 function mtSumUI(){const el=$('#mtAn');if(!el||!MTCUR)return;const o=MTCUR,bar=$('#mtAiBar');
-  if(bar)bar.innerHTML=`<button type="button" data-mtb="an">${esc(tt(o.ai?'Kural tabanlı özete dön':'Yeniden çıkar'))}</button>${aiOn()?`<button type="button" data-mtb="ai"${AIB.has(o.id)?' disabled':''}>${AIB.has(o.id)?'⏳ '+esc(tt('Özetleniyor…')):'✨ '+esc(tt(o.ai?'Yeniden özetle':'Yapay zekâ ile özetle'))}</button>`:''}<span class="sm mut">${o.ai?`✨ Gemini · ${esc(o.ai.m||'')} · ${esc(fdt(o.ai.at))}`:esc(tt('Notlar, tutanak ve transkript değiştikçe kendiliğinden güncellenir.'))}</span>`;
+  if(bar)bar.innerHTML=`<button type="button" data-mtb="an">${esc(tt(o.ai?'Kural tabanlı özete dön':'Yeniden çıkar'))}</button>${aiOn()?`<button type="button" data-mtb="ai"${AIB.has(o.id)?' disabled':''}>${AIB.has(o.id)?'⏳ '+esc(tt('Özetleniyor…')):'✨ '+esc(tt(o.ai?'Yeniden özetle':'Yapay zekâ ile özetle'))}</button>`:''}<span class="sm mut">${o.ai?`✨ Gemini · ${esc(o.ai.m||'')} · ${esc(fdt(o.ai.at))}`:esc(tt('Notlar, tutanak ve transkript değiştikçe kendiliğinden güncellenir.'))}</span>${AIE[o.id]&&aiOn()?`<div class="aierr">✗ ${esc(AIE[o.id])}</div>`:''}`;
   if(el.contains(document.activeElement))return;
   el.innerHTML=`${o.sum?.length?`<div class="cdtt">${esc(tt('Özet'))}</div><ul class="cdp">${o.sum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
     ${o.dec?.length?`<div class="cdtt">${esc(tt('Kararlar'))}</div><ul class="cdp">${o.dec.map(x=>`<li>${x.t!=null?`<button type="button" class="mtt" data-seek="${x.a??''}|${x.t}">${mmss(x.t)}</button> `:''}${esc(x.x)}</li>`).join('')}</ul>`:''}
@@ -3500,20 +3500,40 @@ async function calPick(){try{const h=await showDirectoryPicker({id:'secretary-ca
 setInterval(()=>{if(CALBOX&&!document.hidden)calPull()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CALBOX)calPull()});
 /* ---------- Yapay zekâ (Google Gemini) ile özet: isteğe bağlı; anahtar yalnızca bu tarayıcıda (localStorage) ---------- */
-const AIURL='https://generativelanguage.googleapis.com/v1beta/models',AIDEF='gemini-2.5-flash';
-var AIB=new Set,AIQ=[],AIQN=0,AIRUN=false;
+const AIURL='https://generativelanguage.googleapis.com/v1beta/models',AIDEF='gemini-flash-latest';
+var AIB=new Set,AIQ=[],AIQN=0,AIRUN=false,AIE={},AIML=null,AILAST='';
 const aiKey=()=>String(load('aiKey','')||'').trim();
 const aiOn=()=>!!(S.ai?.on&&aiKey());
-const aiModel=()=>String(S.ai?.model||AIDEF).replace(/^models\//,'').trim()||AIDEF;
+const aiModel=()=>String(S.ai?.model||load('aiMod','')||AIDEF).replace(/^models\//,'').trim()||AIDEF;
 const aiDate=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]).getTime():null};
 const aiJSON=t=>{try{return JSON.parse(t)}catch(e){const m=String(t).match(/\{[\s\S]*\}/);if(m)try{return JSON.parse(m[0])}catch(x){}throw new Error(tt('Model geçerli JSON döndürmedi.'))}};
-function aiErr(s,j){const m=j?.error?.message||'';return s===400&&/api key/i.test(m)?tt('API anahtarı geçersiz.'):s===401||s===403?tt('Erişim reddedildi: ')+(m||s):s===404?tt('Model bulunamadı: ')+aiModel():s===429?tt('Kota ya da hız sınırı aşıldı (429). Biraz sonra yeniden dene.'):tt('Gemini hatası ')+s+(m?': '+m:'')}
-async function aiCall(prompt,json=true){const key=aiKey();if(!key)throw new Error(tt('Gemini API anahtarı girilmemiş (Ayarlar › Yapay zekâ).'));
-  let r;try{r=await fetch(`${AIURL}/${encodeURIComponent(aiModel())}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-    body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.2,...(json?{responseMimeType:'application/json'}:{})}})})}catch(e){throw new Error(tt('Gemini’ye ulaşılamadı: ')+e.message)}
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(aiErr(r.status,j));
-  const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(!t)throw new Error(tt('Model boş yanıt döndü')+(j.promptFeedback?.blockReason?` (${j.promptFeedback.blockReason})`:''));
+function aiErr(s,j,md){const m=j?.error?.message||'';return s===400&&/api key/i.test(m)?tt('API anahtarı geçersiz.'):s===401||s===403?tt('Erişim reddedildi: ')+(m||s):s===404?tt('Model bulunamadı: ')+(md||aiModel()):s===429?tt('Kota ya da hız sınırı aşıldı (429). Biraz sonra yeniden dene.')+(m?' ('+m.slice(0,160)+')':''):tt('Gemini hatası ')+s+(m?': '+m:'')}
+async function aiReq(m,key,prompt,json){let r;try{r=await fetch(`${AIURL}/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.2,...(json?{responseMimeType:'application/json'}:{})}})})}catch(e){const E=new Error(tt('Gemini’ye ulaşılamadı: ')+e.message);E.net=1;throw E}
+  const j=await r.json().catch(()=>({}));if(!r.ok){const msg=j?.error?.message||'',E=new Error(aiErr(r.status,j,m));
+    E.alt=r.status===404||r.status===429||r.status>=500||(r.status===400&&/not (found|supported)|deprecat|no longer|unsupported|responseMimeType|response_mime_type/i.test(msg));E.st=r.status;throw E}
+  const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+  if(!t){const E=new Error(tt('Model boş yanıt döndü')+(j.promptFeedback?.blockReason?` (${j.promptFeedback.blockReason})`:j.candidates?.[0]?.finishReason?` (${j.candidates[0].finishReason})`:''));throw E}
   return json?aiJSON(t):t}
+// model listesi: hangi modeller bu anahtarla kullanılabiliyor (oturum başına bir kez)
+async function aiModels(key){if(AIML)return AIML;try{const r=await fetch(AIURL+'?pageSize=200',{headers:{'x-goog-api-key':key}});const j=await r.json().catch(()=>({}));if(!r.ok)return[];
+    AIML=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}catch(e){return[]}return AIML}
+function aiCands(L,cur){const bad=/image|tts|audio|live|embed|vision|learnlm|gemma|robotics|computer|native|thinking|exp\b|-exp-/i,ver=n=>+(n.match(/gemini-(\d+(?:\.\d+)?)/)||[0,0])[1];
+  const pref=['gemini-flash-latest','gemini-flash-lite-latest'].filter(n=>L.includes(n));
+  const fl=L.filter(n=>/flash/.test(n)&&!bad.test(n)&&!pref.includes(n)).sort((a,b)=>ver(b)-ver(a)||(/lite/.test(a)-/lite/.test(b))||(/preview/.test(a)-/preview/.test(b)));
+  const pro=L.filter(n=>/^gemini-.*pro/.test(n)&&!bad.test(n)).sort((a,b)=>ver(b)-ver(a));
+  return [...new Set([...pref,...fl,...pro])].filter(n=>n!==cur)}
+async function aiCall(prompt,json=true){const key=aiKey();if(!key)throw new Error(tt('Gemini API anahtarı girilmemiş (Ayarlar › Yapay zekâ).'));
+  const m0=aiModel();let first;
+  try{const r=await aiReq(m0,key,prompt,json);AILAST=m0;return r}catch(e){if(!e.alt)throw e;first=e}
+  // model kapatılmış, bulunamadı ya da kotası dolmuşsa: bu anahtarla çalışan başka bir modeli dene
+  const C=aiCands(await aiModels(key),m0).slice(0,4);let last=first;
+  for(const m of C){try{const r=await aiReq(m,key,prompt,json);AILAST=m;
+      if(first.st===404||first.st===400){save('aiMod',m);if(S.ai?.model){S.ai.model=m;save('s',S)}}return r}
+    catch(e){last=e;if(!e.alt)break}}
+  throw C.length?new Error(first.message+(last.message!==first.message?' · '+last.message:'')):first}
+function aiNote(t,bad){let el=$('#aiToast');if(!el){el=document.createElement('div');el.id='aiToast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.className=bad?'bad':'';el.textContent=(bad?'✗ ':'✨ ')+t;el.hidden=false;clearTimeout(aiNote.t);aiNote.t=setTimeout(()=>el.hidden=true,bad?12000:4000)}
 const aiLang=()=>LANG==='en'?'English':'Türkçe';
 // e-posta
 function aiMailPrompt(v,M){const nm=a=>(a||[]).map(p=>(ppName(p)||'')+(p.e?` <${p.e}>`:'')+(orgOf(p).o?` [${orgOf(p).o}]`:'')).join(', ');const P=v.ppl||{};
@@ -3539,17 +3559,17 @@ function aiMerge(v,R){if(!v.rb)v.rb={gist:v.gist,sum:v.sum,pts:v.pts,todo:v.todo
   if(Array.isArray(R.deadlines))v.dl=R.deadlines.map(d=>({x:String(d?.x||'').trim(),d:aiDate(d?.d)})).filter(d=>d.d!=null).sort((a,b)=>a.d-b.d);
   if(typeof R.urgent==='boolean')v.urg=R.urgent?1:0;
   if(Array.isArray(R.tags)&&R.tags.length)v.tags=[...new Set([...R.tags.map(x=>String(x).trim()).filter(Boolean).slice(0,3),...(v.tags||[]).filter(t=>t==='Toplantı')])];
-  v.ai={at:Date.now(),m:aiModel()}}
+  v.ai={at:Date.now(),m:AILAST||aiModel()}}
 async function aiMail(k,silent){const v=CD[k];if(!v||AIB.has(k))return;let body='';
   const f=typeof CMI!=='undefined'&&CMI.find(x=>x.cm===k);if(f){try{const M=await parseMail(f);body=M.body||'';delete f.mail}catch(e){}}if(!body)body=v.bx||'';
-  AIB.add(k);try{cdUI()}catch(e){}
-  try{const R=await aiCall(aiMailPrompt(v,body));aiMerge(v,R);cdSave();if(!silent)say(tt('Yapay zekâ özeti hazır.'))}
-  catch(e){if(!silent)say(e.message);else console.warn('Gemini:',e.message);if(silent&&/anahtar|key|403|429/i.test(e.message))AIQ.length=0}
+  AIB.add(k);delete AIE[k];try{cdUI()}catch(e){}
+  try{const R=await aiCall(aiMailPrompt(v,body));aiMerge(v,R);cdSave();if(!silent)aiNote(tt('Yapay zekâ özeti hazır.'))}
+  catch(e){AIE[k]=e.message;if(!silent)aiNote(e.message,1);else console.warn('Gemini:',e.message);if(silent&&/anahtar|key|403|429/i.test(e.message))AIQ.length=0}
   finally{AIB.delete(k);try{cdUI();apDesk()}catch(e){}}}
 // otomatik özet: yeni gelen e-postalar sırayla, oturum başına en çok 40
 function aiQueue(k){if(!aiOn()||!S.ai?.auto||AIQN>=40)return;AIQ.push(k);AIQN++;if(!AIRUN)aiPump()}
 async function aiPump(){AIRUN=true;while(AIQ.length){const k=AIQ.shift();await aiMail(k,true);await new Promise(r=>setTimeout(r,1500))}AIRUN=false}
-function aiBtns(k,v){return `${aiOn()?`<button type="button" data-aim="${esc(k)}"${AIB.has(k)?' disabled':''}>${AIB.has(k)?'⏳ '+esc(tt('Özetleniyor…')):'✨ '+esc(tt(v.ai?'Yeniden özetle':'Yapay zekâ ile özetle'))}</button>`:''}${v.rb?`<button type="button" class="quiet" data-airb="${esc(k)}">${esc(tt('Kural tabanlı özete dön'))}</button>`:''}`}
+function aiBtns(k,v){return `${AIE[k]&&aiOn()?`<div class="aierr">✗ ${esc(AIE[k])}</div>`:''}${aiOn()?`<button type="button" data-aim="${esc(k)}"${AIB.has(k)?' disabled':''}>${AIB.has(k)?'⏳ '+esc(tt('Özetleniyor…')):'✨ '+esc(tt(v.ai?'Yeniden özetle':'Yapay zekâ ile özetle'))}</button>`:''}${v.rb?`<button type="button" class="quiet" data-airb="${esc(k)}">${esc(tt('Kural tabanlı özete dön'))}</button>`:''}`}
 // toplantı
 function aiMeetPrompt(o){const parts=[`# ${o.t}`,`${tt('Tarih')}: ${fdt(o.at)}`,o.c?`${tt('Müvekkil')}: ${o.c}${o.m?' · '+o.m:''}`:'',o.ppl?.length?`${tt('Katılımcılar')}: ${o.ppl.map(p=>ppName(p)+(orgOf(p).o?` (${orgOf(p).o})`:'')).join(', ')}`:''].filter(Boolean);
   const nm=mtNotesMd(o);if(nm)parts.push('','## Notlar',nm);for(const m of o.min||[])if(String(m.x||'').trim())parts.push('','## Tutanak'+(m.f?' · '+m.f:''),String(m.x).trim());
@@ -3560,11 +3580,11 @@ Yalnızca şu JSON'u döndür:
 Uydurma bilgi ekleme; metinde olmayan karar, görev ya da tarih yazma.
 
 ${parts.join('\n').slice(0,120000)}`}
-async function aiMeet(o){if(!o||AIB.has(o.id))return;AIB.add(o.id);mtSumUI();
+async function aiMeet(o){if(!o||AIB.has(o.id))return;AIB.add(o.id);delete AIE[o.id];mtSumUI();
   try{const R=await aiCall(aiMeetPrompt(o));const arr=x=>(Array.isArray(x)?x:[]).map(y=>typeof y==='string'?y:y?.x||'').map(y=>String(y).trim()).filter(Boolean);
-    o.ai={at:Date.now(),m:aiModel(),sum:arr(R.summary).slice(0,8),dec:arr(R.decisions).slice(0,20),q:arr(R.questions).slice(0,15),
+    o.ai={at:Date.now(),m:AILAST||aiModel(),sum:arr(R.summary).slice(0,8),dec:arr(R.decisions).slice(0,20),q:arr(R.questions).slice(0,15),
       todo:(Array.isArray(R.tasks)?R.tasks:[]).map(t=>typeof t==='string'?{x:t}:t||{}).map(t=>({x:String(t.x||'').trim(),d:aiDate(t.d),o:t.owner&&t.owner!=='null'?String(t.owner):undefined,ai:1})).filter(t=>t.x).slice(0,30)};
-    await mtSave(o);say(tt('Yapay zekâ özeti hazır.'))}catch(e){say(e.message)}finally{AIB.delete(o.id);mtSumUI();mtTabsUI()}}
+    await mtSave(o);aiNote(tt('Yapay zekâ özeti hazır.'))}catch(e){AIE[o.id]=e.message;aiNote(e.message,1)}finally{AIB.delete(o.id);mtSumUI();mtTabsUI()}}
 // ayarlar
 function aiSetUI(){const el=$('#aiB');if(!el)return;const A=S.ai||{},k=aiKey();
   el.innerHTML=`<p class="fg2" style="margin:0 0 8px">${esc(tt('İsteğe bağlı: Correspondence desk’teki e-postaları ve Treffungmeisterin toplantılarını Google Gemini ile özetler; görevleri, tarihleri ve kararları çıkarır. Kapalıyken Secretary kendi kural tabanlı özetini kullanır ve hiçbir şey dışarı gönderilmez.'))}</p>
@@ -3581,7 +3601,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest?.('#aiB'))
   save('s',S);aiSetUI();try{cdUI()}catch(x){}});
 document.addEventListener('click',async e=>{const b=e.target.closest('#aiTest,#aiDel,#aiList,[data-aim],[data-airb]');if(!b)return;
   if(b.id==='aiDel'){if(!confirm(tt('Gemini API anahtarı bu tarayıcıdan silinsin mi?')))return;localStorage.removeItem('sec2.aiKey');S.ai={...(S.ai||{}),on:false,auto:false};save('s',S);aiSetUI();try{cdUI()}catch(x){}return}
-  if(b.id==='aiTest'){const st=$('#aiSt');st.textContent=tt('Deneniyor…');try{const r=await aiCall('Yalnızca {"ok":true} döndür.');st.textContent=r?.ok?tt`Bağlantı çalışıyor · ${aiModel()}`:tt('Yanıt geldi ama beklenen biçimde değil.')}catch(err){st.textContent='✗ '+err.message}return}
+  if(b.id==='aiTest'){const st=$('#aiSt');st.textContent=tt('Deneniyor…');try{const r=await aiCall('Yalnızca {"ok":true} döndür.');st.textContent=r?.ok?tt`Bağlantı çalışıyor · ${AILAST||aiModel()}`:tt('Yanıt geldi ama beklenen biçimde değil.')}catch(err){st.textContent='✗ '+err.message}return}
   if(b.id==='aiList'){const st=$('#aiSt');if(!aiKey())return st.textContent=tt('Önce API anahtarını gir.');st.textContent=tt('Modeller alınıyor…');
     try{const r=await fetch(AIURL+'?pageSize=200',{headers:{'x-goog-api-key':aiKey()}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(aiErr(r.status,j));
       const L=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''));$('#aiML').innerHTML=L.map(n=>`<option value="${esc(n)}">`).join('');st.textContent=tt`${L.length} model bulundu; model kutusundan seçebilirsin.`}catch(err){st.textContent='✗ '+err.message}return}
