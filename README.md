@@ -136,7 +136,13 @@ Onay ekranında her alanın altında alternatif öneriler ve **Neden:** açıkla
 - **Otomatik sürüm:** Aynı matter'da aynı türde belge varsa sürüm kendiliğinden ilerler: bizim taslak v.2.0, karşı taraf markup'ı v.1.1. Dosya adında sürüm yazıyorsa o kullanılır; elle de değişir.
 
 ## Özet, temalar, yazı tipleri
-- **Özet** sekmesi açılış ekranıdır: bugün/hafta/ay sayıları, son 12 hafta, müvekkile ve türe göre dağılım, en hareketli matter'lar.
+- **Özet** (Overview) sekmesi açılış ekranıdır:
+  - **+ Yeni müvekkil / + Yeni matter**
+  - **Approval desk:** onayını bekleyen her şey: onay ekranında bekleyen belgeler, dosyalanmamış yeni yazışmalar, yarım kalan onaylar, 3 gün içinde deadline'ı olan yazışmalar ve açık yapılacaklar.
+  - **Son dosyalananlar**
+  - **Correspondence desk:** Gelen klasörüne düşen her e-postayı inceler: kısa özet, **yapılacaklar** (işaretlenebilir madde listesi) ve **deadline** (kalan gün; 2 gün ve altı turuncu, geçmişse kırmızı). Deadline'ı en yakın olan en üstte durur; bütün maddeler işaretlenince ya da **Tamamlandı** ile kart Tamamlanan'a geçer. Kart üzerinden doğrudan **Dosyala** denebilir.
+  - İnceleme tamamen tarayıcıda, kurallarla yapılır; e-posta hiçbir yere gönderilmez. Tarihleri (`16.12.2026`, `15 Ocak 2027`, `22 December`, `7 gün içinde`, `2 hafta içinde`, `within 5 business days`, `yarın`, `Cuma gününe kadar`) ve istek cümlelerini (`rica ederiz`, `göndermeniz gerekiyor`, `please send`, `could you`) tanır; bir yapay zekâ gibi yorum yapmaz.
+- **Kayıtlar › İstatistikler:** bugün/hafta/ay sayıları, son 12 hafta, müvekkile ve türe göre dağılım, en hareketli matter'lar, okuma istatistikleri.
 - **Ayarlar → Görünüm**: Exec, Grafit, Zümrüt, Kâğıt, Bordo temaları; gövde, başlık ve rakam yazı tipleri; yazı boyutu; açılış ekranı aç/kapa.
 
 ## Üçüncü taraf
