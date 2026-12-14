@@ -37,6 +37,7 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 
 - Liste: yön, tarih, kimden/kime, konu, ekler ve müvekkil önerisi (e-posta alan adından ya da konu/metinde geçen müvekkil adından).
 - **Dosyala** / **Hepsini dosyala** / seçilenleri dosyala: onay ekranı açılır; gelenler `[RCV]`, gidenler `[SNT]` yönüyle gelir. E-posta ve ekleri ayrı belge olarak kaydedilir.
+- **Yalnızca ekleri dosyala** işaretliyse e-postanın kendisi kaydedilmez, yalnızca ekleri dosyalanır; eki olmayan e-posta kendisi olarak dosyalanır.
 - Dosyalanan özgün dosya o klasörün `_islendi` alt klasörüne taşınır. **Yoksay** listeden düşürür, **Geri al** geri getirir.
 - Sekmeler: Yeni, Kuyrukta, Dosyalandı, Yoksayıldı. Durum tarayıcıda saklanır; yenilemede kaybolmaz.
 
@@ -92,6 +93,12 @@ Her **belgeye** büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#7
 
 ## Müvekkil kartı ve arama
 - **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler ve **matter kartları** (belge ve sürüm sayısı, son kayıt, durum). Belgeler, bir matter seçilince listelenir; kayıtlı belge "İndir" ile, kaydedildiği adla indirilir (Chrome/Edge kaydetme penceresini o adla açar). Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
+- **Matter sayfası:** belgeler varsayılan olarak **türlerine göre yan yana sütunlarda** görünür (Vekaletname, Dilekçe, Sözleşme…). Her kartta UDN, sürüm, yön, alt müvekkil ve tarih vardır; karta basınca önizleme açılır. **Liste** düğmesi eski tablo görünümüne döner.
+- **Alt müvekkil:** Toplu dava ya da birden çok kişinin aynı dosyada olduğu işler için bir müvekkilin altına alt müvekkiller açılır.
+  - Müvekkil sayfasındaki **Alt müvekkiller** satırından yeni alt müvekkil eklenir. Kayıtlı bir müvekkil de **Ana müvekkil altına taşı…** ile belgeleriyle birlikte taşınır; istenirse bütün belgeleri ana müvekkilin bir matter'ına bağlanır.
+  - Alt müvekkilin belgeleri ana müvekkilin klasöründe ve matter'larında durur; dosya adında `Ana Müvekkil (Alt Müvekkil)` yazar. Her alt müvekkilin belgesi ayrı numara alır.
+  - Onay ekranında alt müvekkil adı geçerse ana müvekkil ve alt müvekkil kendiliğinden seçilir; **Alt müvekkil** listesinden değiştirilebilir. Aramada **Alt müvekkil** filtresi vardır.
+  - **Alt müvekkilini ayır** belgeleri müvekkilin kendi klasörüne geri taşır.
 - **Tanıma:** Daha önce kaydedilmiş bir müvekkil, dosya adında ya da içerikte ek, büyük-küçük harf, Türkçe karakter ve şirket türü (A.Ş., Ltd. Şti.) farkıyla geçse de tanınır; önüne eklenmiş kelimeler ("AKA ..." gibi) yeni müvekkil üretmez. Onay ekranında düzeltilen ad müvekkilin diğer adı olarak öğrenilir. Matter, dosya adı ve içerikteki kelimelerle müvekkilin mevcut matter'larına eşlenir.
 - **Arama** ayrı bir sekmedir. Belge no (`#78954`), sürüm (`v2`), uzantı, ay-yıl (`kasım 2026`) ve göreli tarih (`bu ay`, `son 30 gün`) kendiliğinden anlaşılır; `müvekkil:`, `matter:`, `tür:`, `taraf:`, `tarih:`, `önce:`, `sonra:` alanları kesin filtre olarak çalışır. `"tam ifade"`, `-hariç`, `fesih|termination` (ikisinden biri) ve `kira*` (önek) desteklenir.
 - **Metin araması:** Yazılan kelime, içeriğinde (tam metin), başlığında, dosya adında, müvekkil/matter/taraf adlarında **birebir geçen her belgeyi** getirir:
