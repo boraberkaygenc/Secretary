@@ -94,7 +94,9 @@ Her **belgeye** büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#7
 ## Müvekkil kartı ve arama
 - **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler ve **matter kartları** (belge ve sürüm sayısı, son kayıt, durum). Belgeler, bir matter seçilince listelenir; kayıtlı belge "İndir" ile, kaydedildiği adla indirilir (Chrome/Edge kaydetme penceresini o adla açar). Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
 - **Matter sayfası:** belgeler varsayılan olarak **türlerine göre yan yana sütunlarda** görünür (Vekaletname, Dilekçe, Sözleşme…). Her kartta UDN, sürüm, yön, alt müvekkil ve tarih vardır; karta basınca önizleme açılır. **Liste** düğmesi eski tablo görünümüne döner.
-- **Alt müvekkil:** Toplu dava ya da birden çok kişinin aynı dosyada olduğu işler için bir müvekkilin altına alt müvekkiller açılır.
+- **Internal müvekkil:** büronun kendi belgeleri ya da kişisel kayıtlar için açılan müvekkiller **Internal** olarak işaretlenir (Özet'te yeni müvekkil oluştururken kutucukla ya da müvekkil sayfasında / düzenleme penceresinde). Listede en sonda ve **INTERNAL** etiketiyle görünürler; dosyalama ve numaralama normal müvekkil gibidir.
+- **Alt müvekkil:** Alt müvekkiller müvekkil listelerinde ve seçim kutularında ayrı müvekkil olarak görünmez; ana müvekkilin altında yer alır. Alt müvekkilin adı yazıldığında ana müvekkil önerilir ve belge alt müvekkille işaretlenir.
+  Toplu dava ya da birden çok kişinin aynı dosyada olduğu işler için bir müvekkilin altına alt müvekkiller açılır.
   - Müvekkil sayfasındaki **Alt müvekkiller** satırından yeni alt müvekkil eklenir. Kayıtlı bir müvekkil de **Ana müvekkil altına taşı…** ile belgeleriyle birlikte taşınır; istenirse bütün belgeleri ana müvekkilin bir matter'ına bağlanır.
   - Alt müvekkilin belgeleri ana müvekkilin klasöründe ve matter'larında durur; dosya adında `Ana Müvekkil (Alt Müvekkil)` yazar. Her alt müvekkilin belgesi ayrı numara alır.
   - Onay ekranında alt müvekkil adı geçerse ana müvekkil ve alt müvekkil kendiliğinden seçilir; **Alt müvekkil** listesinden değiştirilebilir. Aramada **Alt müvekkil** filtresi vardır.
@@ -131,6 +133,10 @@ Onay ekranında her alanın altında alternatif öneriler ve **Neden:** açıkla
 - **Sağlık kontrolü** diskte olmayan kayıtları, kayıtsız dosyaları, kurala uymayan adları, aynı numaralı kayıtları, boş matter'ları ve aynı içerikli dosyaları bulur, düzeltme önerir.
 - Matter sayfasında belgelerin **zaman tüneli** vardır.
 
+## Belge dili
+- Onay ekranında **Belge dili** alanı vardır. Dil belgenin metninden (metin yoksa dosya adından) kendiliğinden tespit edilir: Türkçe, İngilizce, Almanca, Fransızca, İtalyanca, İspanyolca, Felemenkçe, Rusça, Arapça, Çince; iki dilli sözleşmeler `TR-EN` gibi gösterilir. Elle değiştirilebilir.
+- Dil arşivde belgenin yanında küçük bir etiketle görünür, **Arama**'da **Dil** filtresi vardır, **Düzenle** penceresinden değiştirilebilir. Eski kayıtların dili de bir kez kendiliğinden doldurulur.
+
 ## Okuma ve kontroller
 - **OCR:** Metni olmayan (taranmış) PDF'lerin ilk iki sayfası ve JPG/PNG görüntüler Tesseract ile Türkçe+İngilizce okunur. İlk kullanımda dil verisi yüklenir, sonra tarayıcı önbelleğinden gelir.
 - **Mükerrer uyarısı:** Her belgenin parmak izi (SHA-256) deftere yazılır. Aynı dosya tekrar gelirse eski numarası gösterilir ve tek tuşla atlanır.
@@ -152,6 +158,15 @@ Onay ekranında her alanın altında alternatif öneriler ve **Neden:** açıkla
 - **Kayıtlar › İstatistikler:** bugün/hafta/ay sayıları, son 12 hafta, müvekkile ve türe göre dağılım, en hareketli matter'lar, okuma istatistikleri.
 - **Ayarlar → Görünüm**: Exec, Grafit, Zümrüt, Kâğıt, Bordo temaları; gövde, başlık ve rakam yazı tipleri; yazı boyutu; açılış ekranı aç/kapa.
 
+## Yapılacaklar
+- **Özet › Correspondence desk › Yapılacaklar**: e-postalardan çıkan görevler, toplantı görevleri ve elle eklenenler tek listede, madde madde. **Gecikmiş, Bugün, Yarın, Bu hafta, Daha sonra, Tarihsiz** gruplarına ayrılır; her maddede sorumlu, müvekkil, tarih ve kaynağı (e-posta ya da toplantı) görünür. Uzun cümleler tek satıra kısaltılır, tamamı üzerine gelince görünür.
+- Üstteki kutuya “cuma kira sözleşmesini gönder” gibi yazılarak görev eklenir; tarih kendiliğinden anlaşılır.
+
+## Newspaper
+- **Newspaper** sekmesi büronun sabah gazetesidir: **dün** (pazartesi günü hafta sonu dahil) gelen ve gönderilen e-postalar, **cevap verilenler**, **cevap bekleyenler** (kaç gündür beklediğiyle) ve **bugünün gündemi** (takvim, bugüne / geçmişe tarihli görevler, yaklaşan deadline'lar).
+- Gazete Correspondence'taki gelen ve giden klasörlerinden beslenir; bir e-postaya cevap verilip verilmediği aynı konudaki giden e-postadan anlaşılır. ‹ › ile önceki günlerin sayısına bakılır.
+- Gemini açıksa **Gemini ile editör notu yaz** manşet, kısa özet ve bugünün öncelikli işlerini yazar.
+
 ## Treffungmeisterin (toplantılar)
 Toplantı arşivi, not editörü, ses kaydı, transkript ve tutanak (minutes). Her toplantı kayıt klasöründe `_toplantilar\<tarih saat ad>` klasöründe durur: `meeting.json`, ses dosyaları, yüklenen transkriptler ve tutanaklar, her değişiklikte güncellenen `Tutanak.md`. Kayıt Secretary'de yapılmaz; kaydı ya da tutanağı sonradan yüklersin.
 - **Toplantı bilgileri:** ad, tarih, müvekkil, matter, yer/bağlantı. **Katılımcılar** kutucuk olarak eklenir (Enter ya da virgül; `Ad Soyad <e-posta>`, daha önce görülen adresler önerilir); kurumları e-postalardaki gibi bulunur, × ile çıkarılır.
@@ -166,6 +181,7 @@ Toplantı arşivi, not editörü, ses kaydı, transkript ve tutanak (minutes). H
   - **Transkript:** Teams `.vtt`/`.docx`, `.srt`, zaman damgalı `.txt`, Whisper/benzeri `.json`. Satırlar sese bağlanır, ses çalarken o satır vurgulanır; konuşmacı adı değişince bütün satırlarda değiştirmeyi sorar; `＋` satırı notlara ekler.
   - **Tutanak:** minutes / tutanak belgesi (Word, PDF, metin) yükle ya da metni yapıştır; yerinde düzenlenir. **Notlara aktar** satırları başlık ve madde yapısıyla not editörüne alır. Zaman damgası olmayan yüklenen metinler kendiliğinden tutanak sayılır.
   - **Özet ve görevler:** notlardan, tutanaklardan ve transkriptten özet, kararlar, görevler ve açık sorular; notlar değiştikçe kendiliğinden güncellenir. Görevler: not editöründeki görev satırları, tutanaktaki `Aksiyonlar` / `Action items` bölümü, `gönderecek`, `göndereceğim`, `please send…`; sorumlu `Ad: …`, `@Ad`, `(Sorumlu: Ad)`, `… → Ad` biçimlerinden ya da konuşmacıdan, tarih varsa deadline. Açık görevler Approval desk'te ve Asistan takviminde görünür.
+- **Outlook / takvim:** Asistan'a bağlanan Outlook takvimindeki (ya da elle eklenen) yaklaşan toplantılar arşivin üstünde listelenir. **📝 Not al** toplantı dosyasını açar; ad, saat, yer, katılımcılar ve takvimdeki gündem hazır gelir. Toplantı başlamışsa **ŞİMDİ** etiketiyle öne çıkar.
 - **Yükleme:** arşive sürüklenen dosyalardan toplantı açılır; aynı adlı ses, transkript ve tutanak tek toplantı olur.
 - **Arama:** başlık, katılımcı, kurum, not, tutanak ve transkript içinde; müvekkile göre süzme.
 - **Tutanağı indir** (.md) ya da **Tutanağı dosyala**: tutanak onay ekranından müvekkilin matter'ına belge olarak dosyalanır.
@@ -188,6 +204,9 @@ Kişisel takvim. Etkinlikler bu tarayıcıda tutulur ve kayıt klasörüne `_asi
 - **Modelleri listele** anahtarınla kullanılabilen modelleri getirir (varsayılan `gemini-flash-latest`). **Bağlantıyı dene** anahtarı sınar. Seçili model kapatılmışsa ya da kotası dolmuşsa Secretary anahtarınla çalışan başka bir Gemini modelini kendiliğinden dener; hata olursa kartın altında yazar.
 - **Otomatik** seçilirse son 3 günde gelen yeni e-postalar kendiliğinden özetlenir.
 - Anahtar yalnızca bu tarayıcıda saklanır; kayıt klasörüne, yedeklere ve koda yazılmaz. Kapalıyken hiçbir şey dışarı gönderilmez.
+- **Hız:** modelin düşünme payı en aza indirilir, yanıt kısa tutulur, alıntılanan eski yazışmalar kısaltılır; otomatik özet iki e-postayı birlikte işler.
+- **Correspondence:** e-posta listesinde her yazışmanın özeti ve **✨ Yapay zekâ ile özetle** düğmesi görünür; Gemini e-postanın hangi kayıtlı müvekkille ilgili olduğunu ve cevap gerekip gerekmediğini de söyler. Görevler madde madde, kısa çıkarılır.
+- **Belge tanıma (isteğe bağlı):** Ayarlar'da **Belgeler** kutusu işaretlenirse onay ekranında Gemini dosya adı ve metnin ilk ~4.000 karakterine bakarak müvekkil, alt müvekkil, matter, belge tipi, belge adı, tarih, dil ve yön önerir. Elle değiştirdiğin alanlara dokunmaz; **Önerinin tamamını uygula** ile hepsi alınır.
 - **Gizlilik:** özetlenen metin Google'a gönderilir. Ücretsiz katmanda Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir ve insan incelemeciler okuyabilir; müvekkil yazışmaları için faturalandırması açık (ücretli) bir anahtar kullan. İlk kullanımda onay sorulur.
 
 ## Üçüncü taraf
