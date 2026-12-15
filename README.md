@@ -12,6 +12,13 @@ Hukuk bürosu belgelerini dosya adından tanıyıp isimlendiren ve klasörleyen 
 
 **Yön (isteğe bağlı):** adın sonuna `[RCV]` (müvekkilden ya da karşı taraftan geldi), `[SNT]` (bürodan gönderildi) veya `[SBM]` (resmi makama / mahkemeye sunuldu) eklenir: `#78974 [v.2.0.] Örnek Holding-Attorney's Letter-121126 [RCV].docx`. Seçilmezse adda hiç görünmez. Dosya adında RCV/SNT/SBM geçiyorsa, belge karşı tarafın markup'ıysa (RCV) ya da sunum nüshasıysa (SBM) kendiliğinden önerilir; kayıtlı belgede Düzenle'den değiştirilir. Şablonda `{Yön}` yoksa adın sonuna eklenir; başka bir yere koymak için şablona `{Yön}` yazılır. Eski `[RVC]` etiketli kayıtlar açılışta `[RCV]` olarak yeniden adlandırılır.
 
+**Mevcut belgeye yeni sürüm:** kayıtlı bir belgenin yeni sürümü ya da PDF'i üç yoldan aynı UDN altına kaydedilir:
+- **Yükle ve dosyala › ⤴ Mevcut belgeye yeni sürüm:** belge UDN'inden (`#78954`) ya da adından seçilir, ardından dosya seçilir.
+- Belge satırındaki ve önizlemedeki **Yeni sürüm** düğmesi aynı pencereyi o belge seçili olarak açar.
+- Yüklenen dosyanın adında kayıtlı bir UDN varsa (`#78954 [v.3.0.] …`, `78954 kira son.docx`) belge kendiliğinden ona bağlanır. Adda sürüm yazıyorsa o sürüm kullanılır.
+
+Onay ekranının üstündeki **Mevcut belgenin yeni sürümü** kutusu bağlantıyı gösterir (mevcut sürümler ve biçimleriyle); buradan başka bir belgeye bağlanır ya da **Bağlantıyı kaldır** denir. Müvekkil, matter, tip ve belge adı kayıtlı belgeden alınır. Sürüm kendiliğinden bir ilerler (v.2.0 → v.3.0). Yüklenen dosya PDF ise ve son sürümün PDF'i yoksa **aynı sürümün PDF biçimi** önerilir (`#78954 [v.2.0.] ….pdf`); sürüm listesinden değiştirilebilir. Aynı numara, sürüm ve biçim iki kez kaydedilemez; aynı sürümün Word ve PDF hâli yan yana durabilir.
+
 **Sunum nüshası:** "submission copy" / "sunum nüshası" geçen belgeler ayrı bir belge değil, aynı belgenin (aynı UDN) bir sürümü olarak kaydedilir; durum olarak "Sunum nüshası" yazılır.
 
 **Klasör:** `Müvekkil\Matter\`. Matter dosya adına yazılmaz; uygulamada her belge Müvekkil › Matter › Belge adı sırasıyla gösterilir. Belge adı belge tipinden önerilir, istenirse değiştirilir.
@@ -89,7 +96,7 @@ Müvekkil, matter, belge tipi ve belge adı alanlarında yazmaya başlayınca ka
 - **Özet** sekmesinin üstünde **+ Yeni müvekkil** ve **+ Yeni matter** sekmeleri vardır: müvekkil (ad, diğer adları, kod) ve matter (müvekkil, ad, tip, karşı taraflar, proje) belge yüklemeden oluşturulur.
 
 ## Numara mantığı
-Her **belgeye** büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#78954`); numarada müvekkil ya da matter parçası yoktur. **Aynı belgenin bütün sürümleri aynı UDN'i taşır**, sürümü yalnızca `[v.x.y.]` ayırır: `#78954 [v.1.0.] …`, `#78954 [v.1.1.] …`, `#78954 [v.2.0.] …`. Aynı müvekkil ve matter'da aynı tipte (karşı taraf da aynıysa) bir belge varsa yeni dosya onun sonraki sürümü sayılır ve numarası korunur. Gerçekten ayrı bir belgeyse onay ekranında **Ayrı belge (yeni UDN)** işaretlenir. Aynı numara ve sürüm iki kez kaydedilemez. Önceden farklı numaralarla kaydedilmiş sürümler Klasör › **Sağlık kontrolü**'nde listelenir; **Düzelt** ile ilk sürümün numarasında birleştirilir, eski numaralar aramada bulunmaya devam eder. Başlangıç numarası Ayarlar'dan verilir.
+Her **belgeye** büro genelinde tek, sıralı bir numara (UDN) verilir (ör. `#78954`); numarada müvekkil ya da matter parçası yoktur. **Aynı belgenin bütün sürümleri aynı UDN'i taşır**, sürümü yalnızca `[v.x.y.]` ayırır: `#78954 [v.1.0.] …`, `#78954 [v.1.1.] …`, `#78954 [v.2.0.] …`. Aynı müvekkil ve matter'da aynı tipte (karşı taraf da aynıysa) bir belge varsa yeni dosya onun sonraki sürümü sayılır ve numarası korunur. Gerçekten ayrı bir belgeyse onay ekranında **Ayrı belge (yeni UDN)** işaretlenir. Aynı numara, sürüm ve biçim (uzantı) iki kez kaydedilemez. Önceden farklı numaralarla kaydedilmiş sürümler Klasör › **Sağlık kontrolü**'nde listelenir; **Düzelt** ile ilk sürümün numarasında birleştirilir, eski numaralar aramada bulunmaya devam eder. Başlangıç numarası Ayarlar'dan verilir.
 
 ## Müvekkil kartı ve arama
 - **Müvekkiller** sekmesi kart görünümüdür. Karta basınca müvekkil sayfası açılır: diğer adları, istatistikler ve **matter kartları** (belge ve sürüm sayısı, son kayıt, durum). Belgeler, bir matter seçilince listelenir; kayıtlı belge "İndir" ile, kaydedildiği adla indirilir (Chrome/Edge kaydetme penceresini o adla açar). Yanlış açılmış bir müvekkil "Birleştir" ile doğrusuna taşınır.
