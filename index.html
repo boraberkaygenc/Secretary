@@ -2286,8 +2286,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dirh]');if
   if(b.dataset.dirh==='rs'){d.rs=d.rsH;d.rsEdited=true;$('#rRs').value=d.rs}else{d.rl=d.rlH;d.rlEdited=true;$('#rRl').value=d.rl;rlSt(d)}dirHintUI(d);try{updRev()}catch(x){}});
 /* ---------- Corporate Governance: YK ve GK işleri, kendi kendine işleyen sicil checklist'i, öğrenme, eski örneklerden template ---------- */
 // Araştırma: 6102 s. TTK; Ticaret Sicili Yönetmeliği (RG 27.01.2013/28541); A.Ş. Genel Kurul Toplantılarının Usul ve Esasları ile Bakanlık Temsilcileri Hakkında Yönetmelik (GKY, 2020 değişikliği); asgari sermaye (7887 s. CBK, uyum süresi 31.12.2027). Sicil müdürlükleri arasında uygulama farkı olabilir; kesin işlem öncesi güncel metin ve müdürlük listesi kontrol edilmeli.
-const CGV='Aralık 2026';
-const CGSRC=[['TTK (6102) metni','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6102.pdf'],['Ticaret Sicili Yönetmeliği (2013)','https://alomaliye.com/2013/01/27/ticaret-sicili-yonetmeligi-bkk-20124093/'],['A.Ş. Genel Kurul Yönetmeliği (GKY)','https://www.lexpera.com.tr/mevzuat/yonetmelikler/anonim-sirketlerin-genel-kurul-toplantilarinin-usul-ve-esaslari-ile-bu-toplantilarda-bulunacak'],['GKY 2020 değişikliği (RG 09.10.2020)','https://www.resmigazete.gov.tr/eskiler/2020/10/20201009-5.htm'],['MERSİS (Ticaret Bakanlığı)','https://ticaret.gov.tr/ic-ticaret/ticaret-sicili/merkezi-sicil-kayit-sistemi-mersis'],['YK seçimi tescil belgeleri (BTSO)','https://www.btso.org.tr/hizmetler/tum-hizmetler/hizmet-detay/74/ticaret-sicili-tescil-islemleri/anonim-sirket/yonetim-kurulu-secimi'],['Asgari sermaye uyum süresi 31.12.2027 (RG 17.10.2026)','https://www.resmigazete.gov.tr/eskiler/2026/10/20261017-12.htm'],['Ltd pay devri (TTK 595) özeti','https://ayboga.av.tr/limited-sirket-pay-hisse-devri-ttk-595/']];
+const CGV='Ocak 2027';
+const CGSRC=[['TTK (6102) metni','https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5'],['Ticaret Sicili Yönetmeliği (RG 27.01.2013, 28541)','https://www.resmigazete.gov.tr/eskiler/2013/01/20130127-9.htm'],['A.Ş. Genel Kurul Yönetmeliği (GKY)','https://www.lexpera.com.tr/mevzuat/yonetmelikler/anonim-sirketlerin-genel-kurul-toplantilarinin-usul-ve-esaslari-ile-bu-toplantilarda-bulunacak'],['GKY 2020 değişikliği (RG 09.10.2020)','https://www.resmigazete.gov.tr/eskiler/2020/10/20201009-5.htm'],['MERSİS (Ticaret Bakanlığı)','https://ticaret.gov.tr/ic-ticaret/ticaret-sicili/merkezi-sicil-kayit-sistemi-mersis'],['YK seçimi tescil belgeleri (BTSO)','https://www.btso.org.tr/hizmetler/tum-hizmetler/hizmet-detay/74/ticaret-sicili-tescil-islemleri/anonim-sirket/yonetim-kurulu-secimi'],['Asgari sermaye uyum süresi 31.12.2027 (RG 17.10.2026)','https://www.resmigazete.gov.tr/eskiler/2026/10/20261017-12.htm'],['Ltd pay devri (TTK 595) özeti','https://ayboga.av.tr/limited-sirket-pay-hisse-devri-ttk-595/']];
 const CGNOTES=[
  ['Başvuru kanalı','Tescil başvuruları MERSİS üzerinden hazırlanır; talep numarası alınıp belgelerle sicil müdürlüğüne sunulur. Dilekçe e-Devlet belge doğrulama ile doğrulanırsa noter onayı aranmayabilir (müdürlüğe göre).'],
  ['Tescil süresi','Uygulamada karar tarihinden itibaren 15 gün içinde başvuru beklenir (sicil müdürlükleri ve meslek kaynakları). Madde dayanağı ve istisnalar güncel Ticaret Sicili Yönetmeliği metninden doğrulanmalı. Süresinde tescil istenmeyen hususlarda sicil müdürü tescile davet eder (TTK 33).'],
@@ -2296,10 +2296,15 @@ const CGNOTES=[
  ['İnceleme','Finansal tablolar, YK yıllık faaliyet raporu, kâr dağıtım önerisi ve (varsa) denetim raporu toplantıdan en az 15 gün önce merkez ve şubelerde incelemeye açılır (TTK 437).'],
  ['Bakanlık temsilcisi','Faaliyet konusu değişikliğine ilişkin esas sözleşme değişikliği ile birleşme, bölünme veya tür değişikliği gündemli genel kurullarda zorunlu; bunlar dışında ve (izne tabi şirketler hariç) tek pay sahipli şirketlerde zorunlu değil (GKY 32, 2020 değişikliği). Zorunlu toplantıda temsilci yoksa kararlar geçersiz (GKY 32/4).'],
  ['Tutanak','YK, toplantı tutanağının noterce onaylı suretini derhal sicil müdürlüğüne vermek, tescil ve ilana tabi hususları tescil ve ilan ettirmekle yükümlü; tutanak internet sitesine de konulur (TTK 422). Tutanağın toplantıdan sonra düzenlenmesi geçersizlik riski taşır.'],
- ['YK seçimi','Görev süresi en çok 3 yıl (TTK 362). Görev süresi dolmuş şirketin başka tescil başvurusu işleme alınmaz; önce seçim yapılmalı. Tüzel kişi üye adına bir gerçek kişi tescil ve ilan edilir (TTK 359). Ortak olmayan üyeler için hazır bulunanlar listesi ve görev kabul beyanı istenebilir; sıfat değişmiyorsa yeni imza beyannamesi gerekmez.'],
+ ['YK seçimi','Görev süresi en çok 3 yıl (TTK 362). Görev süresi dolmuşsa önce yeni seçim yapılıp tescil ettirilmeli; sicil müdürlükleri uygulamada başka başvuruları bekletebilir. Tüzel kişi üye adına bir gerçek kişi tescil ve ilan edilir (TTK 359). Ortak olmayan üyeler için hazır bulunanlar listesi ve görev kabul beyanı istenebilir; sıfat değişmiyorsa yeni imza beyannamesi gerekmez.'],
  ['Temsil','Temsil yetkisinin devri ve iç yönerge tescil ve ilan edilir (TTK 367, 371-373); yetkililer imza beyannamesi verir (müdürlükte ya da noterde).'],
  ['Asgari sermaye','A.Ş. 250.000 TL, Ltd 50.000 TL (1 Ocak 2024\'ten itibaren). Altında kalan şirketler için uyum süresi 31 Aralık 2027\'ye uzatıldı; uymayanlar infisah etmiş sayılabilir.'],
- ['Ltd pay devri','Yazılı ve imzaları noterce onaylı devir sözleşmesi; sözleşmede aksi yoksa genel kurul onayı (TTK 595); onay başvurusundan itibaren 3 ay içinde reddedilmezse onaylanmış sayılır. Devir pay defterine işlenir (TTK 593), müdürler tescil ister.'],
+ ['Ltd pay devri','Yazılı ve imzaları noterce onaylı devir sözleşmesi; sözleşmede aksi yoksa genel kurul onayı (TTK 595); onay başvurusundan itibaren 3 ay içinde reddedilmezse onaylanmış sayılır. Devir pay defterine işlenir (TTK 593); müdürler 30 gün içinde tescil için başvurur, başvurulmazsa ayrılan ortak sicile başvurabilir (TTK 598).'],
+ ['Tek pay sahipliği','Pay sahibi sayısı bire düşerse bu durum 7 gün içinde YK\'ya yazılı bildirilir; YK 7 gün içinde tek pay sahipliğini, pay sahibinin adı, yerleşim yeri ve vatandaşlığıyla tescil ve ilan ettirir (TTK 338).'],
+ ['Sermaye azaltımı','Karar internet sitesinde ve TTSG\'de yedişer gün arayla üç kez ilan edilir; alacaklılar üçüncü ilandan itibaren 2 ay içinde ödeme ya da teminat isteyebilir (TTK 474).'],
+ ['Birleşme','Belgeler genel kuruldan önceki 30 gün incelemeye açılır; KOBİ\'lerde tüm ortakların onayıyla vazgeçilebilir (TTK 149). Alacaklılara TTSG\'de yedişer gün arayla üç ilan yapılır; 3 ay içinde teminat isteyebilirler (TTK 157).'],
+ ['Ltd genel kurul','Olağan genel kurul hesap döneminin bitiminden itibaren 3 ay içinde; çağrı en az 15 gün önce (şirket sözleşmesiyle 10 güne kısaltılabilir); sözlü görüşme istenmezse kararlar tüm ortakların yazılı onayıyla da alınabilir (TTK 617).'],
+ ['Güncellik','TTK 149, 157, 338, 362, 409, 414, 422, 437, 474, 541, 548, 595, 598 ve 617 Ocak 2027\'de resmî metinden (mevzuat.gov.tr) kontrol edildi. Ticaret Sicili Yönetmeliği ve GKY metinlerine erişilemediği için bunlara dayanan noktalar "doğrula" etiketli kaldı.'],
  ['Ltd müdür','En az bir ortağın şirketi yönetme ve temsil yetkisine sahip müdür olması gerekir (TTK 623). Müdürler ve temsil yetkisi tescil ve ilan edilir.']];
 // adım: id, t, law, doc (belge eşleşmesi, katlanmış metinde), due ['d'|'fy', gün], if 'opt' | '!opt', tpl, v (doğrulanmalı)
 const CGT={
@@ -2388,7 +2393,7 @@ const CGT={
   ['soz','Pay devir sözleşmesi: yazılı, imzalar noter onaylı','TTK 595/1',/pay devir|hisse devir|devir sozlesmesi|share transfer/,['d',0],null,'paydevir'],
   ['gk','Ortaklar genel kurulu onay kararı (başvurudan itibaren 3 ay içinde reddedilmezse onaylanmış sayılır)','TTK 595',/genel kurul|onay karari/,['d',0],'!onaysiz','payonay'],
   ['pdef','Devrin pay defterine işlenmesi','TTK 593',/pay defteri/,['d',7]],
-  ['sic','Müdürlerce MERSİS + sicil başvurusu (sözleşme ve onay kararı)','TTK 595; Ticaret Sicili Yönetmeliği',/tescil talep|mersis/,['d',15],null,'tescil',1],
+  ['sic','Müdürlerce MERSİS + sicil başvurusu (sözleşme ve onay kararı), 30 gün içinde','TTK 598',/tescil talep|mersis/,['d',30],null,'tescil'],
   ['ttsg','Tescil ve TTSG ilanı','TTK 35-37',/ticaret sicil gazetesi|ttsg/,['d',30]],
   ['vergi','Vergi yönü (değer artış kazancı, damga vergisi) için müvekkili bilgilendir','GVK; DVK',null,['d',30]]]},
  mudur:{n:'Müdür atama / değişikliği (Ltd)',g:'YK',opts:[['tuzel','Tüzel kişi müdür']],steps:[
@@ -2404,7 +2409,7 @@ const CGT={
   ['sic','MERSİS + sicil başvurusu; unvana "tasfiye halinde" eklenmesi','TTK 533, 536',/tescil talep|mersis/,['d',15],null,'tescil',1],
   ['ala','Alacaklılara çağrı: TTSG\'de yedişer gün arayla üç ilan ve internet sitesi','TTK 541',/ttsg|alacaklilara cagri|ilan/,['d',45]],
   ['vergi','Vergi dairesine bildirim ve tasfiye açılış bilançosu','VUK 160; TTK 537',/bilanco|vergi dairesi/,['d',30]],
-  ['bek','Son ilandan itibaren bekleme süresi dolmadan dağıtım yapılmaması (TTK 541/4)','TTK 541',null,null]]}};
+  ['bek','Üçüncü ilandan sonraki kanuni bekleme süresi dolmadan pay sahiplerine dağıtım yapılmaması','TTK 541-542',null,null,null,null,1]]}};
 const CGTPL={
  ykcagri:{n:'YK kararı – genel kurulu toplantıya çağrı',re:/yonetim kurulu.*(cagri|davet|gundem|toplantiya)|(cagri|gundem).*yonetim kurulu/,sk:`[ŞİRKET UNVANI]\nYÖNETİM KURULU KARARI\n\nKarar Tarihi: [TARİH]\nKarar No: [KARAR NO]\nToplantıya Katılanlar: [ÜYELER]\n\nŞirket yönetim kurulu, şirket merkezinde toplanarak aşağıdaki kararları almıştır:\n\n1. Şirketin [FAALİYET YILI] yılı olağan genel kurul toplantısının [TARİH] günü saat [SAAT]'de [ADRES] adresinde yapılmasına,\n2. Toplantı gündeminin ekteki şekilde belirlenmesine,\n3. Çağrının esas sözleşme ve TTK 414 uyarınca yapılmasına,\n\noybirliği ile karar verilmiştir.\n\nGÜNDEM\n1. Açılış ve toplantı başkanlığının oluşturulması,\n2. Yönetim kurulu yıllık faaliyet raporunun okunması ve müzakeresi,\n3. [FAALİYET YILI] yılı finansal tablolarının okunması, müzakeresi ve onaylanması,\n4. Yönetim kurulu üyelerinin ibrası,\n5. Kârın kullanımı ve dağıtımı hakkında karar alınması,\n6. Dilek ve temenniler.\n\nYönetim Kurulu Başkanı          Üye          Üye\n[AD SOYAD]                      [AD SOYAD]   [AD SOYAD]`},
  hazirun:{n:'Hazır bulunanlar listesi',re:/hazir bulunanlar|hazirun/,sk:`[ŞİRKET UNVANI]\n[TARİH] TARİHİNDE YAPILAN [OLAĞAN/OLAĞANÜSTÜ] GENEL KURUL TOPLANTISINA AİT HAZIR BULUNANLAR LİSTESİ\n\nŞirketin sermayesi: [SERMAYE] TL\nBir payın itibari değeri: [PAY DEĞERİ]\n\nPay sahibinin adı soyadı / unvanı | İkametgâhı | Pay tutarı | Pay adedi | Edinim şekli | Temsilcinin adı soyadı | Temsil şekli | İmza\n[PAY SAHİBİ] | [ADRES] | [TUTAR] TL | [ADET] | [EDİNİM] | [TEMSİLCİ] | [ASALETEN/VEKALETEN] |\n\nToplam: [ADET] pay / [TUTAR] TL\n\nYönetim Kurulu Başkanı\n[AD SOYAD]`},
@@ -2612,13 +2617,13 @@ Object.assign(CGT,{
   ['soz','Birleşme sözleşmesi (yönetim organlarınca, yazılı)','TTK 145-146',/birlesme sozlesmesi|merger agreement/,['d',-40]],
   ['rap','Birleşme raporu','TTK 147',/birlesme raporu/,['d',-40],'!kolay'],
   ['den','Sözleşme ve raporun denetimi (uzman / denetçi)','TTK 148',/denetim raporu|uzman raporu/,['d',-35],'!kolay',null,1],
-  ['inc','İnceleme hakkı: belgeler genel kuruldan 30 gün önce merkezde','TTK 149',null,['d',-30]],
+  ['inc','İnceleme hakkı: belgeler genel kuruldan önceki 30 gün merkez ve şubelerde ve internet sitesinde; yer, tevdiden en az 3 iş günü önce TTSG\'de ilan (KOBİ\'lerde tüm ortakların onayıyla vazgeçilebilir)','TTK 149',null,['d',-33]],
   ['rk','Rekabet Kurulu izni','4054 s. K. 7',/rekabet kurulu/,['d',-10],'rek'],
   ['isci','İşçilerin bilgilendirilmesi','TTK 158',null,['d',-30],null,null,1],
   ['bt','Bakanlık temsilcisi talebi','GKY 32',/bakanlik temsilcisi/,['d',-10],'!kolay'],
   ['gk','Genel kurul birleşme kararları (ağırlaştırılmış nisap)','TTK 151',/genel kurul|toplanti tutanagi/,['d',0],'!kolay','tutanak'],
   ['tes','Tescil ve ilan (devralan ve devrolunan)','TTK 152-153',/tescil|ttsg|ticaret sicil gazetesi/,['d',15],null,'tescil',1],
-  ['ala','Alacaklılara çağrı (3 ay içinde bildirmeleri için TTSG\'de üç ilan)','TTK 157',/alacaklilara cagri|ilan/,['d',30],null,null,1]]},
+  ['ala','Alacaklılara çağrı: TTSG\'de yedişer gün arayla üç ilan ve internet sitesi; alacaklılar birleşmenin geçerlilik kazanmasından itibaren 3 ay içinde teminat isteyebilir','TTK 157',/alacaklilara cagri|ilan/,['d',21]]]},
  bolunme:{n:'Bölünme',g:'Şirket',opts:[['kolay','Kolaylaştırılmış usul (TTK 170)']],steps:[
   ['plan','Bölünme sözleşmesi / planı','TTK 166-168',/bolunme sozlesmesi|bolunme plani/,['d',-40]],
   ['rap','Bölünme raporu','TTK 169',/bolunme raporu/,['d',-40],'!kolay'],
@@ -2653,7 +2658,7 @@ Object.assign(CGT,{
  azaltim:{n:'Sermaye azaltımı (A.Ş.)',g:'GK',opts:[['es','Eş zamanlı artırım (TTK 473/3)']],steps:[
   ['rap','YK raporu ve denetim raporu (alacakların karşılanacağı)','TTK 473-474',/yonetim kurulu raporu|denetim raporu/,['d',-21],null,null,1],
   ['gk','Genel kurul kararı ve tadil metni','TTK 421, 473',/genel kurul|tadil metni/,['d',0],null,'tutanak'],
-  ['ala','Alacaklılara çağrı: TTSG\'de üç ilan; alacakların ödenmesi ya da teminat','TTK 474',/alacaklilara cagri|ilan/,['d',10],null,null,1],
+  ['ala','Alacaklılara çağrı: internet sitesi ve TTSG\'de yedişer gün arayla üç ilan; üçüncü ilandan itibaren 2 ay içinde alacak bildirimi, ödeme ya da teminat (zarar kapatmak için azaltımda vazgeçilebilir)','TTK 474',/alacaklilara cagri|ilan/,['d',14]],
   ['tes','Tescil ve ilan','TTK 475',/tescil|ttsg|ticaret sicil gazetesi/,['d',75],null,'tescil',1]]},
  ltdartir:{n:'Sermaye artırımı (Ltd)',g:'GK',opts:[['nakdi','Nakdi artırım'],['ic','İç kaynaklardan']],steps:[
   ['asg','Yeni sermaye en az 50.000 TL (uyum süresi 31.12.2027)','7887 s. CBK',null,null],
@@ -2664,7 +2669,7 @@ Object.assign(CGT,{
   ['tes','MERSİS + sicil başvurusu, TTSG ilanı','Ticaret Sicili Yönetmeliği',/tescil|ttsg|mersis/,['d',15],null,'tescil',1],
   ['pdef','Pay defteri güncellemesi','TTK 593',/pay defteri/,['d',30]]]},
  ltdoogk:{n:'Olağanüstü ortaklar genel kurulu (Ltd)',g:'GK',opts:[['cagrisiz','Tüm ortaklar katılıyor (çağrısız)']],steps:[
-  ['cag','Müdürler kararı ve çağrı (en az 15 gün önce)','TTK 617',/mudurler kurulu|mudur karari|cagri/,['d',-15],'!cagrisiz'],
+  ['cag','Müdürler kararı ve çağrı (en az 15 gün önce; şirket sözleşmesi uzatabilir ya da 10 güne kısaltabilir)','TTK 617',/mudurler kurulu|mudur karari|cagri/,['d',-15],'!cagrisiz'],
   ['haz','Hazır bulunanlar listesi','TTK 617',/hazir bulunanlar|hazirun/,['d',0],null,'hazirun'],
   ['tut','Ortaklar genel kurulu kararı','TTK 616, 620-621',/genel kurul|toplanti tutanagi/,['d',0],null,'tutanak'],
   ['tes','Tescile tabi karar varsa MERSİS + sicil başvurusu','Ticaret Sicili Yönetmeliği',/tescil|mersis/,['d',15],null,'tescil',1]]},
@@ -2672,12 +2677,12 @@ Object.assign(CGT,{
   ['dev','Devir: senet varsa ciro ve teslim; yoksa yazılı temlik','TTK 490; TBK 184',/devir sozlesmesi|temlik|ciro|share transfer/,['d',0],null,'paydevir'],
   ['ykon','YK onayı (esas sözleşmede sınırlama varsa)','TTK 492-493',/yonetim kurulu|onay/,['d',0],'bagli'],
   ['pdef','Pay defterine kayıt (A.Ş. pay devri sicile tescil edilmez)','TTK 499',/pay defteri/,['d',7]],
-  ['tek','Tek pay sahipliği bildirimi','TTK 338',null,['d',7],'tek',null,1],
+  ['tek','Tek pay sahipliği: 7 gün içinde YK\'ya bildirim, YK\'ca 7 gün içinde tescil ve ilan','TTK 338/2',null,['d',14],'tek'],
   ['gf','Gerçek faydalanıcı bilgisinin güncellenmesi','VUK 257; GİB düzenlemesi',null,['d',30],null,null,1],
   ['vergi','Vergi yönü için müvekkili bilgilendir','GVK; DVK',null,['d',30]]]},
  tekpay:{n:'Tek pay sahipliği bildirimi',g:'YK',opts:[],steps:[
-  ['bil','Şirketin tek pay sahipli kaldığının sicile bildirimi (pay sahibinin adı, yerleşim yeri, vatandaşlığı)','TTK 338',/tek pay/,['d',7],null,null,1],
-  ['tes','Tescil ve ilan','TTK 338',/tescil|ttsg/,['d',15]]]},
+  ['bil','Pay sahibi sayısının bire düştüğünün, işlem tarihinden itibaren 7 gün içinde YK\'ya yazılı bildirimi','TTK 338/2',/tek pay/,['d',7]],
+  ['tes','YK\'nın bildirimden itibaren 7 gün içinde tek pay sahipliğini, pay sahibinin adı, yerleşim yeri ve vatandaşlığıyla tescil ve ilan ettirmesi','TTK 338/2',/tescil|ttsg/,['d',14]]]},
  karpayi:{n:'Kâr payı / kâr payı avansı',g:'GK',opts:[['avans','Kâr payı avansı']],steps:[
   ['yed','Kanuni yedek akçe ayrılması (yıllık kârın %5\'i; ödenmiş sermayenin %20\'sine kadar)','TTK 519',null,null],
   ['gk','Genel kurul kâr dağıtım kararı (dağıtım tarihi ve şekli)','TTK 507-511',/genel kurul|kar dagitim/,['d',0],'!avans','tutanak'],
@@ -2689,15 +2694,15 @@ Object.assign(CGT,{
   ['tes','Şubenin kayıtlı olduğu sicilde terkin başvurusu ve TTSG ilanı','Ticaret Sicili Yönetmeliği',/terkin|tescil|ttsg/,['d',15],null,'tescil',1],
   ['vd','Vergi dairesi ve SGK kapanış bildirimleri','VUK',null,['d',30]]]},
  tasfiyesonu:{n:'Tasfiye sonu ve sicilden terkin',g:'GK',opts:[],steps:[
-  ['bek','Alacaklılara son ilandan itibaren bekleme süresinin dolması','TTK 541',null,null,null,null,1],
+  ['bek','Alacaklılara çağrı (birer hafta arayla üç ilan, bilinen alacaklılara taahhütlü mektup) sonrası bekleme süresinin dolması; bildirmeyen bilinen alacaklıların alacağının bankaya depo edilmesi','TTK 541-542',null,null,null,null,1],
   ['gk','Tasfiye sonu genel kurulu: kesin tasfiye bilançosu, ibra','TTK 543',/genel kurul|tasfiye bilancosu/,['d',0],null,'tutanak'],
   ['ter','Sicilden terkin başvurusu ve ilan','TTK 545',/terkin|tescil|ttsg/,['d',15],null,'tescil',1],
   ['sak','Defter ve belgelerin 10 yıl saklanması için kişi / yer belirlenmesi','TTK 545',null,['d',15],null,null,1],
   ['vd','Vergi dairesi kapanış işlemleri','VUK 160',null,['d',30]]]},
  tasfiyedon:{n:'Tasfiyeden dönüş (şirketin devamı)',g:'GK',opts:[],steps:[
   ['kos','Dağıtım başlamadığının ve şirket varlığının yeterli olduğunun tespiti','TTK 548',/rapor|bilanco/,['d',-10],null,null,1],
-  ['gk','Genel kurul devam kararı','TTK 548, 421',/genel kurul|toplanti tutanagi/,['d',0],null,'tutanak'],
-  ['tes','Tescil ve ilan; unvandan "tasfiye halinde" ibaresinin çıkarılması','TTK 548',/tescil|ttsg/,['d',15],null,'tescil',1]]},
+  ['gk','Genel kurul devam kararı (sermayenin en az %60\'ı; esas sözleşme ağırlaştırabilir)','TTK 548',/genel kurul|toplanti tutanagi/,['d',0],null,'tutanak'],
+  ['tes','Tasfiye memurunca tescil ve ilan; unvandan "tasfiye halinde" ibaresinin çıkarılması','TTK 548',/tescil|ttsg/,['d',15],null,'tescil',1]]},
  yabanci:{n:'Yabancı yatırım ve gerçek faydalanıcı bildirimleri',g:'Şirket',opts:[],steps:[
   ['dyk','Yabancı ortaklı şirket: sermaye ve ortaklık yapısı değişikliklerinin bildirimi (E-TUYS)','4875 s. K. ve Uygulama Yönetmeliği',/e-tuys|yabanci sermaye/,['d',30],null,null,1],
   ['gf','Gerçek faydalanıcı bildirimi / güncellemesi','VUK 257; GİB düzenlemesi',/gercek faydalanici/,['d',30],null,null,1],
